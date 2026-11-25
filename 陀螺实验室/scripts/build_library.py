@@ -121,7 +121,7 @@ def definition(path: Path) -> tuple[dict, Path, tuple | None]:
         row = {"id": ident, "name": label, "code": f"P{number}" + ("-CQ" if historical else ""),
                "role": role, "partNumber": number, "historical": historical,
                "family": "CadQuery 独立重建（历史）" if historical else "打印适配基准"}
-        thumbnail = PROJECT / f"汇报/制作资料/assets/part_{number:02d}.webp"
+        thumbnail = PROJECT / f"建模资源/基准缩略图/part_{number:02d}.webp"
         return row, thumbnail, None
     if name[0] in "ABCDEFGHI" and name[1] == "_":
         letter = name[0]

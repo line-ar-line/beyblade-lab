@@ -1,8 +1,0 @@
-{
-  "source": "Saved STEP, directly tessellated; no geometry smoothing or mesh reconstruction.",
-  "linearDeflectionMm": 0.006,
-  "angularDeflectionRad": 0.025,
-  "normals": "cell normals only; point-normal smoothing disabled",
-  "projection": "Identical orthographic camera, scale and lighting for all bodies",
-  "marker": "Source-coordinate COM for uniform density; not full assembled COM."
-}

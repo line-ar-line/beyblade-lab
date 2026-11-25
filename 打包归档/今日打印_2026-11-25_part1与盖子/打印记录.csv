@@ -1,9 +1,0 @@
-﻿优先级,编号,名称,建议数量,实际数量,材料,层高mm,壁数,填充率,单件质量g,适配记录,STEP文件,STL文件
-01_优先打印,P1-LC,part1 · 厚腹圆肩（低重心）,1,,PLA / PLA+,,,,,,01_优先打印/STEP/P1-LC_part1_低腹圆肩.step,01_优先打印/STL/P1-LC_part1_低腹圆肩.stl
-01_优先打印,P1-MC,part1 · 中腹鼓形,1,,PLA / PLA+,,,,,,01_优先打印/STEP/P1-MC_part1_中腹鼓形.step,01_优先打印/STL/P1-MC_part1_中腹鼓形.stl
-01_优先打印,P1-HC,part1 · 轻量高腹收腰,1,,PLA / PLA+,,,,,,01_优先打印/STEP/P1-HC_part1_高腹收腰.step,01_优先打印/STL/P1-HC_part1_高腹收腰.stl
-01_优先打印,P1-TW,part1 · 三瓣流线,1,,PLA / PLA+,,,,,,01_优先打印/STEP/P1-TW_part1_三瓣流线.step,01_优先打印/STL/P1-TW_part1_三瓣流线.stl
-01_优先打印,P3,part3 · 锁轴 / 顶盖,6,,PLA / PLA+,,,,,,01_优先打印/STEP/P3_part3_锁轴顶盖.step,01_优先打印/STL/P3_part3_锁轴顶盖.stl
-01_优先打印,P5,part5 · 上侧配合件,4,,PLA / PLA+,,,,,,01_优先打印/STEP/P5_part5_上侧配合环.step,01_优先打印/STL/P5_part5_上侧配合环.stl
-02_按需补打,P1-3L,part1 · 三瓣弧肩外壳,1,,PLA / PLA+,,,,,,02_按需补打/STEP/P1-3L_part1_三瓣弧肩_当前修正版.step,02_按需补打/STL/P1-3L_part1_三瓣弧肩_当前修正版.stl
-02_按需补打,P6,part6 · 上侧配合件 · 镜像方向,2,,PLA / PLA+,,,,,,02_按需补打/STEP/P6_part6_镜像上侧配合环.step,02_按需补打/STL/P6_part6_镜像上侧配合环.stl

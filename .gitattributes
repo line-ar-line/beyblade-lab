@@ -1,0 +1,4 @@
+# Preserve generated CAD bytes and keep textual code reviews focused.
+*.step -text -diff
+*.stp -text -diff
+*.stl -text -diff

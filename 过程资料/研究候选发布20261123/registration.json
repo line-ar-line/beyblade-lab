@@ -238,72 +238,72 @@
   },
   "sharedAssetCopies": [
     {
-      "source": "研究与优化/2026-11-23_四小时迭代/CAD候选/collision-partitions/ring-gale-final/center.json",
+      "source": "建模资源/接触分块/ring-gale-final/center.json",
       "target": "meshes/research-20261123/partitions/ring-gale-final/center.json",
       "sha256": "f3b44b93527e8e2bc2209834415f29342fccdccc88e7101072a93c5dddc78156"
     },
     {
-      "source": "研究与优化/2026-11-23_四小时迭代/CAD候选/collision-partitions/ring-gale-final/sector-00.json",
+      "source": "建模资源/接触分块/ring-gale-final/sector-00.json",
       "target": "meshes/research-20261123/partitions/ring-gale-final/sector-00.json",
       "sha256": "c8c97432030c6dfae3f36d037cc64aae77682f0438095046e611815991bd2dc8"
     },
     {
-      "source": "研究与优化/2026-11-23_四小时迭代/CAD候选/collision-partitions/ring-gale-final/sector-01.json",
+      "source": "建模资源/接触分块/ring-gale-final/sector-01.json",
       "target": "meshes/research-20261123/partitions/ring-gale-final/sector-01.json",
       "sha256": "b03ace31cab7d20ccfea2814ef10b5ec7bd328693949361209fe514015add3bb"
     },
     {
-      "source": "研究与优化/2026-11-23_四小时迭代/CAD候选/collision-partitions/ring-gale-final/sector-02.json",
+      "source": "建模资源/接触分块/ring-gale-final/sector-02.json",
       "target": "meshes/research-20261123/partitions/ring-gale-final/sector-02.json",
       "sha256": "9ab0a2219d73fd0e318212b77f7ea7c45d1395fbdec0d01d0cf8304f098442ae"
     },
     {
-      "source": "研究与优化/2026-11-23_四小时迭代/CAD候选/collision-partitions/ring-gale-final/sector-03.json",
+      "source": "建模资源/接触分块/ring-gale-final/sector-03.json",
       "target": "meshes/research-20261123/partitions/ring-gale-final/sector-03.json",
       "sha256": "684d83b5a8986f4ee4c4349faffe7ab24ff8e98e26f397247f361722ef62eb43"
     },
     {
-      "source": "研究与优化/2026-11-23_四小时迭代/CAD候选/collision-partitions/ring-gale-final/sector-04.json",
+      "source": "建模资源/接触分块/ring-gale-final/sector-04.json",
       "target": "meshes/research-20261123/partitions/ring-gale-final/sector-04.json",
       "sha256": "c11fb99d652989b395718ce60df30e1a0d884f61ac69e919c467f7ff20a6f354"
     },
     {
-      "source": "研究与优化/2026-11-23_四小时迭代/CAD候选/collision-partitions/ring-gale-final/sector-05.json",
+      "source": "建模资源/接触分块/ring-gale-final/sector-05.json",
       "target": "meshes/research-20261123/partitions/ring-gale-final/sector-05.json",
       "sha256": "65f7ca9c04b5b5f6caf9a44eef606721875b73c3cc18e153e4795e704d7103da"
     },
     {
-      "source": "研究与优化/2026-11-23_四小时迭代/CAD候选/collision-partitions/ring-gale-final/sector-06.json",
+      "source": "建模资源/接触分块/ring-gale-final/sector-06.json",
       "target": "meshes/research-20261123/partitions/ring-gale-final/sector-06.json",
       "sha256": "bc62d1faa4d303440a01a8816c0585b106d0d7b6a1cb02157acb5442272ea474"
     },
     {
-      "source": "研究与优化/2026-11-23_四小时迭代/CAD候选/collision-partitions/ring-gale-final/sector-07.json",
+      "source": "建模资源/接触分块/ring-gale-final/sector-07.json",
       "target": "meshes/research-20261123/partitions/ring-gale-final/sector-07.json",
       "sha256": "44c013f9796926dccba17ee5f3a3a0008ddd227f32c0b87781e4a3e378245b92"
     },
     {
-      "source": "研究与优化/2026-11-23_四小时迭代/CAD候选/collision-partitions/ring-gale-final/sector-08.json",
+      "source": "建模资源/接触分块/ring-gale-final/sector-08.json",
       "target": "meshes/research-20261123/partitions/ring-gale-final/sector-08.json",
       "sha256": "246ae8db50ba41d178db442990e2768184fe20eadcf46310020ffdafcc8e6f8b"
     },
     {
-      "source": "研究与优化/2026-11-23_四小时迭代/CAD候选/collision-partitions/ring-gale-final/sector-09.json",
+      "source": "建模资源/接触分块/ring-gale-final/sector-09.json",
       "target": "meshes/research-20261123/partitions/ring-gale-final/sector-09.json",
       "sha256": "40a9f8f1139f641010a09e29d0d5c5194d933f1df4499e9031bac21966b91876"
     },
     {
-      "source": "研究与优化/2026-11-23_四小时迭代/CAD候选/collision-partitions/ring-gale-final/sector-10.json",
+      "source": "建模资源/接触分块/ring-gale-final/sector-10.json",
       "target": "meshes/research-20261123/partitions/ring-gale-final/sector-10.json",
       "sha256": "3df2aac1d7948007ce14f472b916b4582a6afe8105972039c8c62752306bddc5"
     },
     {
-      "source": "研究与优化/2026-11-23_四小时迭代/CAD候选/collision-partitions/ring-gale-final/sector-11.json",
+      "source": "建模资源/接触分块/ring-gale-final/sector-11.json",
       "target": "meshes/research-20261123/partitions/ring-gale-final/sector-11.json",
       "sha256": "df2330805a763246dbcae35f558066d5700539d54f2f96565650514e72ddb446"
     },
     {
-      "source": "研究与优化/2026-11-23_四小时迭代/CAD候选/collision-partitions/ring-gale-final/source-support-probes.json",
+      "source": "建模资源/接触分块/ring-gale-final/source-support-probes.json",
       "target": "meshes/research-20261123/partitions/ring-gale-final/source-support-probes.json",
       "sha256": "3ccaf71b8bddb2ad1710dd0e75954496c317e91cda39334bd1f0bbe841789d1f"
     }
