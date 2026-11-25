@@ -1,0 +1,134 @@
+{
+  "id": "E",
+  "name": "龙脊三翼",
+  "english": "DRAGON CREST",
+  "count": 3,
+  "color": "#367ea9",
+  "description": "三片隆起主翼、脊线肩部、后掠副爪与三处弧形透空，接近参考件的层叠形态。",
+  "primary": [
+    [
+      -38,
+      25.8,
+      7.7,
+      5.7,
+      0.8
+    ],
+    [
+      -23,
+      28.0,
+      8.7,
+      6.8,
+      1.2
+    ],
+    [
+      -4,
+      30.0,
+      10.0,
+      8.0,
+      2.4
+    ],
+    [
+      14,
+      32.0,
+      11.0,
+      8.9,
+      3.0
+    ],
+    [
+      28,
+      32.0,
+      10.8,
+      8.7,
+      1.7
+    ],
+    [
+      36,
+      31.0,
+      9.9,
+      7.9,
+      0.9
+    ]
+  ],
+  "secondary": [
+    [
+      29,
+      25.9,
+      5.8,
+      4.2,
+      0.5
+    ],
+    [
+      43,
+      28.5,
+      6.5,
+      4.9,
+      0.6
+    ],
+    [
+      60,
+      29.4,
+      7.0,
+      5.1,
+      0.8
+    ],
+    [
+      73,
+      26.0,
+      5.1,
+      3.9,
+      0.6
+    ]
+  ],
+  "vents": [
+    [
+      25.25,
+      27.0,
+      -18,
+      6,
+      -1,
+      15
+    ]
+  ],
+  "grooves": [],
+  "feature_notes": "主翼截面沿圆周变宽、抬升再收薄；副翼位于较低层，弧形通窗留出内侧连接带。",
+  "step": "STEP/part2_E_dragon_crest.step",
+  "stl": "STL/part2_E_dragon_crest.stl",
+  "dimensions_xyz_mm": [
+    60.689343882812615,
+    59.91024069870535,
+    11.079265694548287
+  ],
+  "mesh_extents_mm": [
+    60.68920610526512,
+    59.9101898608714,
+    11.079187772121406
+  ],
+  "swept_envelope_diameter_mm": 64.5033028617542,
+  "height_mm": 11.079187772121406,
+  "center_region_height_mm": 7.6,
+  "volume_mm3": 13879.55967219569,
+  "volume_change_percent": 10.088072874803867,
+  "center_of_mass_xyz_mm": [
+    1.7328413874968098e-08,
+    -9.783590710839671e-07,
+    4.019647035628079
+  ],
+  "surface_types": {
+    "PLANE": 54,
+    "CYLINDER": 63,
+    "CONE": 43,
+    "BSPLINE": 39
+  },
+  "face_count": 199,
+  "valid_step": true,
+  "solid_count": 1,
+  "stl_watertight": true,
+  "stl_winding_consistent": true,
+  "stl_triangle_count": 27832,
+  "protected_radius_mm": 23.5,
+  "protected_missing_volume_mm3": 0,
+  "protected_added_volume_mm3": 0,
+  "source_sha256": "1440d852650ca8346c9785582d7e9d622e0217c8047a9211f3dee3f4b3ef35c9",
+  "reference_scope": "Exterior design language only; no reference STL internal features used.",
+  "testing_scope": "Geometric validity, protected-zone Boolean equality and STL manifold checks. Not physically printed or impact-tested."
+}

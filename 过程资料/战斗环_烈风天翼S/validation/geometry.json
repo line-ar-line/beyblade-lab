@@ -1,0 +1,238 @@
+{
+  "name": "烈风天翼 S 外观参考攻击环",
+  "units": "mm",
+  "reference_kind": "Visual adaptation, not a dimensionally exact factory replica",
+  "step": "STEP/part2_gale_wing_s.step",
+  "stl": "STL/part2_gale_wing_s.stl",
+  "main_wing_count": 3,
+  "secondary_feather_count": 3,
+  "raised_trim_count": 3,
+  "outer_notch_count": 6,
+  "main_wing_stations": [
+    [
+      -10,
+      28.7,
+      7.9,
+      6.6,
+      2.0
+    ],
+    [
+      0,
+      31.1,
+      9.2,
+      7.6,
+      2.1
+    ],
+    [
+      18,
+      32.1,
+      10.1,
+      8.1,
+      2.5
+    ],
+    [
+      36,
+      32.4,
+      10.2,
+      8.0,
+      2.8
+    ],
+    [
+      56,
+      31.8,
+      9.9,
+      7.6,
+      2.4
+    ],
+    [
+      76,
+      30.2,
+      9.3,
+      7.0,
+      2.0
+    ],
+    [
+      92,
+      28.1,
+      8.5,
+      6.6,
+      1.6
+    ],
+    [
+      106,
+      25.2,
+      7.7,
+      6.4,
+      1.4
+    ]
+  ],
+  "secondary_wing_stations": [
+    [
+      79,
+      27.0,
+      6.8,
+      5.6,
+      1.7
+    ],
+    [
+      89,
+      30.0,
+      7.3,
+      6.0,
+      1.8
+    ],
+    [
+      99,
+      31.3,
+      7.8,
+      6.4,
+      2.0
+    ],
+    [
+      110,
+      30.2,
+      7.2,
+      6.0,
+      1.5
+    ],
+    [
+      119,
+      27.0,
+      6.5,
+      5.3,
+      1.2
+    ]
+  ],
+  "perimeter_stations": [
+    [
+      -12,
+      31.8
+    ],
+    [
+      0,
+      33.1
+    ],
+    [
+      10,
+      34.0
+    ],
+    [
+      22,
+      33.8
+    ],
+    [
+      42,
+      33.5
+    ],
+    [
+      60,
+      33.1
+    ],
+    [
+      78,
+      32.7
+    ],
+    [
+      90,
+      32.9
+    ],
+    [
+      99,
+      33.3
+    ],
+    [
+      108,
+      31.8
+    ]
+  ],
+  "trim_stations": [
+    [
+      5,
+      29.2,
+      1.8,
+      10.0
+    ],
+    [
+      18,
+      30.4,
+      1.9,
+      11.0
+    ],
+    [
+      29,
+      30.6,
+      1.8,
+      11.2
+    ],
+    [
+      37,
+      28.9,
+      1.8,
+      11.0
+    ],
+    [
+      46,
+      29.4,
+      1.65,
+      10.8
+    ],
+    [
+      57,
+      28.0,
+      1.6,
+      10.5
+    ],
+    [
+      71,
+      27.5,
+      1.5,
+      9.9
+    ],
+    [
+      83,
+      26.35,
+      1.2,
+      9.3
+    ],
+    [
+      94,
+      25.5,
+      0.65,
+      8.5
+    ]
+  ],
+  "dimensions_xyz_mm": [
+    66.77054872357148,
+    66.68487657766366,
+    11.200000100001711
+  ],
+  "swept_envelope_diameter_mm": 68.04369565550523,
+  "height_mm": 11.2,
+  "center_region_height_mm": 7.6,
+  "volume_mm3": 19901.273459041815,
+  "volume_change_percent": 57.85031330996144,
+  "center_of_mass_xyz_mm": [
+    -3.1199665680836826e-07,
+    -2.618382251257561e-06,
+    4.098339292877502
+  ],
+  "face_count": 350,
+  "surface_types": {
+    "PLANE": 63,
+    "CYLINDER": 82,
+    "CONE": 28,
+    "BSPLINE": 177
+  },
+  "valid_step": true,
+  "solid_count": 1,
+  "stl_watertight": true,
+  "stl_winding_consistent": true,
+  "stl_triangle_count": 35682,
+  "protected_radius_mm": 23.5,
+  "protected_missing_volume_mm3": 0,
+  "protected_added_volume_mm3": 0,
+  "source_sha256": "1440d852650ca8346c9785582d7e9d622e0217c8047a9211f3dee3f4b3ef35c9",
+  "step_sha256": "583b624866ba58c70554f7945930e215fbed96096fbe8d983a361eabd63154d7",
+  "stl_sha256": "8caeff620307430fee66d242a1374209d516350aba15509d19d7dd6ec704f8cb",
+  "physical_print_or_collision_tested": false
+}

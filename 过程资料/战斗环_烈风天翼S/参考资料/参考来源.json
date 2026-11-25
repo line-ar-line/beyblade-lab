@@ -1,0 +1,20 @@
+{
+  "search_query": "烈风天翼S",
+  "search_url": "https://www.bing.com/images/search?q=%E7%83%88%E9%A3%8E%E5%A4%A9%E7%BF%BCS",
+  "retrieved": "2026-11-16",
+  "references": [
+    {
+      "title": "终极之翼 烈风天翼S最强改装",
+      "page": "https://www.bilibili.com/video/BV1CK4y1n72y/",
+      "scope": "通过图片检索详情观察到拆下中心盖后的外环；蓝金色外观，仅作视觉参考。"
+    },
+    {
+      "title": "烈风天翼s对战烈风圣翼s",
+      "page": "https://xbeibeix.com/video/BV1Lu411a74A",
+      "image": "http://i1.hdslb.com/bfs/archive/c828eb9ea86059af1d43bed8ea7b75c9e94bf96e.jpg",
+      "local": "烈风天翼S_左侧与烈风圣翼S_右侧_网络参考.jpeg",
+      "scope": "采用图中左侧烈风天翼S的三组回卷翼片及分段外缘；右侧为其他款式，不作为重建目标。"
+    }
+  ],
+  "limitations": "图片无尺寸标定、部分有遮挡；不是原厂图纸。采用用户描述的蓝金银层次，外形按现有 part2 接口适配。"
+}

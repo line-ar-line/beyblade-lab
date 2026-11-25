@@ -1,0 +1,8 @@
+{
+  "standardStep": {
+    "count": 100,
+    "maximumRelativeDifference": 0.0002703479347013872,
+    "meanRelativeDifference": 0.00011313900079717541
+  },
+  "interpretation": "Compare reported mj_energyVel using most-recent mass matrix against direct current-qpos/qvel free rigid kinetic energy; this is a diagnostic, no source change."
+}

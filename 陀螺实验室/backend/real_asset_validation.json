@@ -1,0 +1,194 @@
+[
+  {
+    "tip": "p4-tip-flat",
+    "arena": {
+      "surface": "bowl",
+      "radius": 0.33,
+      "wallHeight": 0.12,
+      "bowlDepth": 0.025,
+      "friction": 0.2,
+      "collisionFriction": 0.18,
+      "torsionalFriction": 3e-05,
+      "rollingFriction": 1e-05,
+      "restitution": 0.6,
+      "spinDrag": 0.04
+    },
+    "buildSec": 0.0707455420633778,
+    "simulate2SecMs": 180.96283299382776,
+    "massG": 36.10901012424493,
+    "geoms": 6,
+    "initialZ": 0.009154221330901614,
+    "final": {
+      "position": [
+        0.14544808629481107,
+        -0.16391895750087543,
+        0.02028824251224035
+      ],
+      "quaternion": [
+        0.8906390447187379,
+        0.02140672058649506,
+        0.01483591691131428,
+        0.45396446987140626
+      ],
+      "linearVelocity": [
+        -0.16241833377556372,
+        -1.0472910922374898,
+        0.035251236229344826
+      ],
+      "angularVelocity": [
+        22.08158867426588,
+        -13.384953724015148,
+        400.04492858939244
+      ],
+      "omega": 400.84499787916303,
+      "rpm": 3827.787769567746,
+      "tilt": 2.9848968890187173,
+      "toppled": false,
+      "contactState": "airborne",
+      "outOfBounds": false,
+      "stopped": false,
+      "active": true,
+      "collisions": 0
+    },
+    "maxEnergyRatio": 1.0,
+    "stats": {
+      "engine": "MuJoCo 3.17.0",
+      "native": true,
+      "steps": 24000,
+      "dt": 8.333333333333333e-05,
+      "computeMs": 1.29370903596282,
+      "realTimeFactor": 12.882855575236006,
+      "contacts": 0,
+      "dofs": 6
+    },
+    "result": null
+  },
+  {
+    "tip": "p4-tip-small-ball",
+    "arena": {
+      "surface": "bowl",
+      "radius": 0.33,
+      "wallHeight": 0.12,
+      "bowlDepth": 0.025,
+      "friction": 0.2,
+      "collisionFriction": 0.18,
+      "torsionalFriction": 3e-05,
+      "rollingFriction": 1e-05,
+      "restitution": 0.6,
+      "spinDrag": 0.04
+    },
+    "buildSec": 0.09122216701507568,
+    "simulate2SecMs": 203.88045790605247,
+    "massG": 36.113347623414306,
+    "geoms": 7,
+    "initialZ": 0.00897544148400513,
+    "final": {
+      "position": [
+        0.1376049292952919,
+        -0.11893101442541743,
+        0.0166400350716982
+      ],
+      "quaternion": [
+        -0.12128231810670322,
+        0.05071700811600504,
+        -0.04115445396254071,
+        -0.9904669077366849
+      ],
+      "linearVelocity": [
+        0.018601837344612265,
+        0.0494870550420437,
+        -3.216569840717374e-05
+      ],
+      "angularVelocity": [
+        -41.73343178403085,
+        43.24926079524508,
+        458.2247525228107
+      ],
+      "omega": 462.1494148765497,
+      "rpm": 4413.2018294778,
+      "tilt": 7.489751820266131,
+      "toppled": false,
+      "contactState": "airborne",
+      "outOfBounds": false,
+      "stopped": false,
+      "active": true,
+      "collisions": 0
+    },
+    "maxEnergyRatio": 1.0,
+    "stats": {
+      "engine": "MuJoCo 3.17.0",
+      "native": true,
+      "steps": 24000,
+      "dt": 8.333333333333333e-05,
+      "computeMs": 1.3408750528469682,
+      "realTimeFactor": 12.429694050388864,
+      "contacts": 0,
+      "dofs": 6
+    },
+    "result": null
+  },
+  {
+    "tip": "p4-tip-wide-ball",
+    "arena": {
+      "surface": "bowl",
+      "radius": 0.33,
+      "wallHeight": 0.12,
+      "bowlDepth": 0.025,
+      "friction": 0.2,
+      "collisionFriction": 0.18,
+      "torsionalFriction": 3e-05,
+      "rollingFriction": 1e-05,
+      "restitution": 0.6,
+      "spinDrag": 0.04
+    },
+    "buildSec": 0.0809548330726102,
+    "simulate2SecMs": 200.8392499992624,
+    "massG": 36.18557530825496,
+    "geoms": 7,
+    "initialZ": 0.009009512817305653,
+    "final": {
+      "position": [
+        0.01458993248345792,
+        -0.23883948178013675,
+        0.022219838284044686
+      ],
+      "quaternion": [
+        -0.7326961573601211,
+        0.05499974942810807,
+        -0.011055604137617601,
+        -0.6782397379759679
+      ],
+      "linearVelocity": [
+        -0.04569944292030017,
+        0.17556422913926104,
+        -0.02006005702551054
+      ],
+      "angularVelocity": [
+        -26.887575729469777,
+        44.0648127406578,
+        458.63663429558017
+      ],
+      "omega": 461.5324517863511,
+      "rpm": 4407.310265947179,
+      "tilt": 6.431951828214703,
+      "toppled": false,
+      "contactState": "airborne",
+      "outOfBounds": false,
+      "stopped": false,
+      "active": true,
+      "collisions": 0
+    },
+    "maxEnergyRatio": 1.0,
+    "stats": {
+      "engine": "MuJoCo 3.17.0",
+      "native": true,
+      "steps": 24000,
+      "dt": 8.333333333333333e-05,
+      "computeMs": 1.56045809853822,
+      "realTimeFactor": 10.680624287380441,
+      "contacts": 0,
+      "dofs": 6
+    },
+    "result": null
+  }
+]

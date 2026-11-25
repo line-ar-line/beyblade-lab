@@ -1,0 +1,19 @@
+{
+  "part": 3,
+  "valid": true,
+  "solids": 1,
+  "face_count": 68,
+  "surface_types": {
+    "PLANE": 30,
+    "CONE": 9,
+    "CYLINDER": 29
+  },
+  "dimensions_xyz_mm": [
+    21.0,
+    21.0,
+    10.200000000000136
+  ],
+  "volume_mm3": 1794.0361041057001,
+  "step_bytes": 229377,
+  "step_relative_path": "STEP/part_03_rebuilt.step"
+}

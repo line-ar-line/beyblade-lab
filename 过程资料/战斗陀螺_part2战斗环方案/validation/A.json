@@ -1,0 +1,55 @@
+{
+  "id": "A",
+  "name": "三翼突击",
+  "english": "TRI WING",
+  "count": 3,
+  "root_radius": 25.0,
+  "root_start": -60,
+  "rise_angle": -17,
+  "tips": [
+    [
+      -1,
+      28.5
+    ],
+    [
+      15,
+      30
+    ],
+    [
+      29,
+      30
+    ]
+  ],
+  "fall_angle": 40,
+  "corner_radius": 0.8,
+  "edge_chamfer": 0.7,
+  "color": "#d9564d",
+  "description": "三组向同一方向延伸的宽翼，接触部位较集中，外形有明显旋转感。",
+  "step": "STEP/part2_A_tri_wing.step",
+  "stl": "STL/part2_A_tri_wing.stl",
+  "dimensions_xyz_mm": [
+    54.592190053692,
+    54.94419875475984,
+    7.600000000006707
+  ],
+  "nominal_swept_envelope_diameter_mm": 60.0,
+  "mesh_estimated_swept_diameter_mm": 59.96825510507709,
+  "volume_mm3": 11509.701981384578,
+  "volume_change_percent": -8.708853852746701,
+  "center_of_mass_mm": [
+    -2.0620842158977608e-13,
+    1.435169277015916e-12,
+    3.467766300535071
+  ],
+  "face_count": 193,
+  "step_valid": true,
+  "solid_count": 1,
+  "stl_watertight": true,
+  "stl_consistent_winding": true,
+  "stl_triangle_count": 27794,
+  "protected_radius_mm": 23.5,
+  "protected_missing_volume_mm3": 0,
+  "protected_added_volume_mm3": 0,
+  "source_sha256": "1440d852650ca8346c9785582d7e9d622e0217c8047a9211f3dee3f4b3ef35c9",
+  "note": "Central dish, through-hole, lower socket, upper four tabs and their heights copied from print-verified STEP. Rotational outline balance assumes uniform material; impact performance not physically tested."
+}

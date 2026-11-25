@@ -1,0 +1,81 @@
+{
+  "catalogParts": 31,
+  "newParts": 6,
+  "existingPartsPreserved": 25,
+  "existingAssetHashesUnchanged": 75,
+  "existingGeometryFieldsUnchanged": true,
+  "parts": [
+    {
+      "id": "p1-trilobe",
+      "meshWatertight": true,
+      "meshWindingConsistent": true,
+      "triangles": 45784,
+      "dimensions": [
+        35.400000452842335,
+        35.24556185283456,
+        17.1
+      ],
+      "sourceCopySha256": "b1843b4ccb018c2fe7ecfc8b386abc9490b331d6a95f82126bbb5bd690e3f647"
+    },
+    {
+      "id": "p1-hex-shell",
+      "meshWatertight": true,
+      "meshWindingConsistent": true,
+      "triangles": 6280,
+      "dimensions": [
+        35.0000002,
+        35.60000020000546,
+        17.1
+      ],
+      "sourceCopySha256": "706e2b42a00c28399c483b538d7199203ec76efc6bf9fdad4e03c00c1918d034"
+    },
+    {
+      "id": "p1-spiral-shell",
+      "meshWatertight": true,
+      "meshWindingConsistent": true,
+      "triangles": 9938,
+      "dimensions": [
+        35.282581780905005,
+        35.0000002,
+        17.1
+      ],
+      "sourceCopySha256": "a5c3cfa64ed6bfed5fd6cad9ba2ea6d17b23782af1bbe23465eaee5643cfb03c"
+    },
+    {
+      "id": "p4-tip-flat",
+      "meshWatertight": true,
+      "meshWindingConsistent": true,
+      "triangles": 4626,
+      "dimensions": [
+        19.312172327318,
+        20.0,
+        16.0
+      ],
+      "sourceCopySha256": "d4f25012e4ef23e39d920d30e3860b7031b11b001492a4d38886df1a3ea5b7cd"
+    },
+    {
+      "id": "p4-tip-small-ball",
+      "meshWatertight": true,
+      "meshWindingConsistent": true,
+      "triangles": 6319,
+      "dimensions": [
+        19.312172327318,
+        20.0,
+        16.0
+      ],
+      "sourceCopySha256": "ec30782c42a1c81bb37085966fb15f1868f44a3ea73b32b717802a027bb7a506"
+    },
+    {
+      "id": "p4-tip-wide-ball",
+      "meshWatertight": true,
+      "meshWindingConsistent": true,
+      "triangles": 4895,
+      "dimensions": [
+        19.312172327318,
+        20.0,
+        16.0
+      ],
+      "sourceCopySha256": "2f03978c1ca8fb991df8f9f4f392213b5774a3df5512daf1f4b57015c91cb333"
+    }
+  ]
+}

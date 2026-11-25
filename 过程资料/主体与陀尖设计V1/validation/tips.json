@@ -1,0 +1,331 @@
+{
+  "units": "mm",
+  "parts": [
+    {
+      "id": "p4-tip-flat",
+      "name": "part4 · 短平柱一体陀尖",
+      "code": "P4-F",
+      "tipContact": {
+        "profile": "flat",
+        "axis": [
+          0,
+          0,
+          -1
+        ],
+        "lowestPoint": [
+          0,
+          0,
+          -3
+        ],
+        "radiusMm": 0.6,
+        "lowestZMm": -3,
+        "flatRadiusMm": 0.6,
+        "cylinderTopZMm": -2.3,
+        "capMaxZMm": -2.3,
+        "units": "mm",
+        "coordinateFrame": "source part coordinates; default assembly translation [0,0,-6]",
+        "analytic": true,
+        "description": "接触平面半径 0.60 mm（直径 1.20 mm），短圆柱高 0.70 mm。"
+      },
+      "role": "tip",
+      "partNumber": 4,
+      "historical": false,
+      "family": "一体陀尖 · 等高16 mm",
+      "color": "#8498bc",
+      "sourceStep": "STEP零件库/part4/打印适配基准/part4_参数化基准.step",
+      "sourceSha256": "60147c1644b79aea19e2a4515f065dacbcc2ea774a4dc85ef5a44a6e29775e9d",
+      "protectedRegion": "All original geometry at Z>=1 mm. Foot joins only below Z=0.65 mm.",
+      "bottomRecess": "Original axial bore is radius 1 mm, Z0..8. Its opening is closed only below Z0.65; upper bore remains unchanged.",
+      "defaultTransform": {
+        "position": [
+          0,
+          0,
+          -6
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ]
+      },
+      "step": "STEP零件库/part4/一体陀尖/part4_短平柱一体陀尖.step",
+      "stl": "过程资料/主体与陀尖设计V1/STL/p4-tip-flat.stl",
+      "bounds": [
+        [
+          -9.656086163659,
+          -10.0,
+          -3.0
+        ],
+        [
+          9.656086163659,
+          10.0,
+          13.0
+        ]
+      ],
+      "dimensionsMm": [
+        19.312172327318,
+        20.0,
+        16.0
+      ],
+      "heightMm": 16.0,
+      "validStep": true,
+      "solidCount": 1,
+      "volumeMm3": 1541.7944263482184,
+      "centerOfMassMm": [
+        -6.635151135119982e-15,
+        2.7198172531412196e-14,
+        5.671144000621247
+      ],
+      "centerOffsetMm": 2.7995817895434827e-14,
+      "faceCount": 43,
+      "surfaceTypes": [
+        "CONE",
+        "CYLINDER",
+        "PLANE"
+      ],
+      "interfaceChecks": [
+        {
+          "region": "entire upper/interface volume Z >= 1.0 mm",
+          "missingVolumeMm3": 0.0,
+          "addedVolumeMm3": 0.0
+        }
+      ],
+      "baselineMissingVolumeMm3": 0,
+      "stepSha256": "f371a8be3ed8a207e09bc01eb5852b34a4fba3599da315613a2134bf67b5bc9b",
+      "stlWatertight": true,
+      "stlWindingConsistent": true,
+      "stlTriangles": 10374,
+      "stlClosedShells": 2,
+      "analyticContactCheck": {
+        "surfaceType": "PLANE",
+        "zMm": -3,
+        "flatRadiusMm": 0.6,
+        "matchesMetadata": true
+      }
+    },
+    {
+      "id": "p4-tip-small-ball",
+      "name": "part4 · 小球冠一体陀尖",
+      "code": "P4-SB",
+      "tipContact": {
+        "profile": "sphere",
+        "axis": [
+          0,
+          0,
+          -1
+        ],
+        "lowestPoint": [
+          0,
+          0,
+          -3
+        ],
+        "sphereCenterMm": [
+          0,
+          0,
+          -0.6
+        ],
+        "radiusMm": 2.4,
+        "lowestZMm": -3,
+        "capMaxZMm": -1.1,
+        "units": "mm",
+        "coordinateFrame": "source part coordinates; default assembly translation [0,0,-6]",
+        "analytic": true,
+        "capRadiusMm": 2.3473389188611002,
+        "contactTiltLimitDegrees": 77.97530081943418,
+        "description": "球面半径 2.4 mm，小球冠轮廓圆滑紧凑。"
+      },
+      "role": "tip",
+      "partNumber": 4,
+      "historical": false,
+      "family": "一体陀尖 · 等高16 mm",
+      "color": "#8498bc",
+      "sourceStep": "STEP零件库/part4/打印适配基准/part4_参数化基准.step",
+      "sourceSha256": "60147c1644b79aea19e2a4515f065dacbcc2ea774a4dc85ef5a44a6e29775e9d",
+      "protectedRegion": "All original geometry at Z>=1 mm. Foot joins only below Z=0.65 mm.",
+      "bottomRecess": "Original axial bore is radius 1 mm, Z0..8. Its opening is closed only below Z0.65; upper bore remains unchanged.",
+      "defaultTransform": {
+        "position": [
+          0,
+          0,
+          -6
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ]
+      },
+      "step": "STEP零件库/part4/一体陀尖/part4_小球冠一体陀尖.step",
+      "stl": "过程资料/主体与陀尖设计V1/STL/p4-tip-small-ball.stl",
+      "bounds": [
+        [
+          -9.656086163659,
+          -10.0,
+          -3.0
+        ],
+        [
+          9.656086163659,
+          10.0,
+          13.0
+        ]
+      ],
+      "dimensionsMm": [
+        19.312172327318,
+        20.0,
+        16.0
+      ],
+      "heightMm": 16.0,
+      "validStep": true,
+      "solidCount": 1,
+      "volumeMm3": 1555.8069274618476,
+      "centerOfMassMm": [
+        -6.197040661194907e-15,
+        2.7051321293280875e-14,
+        5.604152913054372
+      ],
+      "centerOffsetMm": 2.775206833136612e-14,
+      "faceCount": 41,
+      "surfaceTypes": [
+        "CONE",
+        "CYLINDER",
+        "PLANE",
+        "SPHERE"
+      ],
+      "interfaceChecks": [
+        {
+          "region": "entire upper/interface volume Z >= 1.0 mm",
+          "missingVolumeMm3": 0.0,
+          "addedVolumeMm3": 0.0
+        }
+      ],
+      "baselineMissingVolumeMm3": 0,
+      "stepSha256": "ec30782c42a1c81bb37085966fb15f1868f44a3ea73b32b717802a027bb7a506",
+      "stlWatertight": true,
+      "stlWindingConsistent": true,
+      "stlTriangles": 18144,
+      "stlClosedShells": 2,
+      "analyticContactCheck": {
+        "surfaceType": "SPHERE",
+        "sphereCenterMm": [
+          1.688475015842e-16,
+          0.0,
+          -0.6
+        ],
+        "radiusMm": 2.4,
+        "matchesMetadata": true
+      }
+    },
+    {
+      "id": "p4-tip-wide-ball",
+      "name": "part4 · 宽球冠一体陀尖",
+      "code": "P4-WB",
+      "tipContact": {
+        "profile": "sphere",
+        "axis": [
+          0,
+          0,
+          -1
+        ],
+        "lowestPoint": [
+          0,
+          0,
+          -3
+        ],
+        "sphereCenterMm": [
+          0,
+          0,
+          3
+        ],
+        "radiusMm": 6.0,
+        "lowestZMm": -3,
+        "capMaxZMm": -1.55,
+        "units": "mm",
+        "coordinateFrame": "source part coordinates; default assembly translation [0,0,-6]",
+        "analytic": true,
+        "capRadiusMm": 3.911201861320891,
+        "contactTiltLimitDegrees": 40.6825122720437,
+        "description": "球面半径 6 mm，大球冠轮廓宽缓。"
+      },
+      "role": "tip",
+      "partNumber": 4,
+      "historical": false,
+      "family": "一体陀尖 · 等高16 mm",
+      "color": "#8498bc",
+      "sourceStep": "STEP零件库/part4/打印适配基准/part4_参数化基准.step",
+      "sourceSha256": "60147c1644b79aea19e2a4515f065dacbcc2ea774a4dc85ef5a44a6e29775e9d",
+      "protectedRegion": "All original geometry at Z>=1 mm. Foot joins only below Z=0.65 mm.",
+      "bottomRecess": "Original axial bore is radius 1 mm, Z0..8. Its opening is closed only below Z0.65; upper bore remains unchanged.",
+      "defaultTransform": {
+        "position": [
+          0,
+          0,
+          -6
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ]
+      },
+      "step": "STEP零件库/part4/一体陀尖/part4_宽球冠一体陀尖.step",
+      "stl": "过程资料/主体与陀尖设计V1/STL/p4-tip-wide-ball.stl",
+      "bounds": [
+        [
+          -9.656086163659,
+          -10.0,
+          -3.0
+        ],
+        [
+          9.656086163659,
+          10.0,
+          13.0
+        ]
+      ],
+      "dimensionsMm": [
+        19.312172327318,
+        20.0,
+        16.0
+      ],
+      "heightMm": 16.0,
+      "validStep": true,
+      "solidCount": 1,
+      "volumeMm3": 1614.055060397866,
+      "centerOfMassMm": [
+        -2.3269315691988396e-14,
+        2.6111961245176965e-14,
+        5.353025427951411
+      ],
+      "centerOffsetMm": 3.4975642565120106e-14,
+      "faceCount": 40,
+      "surfaceTypes": [
+        "CONE",
+        "CYLINDER",
+        "PLANE",
+        "SPHERE"
+      ],
+      "interfaceChecks": [
+        {
+          "region": "entire upper/interface volume Z >= 1.0 mm",
+          "missingVolumeMm3": 0.0,
+          "addedVolumeMm3": 0.0
+        }
+      ],
+      "baselineMissingVolumeMm3": 0,
+      "stepSha256": "2f03978c1ca8fb991df8f9f4f392213b5774a3df5512daf1f4b57015c91cb333",
+      "stlWatertight": true,
+      "stlWindingConsistent": true,
+      "stlTriangles": 13106,
+      "stlClosedShells": 2,
+      "analyticContactCheck": {
+        "surfaceType": "SPHERE",
+        "sphereCenterMm": [
+          4.385300500792e-15,
+          0.0,
+          3.0
+        ],
+        "radiusMm": 6.0,
+        "matchesMetadata": true
+      }
+    }
+  ]
+}

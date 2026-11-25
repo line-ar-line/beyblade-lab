@@ -1,0 +1,428 @@
+{
+  "stage": "read-only diagnosis; no fix authorized or implemented by this probe",
+  "rootCauseEvidence": "build_library.py SMOOTH_BODY_IDS includes only four p1-smooth-* IDs. p1-trilobe therefore retains unconditional area-weighted normals at welded vertices across CAD hard edges. Plane geometry remains flat while shading normals tilt toward adjacent walls.",
+  "sourceTrace": {
+    "path": "陀螺实验室/scripts/build_library.py",
+    "smoothBodyIdsLine": 41,
+    "gatedCallsLines": [
+      509,
+      523
+    ]
+  },
+  "parts": [
+    {
+      "id": "p1-trilobe",
+      "code": "P1-3L",
+      "meshSha256": "db30d2cf25b23ffce7a664080d45d3d50ea361a66351df013ccd233258530d86",
+      "catalogMeshHashMatchesFile": true,
+      "STEPHashMatchesCatalog": true,
+      "meshVertices": 11732,
+      "geometricWeldedVertices": 11732,
+      "triangles": 23464,
+      "horizontalFaces": 2504,
+      "horizontalCorners": 7512,
+      "horizontalCornerErrorsAbove1Deg": 7512,
+      "maxHorizontalCornerErrorDeg": 89.99598929736361,
+      "upperHorizontalFaces": 1998,
+      "upperHorizontalCornerErrorsAbove1Deg": 5994,
+      "perHorizontalLevel": [
+        {
+          "zMm": 0.0,
+          "faces": 420,
+          "corners": 1260,
+          "cornerNormalErrorsAbove1Deg": 1260,
+          "maxNormalErrorDeg": 14.000661267808093
+        },
+        {
+          "zMm": 4.0,
+          "faces": 44,
+          "corners": 132,
+          "cornerNormalErrorsAbove1Deg": 132,
+          "maxNormalErrorDeg": 81.05675699976341
+        },
+        {
+          "zMm": 5.0,
+          "faces": 42,
+          "corners": 126,
+          "cornerNormalErrorsAbove1Deg": 126,
+          "maxNormalErrorDeg": 87.16149553312391
+        },
+        {
+          "zMm": 11.8,
+          "faces": 180,
+          "corners": 540,
+          "cornerNormalErrorsAbove1Deg": 540,
+          "maxNormalErrorDeg": 88.41918127267567
+        },
+        {
+          "zMm": 12.0,
+          "faces": 406,
+          "corners": 1218,
+          "cornerNormalErrorsAbove1Deg": 1218,
+          "maxNormalErrorDeg": 78.04367940341206
+        },
+        {
+          "zMm": 13.0,
+          "faces": 712,
+          "corners": 2136,
+          "cornerNormalErrorsAbove1Deg": 2136,
+          "maxNormalErrorDeg": 89.99598929736361
+        },
+        {
+          "zMm": 16.1,
+          "faces": 280,
+          "corners": 840,
+          "cornerNormalErrorsAbove1Deg": 840,
+          "maxNormalErrorDeg": 88.57295833668148
+        },
+        {
+          "zMm": 17.1,
+          "faces": 420,
+          "corners": 1260,
+          "cornerNormalErrorsAbove1Deg": 1260,
+          "maxNormalErrorDeg": 83.90179146286923
+        }
+      ],
+      "edgesAtLeast20Deg": {
+        "edges": 5007,
+        "endpoints": 10014,
+        "unsplitEndpoints": 10014
+      },
+      "rightAngleEdges": {
+        "edges": 1790,
+        "endpoints": 3580,
+        "unsplitEndpoints": 3580
+      },
+      "obtuseEdges": {
+        "edges": 378,
+        "endpoints": 756,
+        "unsplitEndpoints": 756
+      },
+      "upperHorizontalTriangleAspectPercentiles": {
+        "50": 7.626258208238649,
+        "90": 76.9224146075734,
+        "99": 134.88775456767183,
+        "100": 135.09121339839305
+      },
+      "upperHorizontalTrianglesAspectAbove100": 152,
+      "upperHorizontalTrianglesAspectAbove1000": 0,
+      "CADGeometrySamples": [
+        {
+          "triangleIndex": 18523,
+          "reason": "max upper-plane normal error",
+          "planeZMm": 13.0,
+          "triangleCoordinatesMm": [
+            [
+              -15.64249,
+              -6.25,
+              13.0
+            ],
+            [
+              -15.701836,
+              -6.248238,
+              13.0
+            ],
+            [
+              -15.672176,
+              -6.249559,
+              13.0
+            ]
+          ],
+          "triangleAreaMm2": 1.306757299999326e-05,
+          "longestEdgeMm": 0.059372151384297696,
+          "aspectLongestEdgeOverMinAltitude": 134.8778522225122,
+          "nearestCADFaceIndex": 60,
+          "nearestCADFaceType": "PLANE",
+          "distanceToCADMm": 0.0,
+          "triangleNormal": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "CADNormalAtCentroid": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "triangleNormalErrorFromCADDeg": 0.0,
+          "worstCornerIndex": 2,
+          "displayCornerNormal": [
+            -0.025394,
+            -0.999678,
+            7e-05
+          ],
+          "displayCornerNormalErrorFromFaceDeg": 89.99598929736361,
+          "incidentTriangleCountAtCorner": 4,
+          "incidentFaceNormalZRange": [
+            -3.07303866623411e-05,
+            1.0
+          ]
+        },
+        {
+          "triangleIndex": 18940,
+          "reason": "max upper-plane triangle aspect",
+          "planeZMm": 13.0,
+          "triangleCoordinatesMm": [
+            [
+              -5.568182,
+              16.590521,
+              13.0
+            ],
+            [
+              -5.596185,
+              16.580656,
+              13.0
+            ],
+            [
+              -5.623882,
+              16.569967,
+              13.0
+            ]
+          ],
+          "triangleAreaMm2": 1.3046581000070954e-05,
+          "longestEdgeMm": 0.059371347601347324,
+          "aspectLongestEdgeOverMinAltitude": 135.09121339839305,
+          "nearestCADFaceIndex": 60,
+          "nearestCADFaceType": "PLANE",
+          "distanceToCADMm": 0.0,
+          "triangleNormal": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "CADNormalAtCentroid": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "triangleNormalErrorFromCADDeg": 0.0,
+          "worstCornerIndex": 1,
+          "displayCornerNormal": [
+            -0.346662,
+            0.93799,
+            0.000128
+          ],
+          "displayCornerNormalErrorFromFaceDeg": 89.99266613946425,
+          "incidentTriangleCountAtCorner": 4,
+          "incidentFaceNormalZRange": [
+            -1.7614703880620115e-05,
+            1.0
+          ]
+        }
+      ],
+      "sourceSTLPath": "过程资料/主体与陀尖设计V1/STL/p1-trilobe.stl",
+      "sourceSTLWatertight": true,
+      "sourceSTLWindingConsistent": true,
+      "orderedOrientedTrianglesEqualOriginalSTL": true,
+      "legacyAreaWeightedNormalsExactlyReproduceCurrentNormals": true,
+      "sourceAssetsUnchangedByProbe": true
+    },
+    {
+      "id": "p1-smooth-low",
+      "code": "P1-LC",
+      "meshSha256": "d9e0f9eace655ab89bbdf5bdd5196f3ce59506c4b75b10d659fb75fa837008ee",
+      "catalogMeshHashMatchesFile": true,
+      "STEPHashMatchesCatalog": true,
+      "meshVertices": 51065,
+      "geometricWeldedVertices": 43514,
+      "triangles": 87028,
+      "horizontalFaces": 3723,
+      "horizontalCorners": 11169,
+      "horizontalCornerErrorsAbove1Deg": 0,
+      "maxHorizontalCornerErrorDeg": 0.0,
+      "upperHorizontalFaces": 2967,
+      "upperHorizontalCornerErrorsAbove1Deg": 0,
+      "perHorizontalLevel": [
+        {
+          "zMm": 0.0,
+          "faces": 630,
+          "corners": 1890,
+          "cornerNormalErrorsAbove1Deg": 0,
+          "maxNormalErrorDeg": 0.0
+        },
+        {
+          "zMm": 4.0,
+          "faces": 64,
+          "corners": 192,
+          "cornerNormalErrorsAbove1Deg": 0,
+          "maxNormalErrorDeg": 0.0
+        },
+        {
+          "zMm": 5.0,
+          "faces": 62,
+          "corners": 186,
+          "cornerNormalErrorsAbove1Deg": 0,
+          "maxNormalErrorDeg": 0.0
+        },
+        {
+          "zMm": 11.8,
+          "faces": 268,
+          "corners": 804,
+          "cornerNormalErrorsAbove1Deg": 0,
+          "maxNormalErrorDeg": 0.0
+        },
+        {
+          "zMm": 12.0,
+          "faces": 599,
+          "corners": 1797,
+          "cornerNormalErrorsAbove1Deg": 0,
+          "maxNormalErrorDeg": 0.0
+        },
+        {
+          "zMm": 13.0,
+          "faces": 1052,
+          "corners": 3156,
+          "cornerNormalErrorsAbove1Deg": 0,
+          "maxNormalErrorDeg": 0.0
+        },
+        {
+          "zMm": 16.1,
+          "faces": 418,
+          "corners": 1254,
+          "cornerNormalErrorsAbove1Deg": 0,
+          "maxNormalErrorDeg": 0.0
+        },
+        {
+          "zMm": 17.1,
+          "faces": 630,
+          "corners": 1890,
+          "cornerNormalErrorsAbove1Deg": 0,
+          "maxNormalErrorDeg": 0.0
+        }
+      ],
+      "edgesAtLeast20Deg": {
+        "edges": 7489,
+        "endpoints": 14978,
+        "unsplitEndpoints": 1
+      },
+      "rightAngleEdges": {
+        "edges": 2778,
+        "endpoints": 5556,
+        "unsplitEndpoints": 0
+      },
+      "obtuseEdges": {
+        "edges": 598,
+        "endpoints": 1196,
+        "unsplitEndpoints": 0
+      },
+      "upperHorizontalTriangleAspectPercentiles": {
+        "50": 11.263178299491473,
+        "90": 115.41300892276819,
+        "99": 202.4474302727756,
+        "100": 203.4782542506391
+      },
+      "upperHorizontalTrianglesAspectAbove100": 373,
+      "upperHorizontalTrianglesAspectAbove1000": 0,
+      "CADGeometrySamples": [
+        {
+          "triangleIndex": 79375,
+          "reason": "max upper-plane normal error",
+          "planeZMm": 13.0,
+          "triangleCoordinatesMm": [
+            [
+              -16.394506,
+              -5.909143,
+              13.0
+            ],
+            [
+              -16.367832,
+              -5.938389,
+              13.0
+            ],
+            [
+              -16.354065,
+              -5.95261,
+              13.0
+            ]
+          ],
+          "triangleAreaMm2": 1.1649364000018844e-05,
+          "longestEdgeMm": 0.059370485681018964,
+          "aspectLongestEdgeOverMinAltitude": 151.28957125875613,
+          "nearestCADFaceIndex": 57,
+          "nearestCADFaceType": "PLANE",
+          "distanceToCADMm": 0.0,
+          "triangleNormal": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "CADNormalAtCentroid": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "triangleNormalErrorFromCADDeg": 0.0,
+          "worstCornerIndex": 0,
+          "displayCornerNormal": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "displayCornerNormalErrorFromFaceDeg": 0.0,
+          "incidentTriangleCountAtCorner": 4,
+          "incidentFaceNormalZRange": [
+            0.9999999999999999,
+            1.0
+          ]
+        },
+        {
+          "triangleIndex": 80093,
+          "reason": "max upper-plane triangle aspect",
+          "planeZMm": 13.0,
+          "triangleCoordinatesMm": [
+            [
+              16.590521,
+              -5.568182,
+              13.0
+            ],
+            [
+              16.577185,
+              -5.605452,
+              13.0
+            ],
+            [
+              16.584036,
+              -5.586883,
+              13.0
+            ]
+          ],
+          "triangleAreaMm2": 3.850293000031991e-06,
+          "longestEdgeMm": 0.039584110397985844,
+          "aspectLongestEdgeOverMinAltitude": 203.4782542506391,
+          "nearestCADFaceIndex": 57,
+          "nearestCADFaceType": "PLANE",
+          "distanceToCADMm": 0.0,
+          "triangleNormal": [
+            -0.0,
+            0.0,
+            1.0
+          ],
+          "CADNormalAtCentroid": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "triangleNormalErrorFromCADDeg": 0.0,
+          "worstCornerIndex": 0,
+          "displayCornerNormal": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "displayCornerNormalErrorFromFaceDeg": 0.0,
+          "incidentTriangleCountAtCorner": 8,
+          "incidentFaceNormalZRange": [
+            0.9999999999999999,
+            1.0
+          ]
+        }
+      ],
+      "sourceSTLPath": "过程资料/光顺主体设计V2_20261124/STL/p1-smooth-low.stl",
+      "sourceSTLWatertight": true,
+      "sourceSTLWindingConsistent": true,
+      "orderedOrientedTrianglesEqualOriginalSTL": true,
+      "legacyAreaWeightedNormalsExactlyReproduceCurrentNormals": false,
+      "sourceAssetsUnchangedByProbe": true
+    }
+  ]
+}

@@ -1,0 +1,621 @@
+{
+  "decomposition": {
+    "method": "cad-partitioned-coacd",
+    "pieces": 64,
+    "vertices": 5384,
+    "geometryHash": "fbe586b3b2f95029be97a76d6cfea8eeb63209acead92f2ba903804fd1dbbbc7",
+    "maxPieces": 64,
+    "partitionCount": 13,
+    "partitions": [
+      {
+        "name": "center",
+        "allocatedPieces": 32,
+        "sourceMeshSha256": "f3b44b93527e8e2bc2209834415f29342fccdccc88e7101072a93c5dddc78156",
+        "method": "coacd",
+        "packageVersion": "1.0.14",
+        "cacheKey": "459db8d3d0d4f43c687b9dd96c26619ad812bf306b20e21db83b23fffe741c88",
+        "sourceHash": "260cc163853b0c8dc599f36e4bbfe046194fec48321e37e88c61fc7c8ba9ac3e",
+        "geometryHash": "04baf82a768352ae2cc1fee1505ec5b0a804f5b622e1be0ee334e461f241624a",
+        "policy": {
+          "method": "coacd",
+          "quality": "study",
+          "concavity": 0.02,
+          "max_pieces": 32,
+          "max_vertices": 128,
+          "resolution": 3000,
+          "iterations": 120,
+          "seed": 0,
+          "roles": [
+            "ring"
+          ]
+        },
+        "pieces": 32,
+        "vertices": 2272,
+        "sourceVolumeMm3": 7907.175556213038,
+        "compoundSummedVolumeMm3": 9309.907058762426,
+        "volumeExpansionRatio": 0.17739981774493385,
+        "budgetReached": true,
+        "requestedConcavityGuaranteed": false,
+        "axisVoidProbes": 6,
+        "axisVoidFilledProbes": 0,
+        "decomposeSeconds": 11.56935424997937,
+        "cacheHit": "memory"
+      },
+      {
+        "name": "sector-00",
+        "allocatedPieces": 3,
+        "sourceMeshSha256": "e9d46934704f6d7c6dc1cc053bbe5869a57f89e2784c5b235853029afc87c7ed",
+        "method": "coacd",
+        "packageVersion": "1.0.14",
+        "cacheKey": "5de9daa92333d10c6650a139b4207ad80bc1f5323d1898f3a2591343dc055aba",
+        "sourceHash": "569eefbccac6fc86619419fec5db4ef6c60edb58d58fe065e528bb1eec7d41c7",
+        "geometryHash": "27fd5d3f0670f9725155ff11e8936ff96101f0a7eb1b679c5ad00d26f52c54ad",
+        "policy": {
+          "method": "coacd",
+          "quality": "study",
+          "concavity": 0.02,
+          "max_pieces": 3,
+          "max_vertices": 128,
+          "resolution": 3000,
+          "iterations": 120,
+          "seed": 0,
+          "roles": [
+            "ring"
+          ]
+        },
+        "pieces": 3,
+        "vertices": 341,
+        "sourceVolumeMm3": 690.5861728881397,
+        "compoundSummedVolumeMm3": 751.3607343824339,
+        "volumeExpansionRatio": 0.08800431268428888,
+        "budgetReached": true,
+        "requestedConcavityGuaranteed": false,
+        "axisVoidProbes": 6,
+        "axisVoidFilledProbes": 0,
+        "decomposeSeconds": 15.36982395790983,
+        "cacheHit": false
+      },
+      {
+        "name": "sector-01",
+        "allocatedPieces": 3,
+        "sourceMeshSha256": "130ebb7ef59c5210f8e44d142744f27c3a15b08698bb42e0a5ab0724ee07c0cc",
+        "method": "coacd",
+        "packageVersion": "1.0.14",
+        "cacheKey": "0495daa6bc4cbb5fe58d3194ca3cfc0bf50f182fabe95e52f1d55afaeb94a54e",
+        "sourceHash": "10edd487ca7196d417ab95019b40dc0936475303c08bb061a76c20bd665140a1",
+        "geometryHash": "dd1714b8af18d790f8db4deb5eb8891d7de55346021b266d4466732503abac42",
+        "policy": {
+          "method": "coacd",
+          "quality": "study",
+          "concavity": 0.02,
+          "max_pieces": 3,
+          "max_vertices": 128,
+          "resolution": 3000,
+          "iterations": 120,
+          "seed": 0,
+          "roles": [
+            "ring"
+          ]
+        },
+        "pieces": 3,
+        "vertices": 246,
+        "sourceVolumeMm3": 506.49359209484237,
+        "compoundSummedVolumeMm3": 665.1078040350321,
+        "volumeExpansionRatio": 0.31316133987829176,
+        "budgetReached": true,
+        "requestedConcavityGuaranteed": false,
+        "axisVoidProbes": 6,
+        "axisVoidFilledProbes": 0,
+        "decomposeSeconds": 19.353065708070062,
+        "cacheHit": false
+      },
+      {
+        "name": "sector-02",
+        "allocatedPieces": 3,
+        "sourceMeshSha256": "364757db26b0d168c1e204e70171d9194ef24bbae45f09a9a11de75ba5c966d8",
+        "method": "coacd",
+        "packageVersion": "1.0.14",
+        "cacheKey": "d0e980046489f9055cedbc988b0705b42fcf3176eb2791f086111875693f5676",
+        "sourceHash": "512076cb3e49d77566ebf93db1c173cf99297b76c655bb13ed64b82320528903",
+        "geometryHash": "5f1c03641571f6c78d3e37fe4b93beb6d1b419a31d56795f6c343ed3554cd41e",
+        "policy": {
+          "method": "coacd",
+          "quality": "study",
+          "concavity": 0.02,
+          "max_pieces": 3,
+          "max_vertices": 128,
+          "resolution": 3000,
+          "iterations": 120,
+          "seed": 0,
+          "roles": [
+            "ring"
+          ]
+        },
+        "pieces": 3,
+        "vertices": 316,
+        "sourceVolumeMm3": 523.1878398035378,
+        "compoundSummedVolumeMm3": 629.0525591724997,
+        "volumeExpansionRatio": 0.20234552738977096,
+        "budgetReached": true,
+        "requestedConcavityGuaranteed": false,
+        "axisVoidProbes": 6,
+        "axisVoidFilledProbes": 0,
+        "decomposeSeconds": 13.289034583955072,
+        "cacheHit": false
+      },
+      {
+        "name": "sector-03",
+        "allocatedPieces": 3,
+        "sourceMeshSha256": "88d636d7c820614f0fe86c62777d085d0dec8e0fe87980137ff09e1ff5cebab9",
+        "method": "coacd",
+        "packageVersion": "1.0.14",
+        "cacheKey": "f0a14c7871c46347c5a5e1277b38db7232a25d8d730f6cabe30805a61e24430a",
+        "sourceHash": "ce19de2708b4c2de91b46f178db45fe89b577994bacf0ccb5bffd8cd9475e663",
+        "geometryHash": "7f150ef5cd7cce736911b5c02a02634220211ff3aec1c3fc9cdc265bbd0e3ac9",
+        "policy": {
+          "method": "coacd",
+          "quality": "study",
+          "concavity": 0.02,
+          "max_pieces": 3,
+          "max_vertices": 128,
+          "resolution": 3000,
+          "iterations": 120,
+          "seed": 0,
+          "roles": [
+            "ring"
+          ]
+        },
+        "pieces": 3,
+        "vertices": 238,
+        "sourceVolumeMm3": 477.410921982761,
+        "compoundSummedVolumeMm3": 669.2510058199931,
+        "volumeExpansionRatio": 0.4018343003978433,
+        "budgetReached": true,
+        "requestedConcavityGuaranteed": false,
+        "axisVoidProbes": 6,
+        "axisVoidFilledProbes": 0,
+        "decomposeSeconds": 13.67058866599109,
+        "cacheHit": false
+      },
+      {
+        "name": "sector-04",
+        "allocatedPieces": 3,
+        "sourceMeshSha256": "9c7a43b6b8cfe111cff253664f431448e8c3d7111da3123f6f2a381be7bb5f7e",
+        "method": "coacd",
+        "packageVersion": "1.0.14",
+        "cacheKey": "445faa8f62dbd73527cb8fdd37a28a7d537c4dff4d4439d34f5bce27d1bcbfbf",
+        "sourceHash": "477de4224e7230c4c282fdcc33960299a716d86b927d057105e7bf3afa818e1f",
+        "geometryHash": "91a37eccd08bea4a99f8d8b35dbdf05083c2196a0a59d2a85437a2d7198aa5d4",
+        "policy": {
+          "method": "coacd",
+          "quality": "study",
+          "concavity": 0.02,
+          "max_pieces": 3,
+          "max_vertices": 128,
+          "resolution": 3000,
+          "iterations": 120,
+          "seed": 0,
+          "roles": [
+            "ring"
+          ]
+        },
+        "pieces": 3,
+        "vertices": 341,
+        "sourceVolumeMm3": 690.5820631648334,
+        "compoundSummedVolumeMm3": 881.172470342405,
+        "volumeExpansionRatio": 0.275985168662106,
+        "budgetReached": true,
+        "requestedConcavityGuaranteed": false,
+        "axisVoidProbes": 6,
+        "axisVoidFilledProbes": 0,
+        "decomposeSeconds": 25.568010375020094,
+        "cacheHit": false
+      },
+      {
+        "name": "sector-05",
+        "allocatedPieces": 3,
+        "sourceMeshSha256": "badda3a7fde94ca04a8270eda9e462b1f86381cfbfcd84824bf4239a30ee9ba9",
+        "method": "coacd",
+        "packageVersion": "1.0.14",
+        "cacheKey": "9fd4b57604e0d7cc3eeee241d6ac98e9d7ecf68d0ff70433f8af54ecc3e44133",
+        "sourceHash": "2e37bda6b03c429e8b04de059b0da083af103c21913be20c4848bf79113053b9",
+        "geometryHash": "483b5ae423f8b096e4988af4c12df4a2ea6d6d8b883c0ce278a9f4057672d516",
+        "policy": {
+          "method": "coacd",
+          "quality": "study",
+          "concavity": 0.02,
+          "max_pieces": 3,
+          "max_vertices": 128,
+          "resolution": 3000,
+          "iterations": 120,
+          "seed": 0,
+          "roles": [
+            "ring"
+          ]
+        },
+        "pieces": 3,
+        "vertices": 246,
+        "sourceVolumeMm3": 506.49868297511483,
+        "compoundSummedVolumeMm3": 578.3603794870453,
+        "volumeExpansionRatio": 0.14187933538113695,
+        "budgetReached": true,
+        "requestedConcavityGuaranteed": false,
+        "axisVoidProbes": 6,
+        "axisVoidFilledProbes": 0,
+        "decomposeSeconds": 18.096639915951528,
+        "cacheHit": false
+      },
+      {
+        "name": "sector-06",
+        "allocatedPieces": 3,
+        "sourceMeshSha256": "ee4d359ea74d6172fe35a25ee084bdfacfb6182b70a8e557aa20eb2076110d59",
+        "method": "coacd",
+        "packageVersion": "1.0.14",
+        "cacheKey": "4367fa1aa8d0ca1c95310b61341a59f73861e8d429ef0bbb91e4cbea5ce335ac",
+        "sourceHash": "5df0e05c6a9468700416ff1accdc6394e13d25653ddf8c543d6b899127169191",
+        "geometryHash": "ac7f8488d742b0556a22bd22bea3df0929e7dda116d972f275dcd012900e1afb",
+        "policy": {
+          "method": "coacd",
+          "quality": "study",
+          "concavity": 0.02,
+          "max_pieces": 3,
+          "max_vertices": 128,
+          "resolution": 3000,
+          "iterations": 120,
+          "seed": 0,
+          "roles": [
+            "ring"
+          ]
+        },
+        "pieces": 3,
+        "vertices": 314,
+        "sourceVolumeMm3": 523.1895398192897,
+        "compoundSummedVolumeMm3": 629.7581822004569,
+        "volumeExpansionRatio": 0.20369031540266658,
+        "budgetReached": true,
+        "requestedConcavityGuaranteed": false,
+        "axisVoidProbes": 6,
+        "axisVoidFilledProbes": 0,
+        "decomposeSeconds": 12.067565249977633,
+        "cacheHit": false
+      },
+      {
+        "name": "sector-07",
+        "allocatedPieces": 3,
+        "sourceMeshSha256": "b449d36009bc586b5c1037b0c832334b0751f754c3b268ce18651d778de30f5e",
+        "method": "coacd",
+        "packageVersion": "1.0.14",
+        "cacheKey": "c1ce3b6baf718007080a58158def2657471c706a66a4ebbf3c6598e8d0b55b5c",
+        "sourceHash": "45c01b53f0c6937d40c0e5f2dee072d0684259786685f11215b4f5abb47e5226",
+        "geometryHash": "32432dd54ebb284c4d2a5279bed01bb65d8c9ee383f1cd6a1a2a269dfcf3c5c6",
+        "policy": {
+          "method": "coacd",
+          "quality": "study",
+          "concavity": 0.02,
+          "max_pieces": 3,
+          "max_vertices": 128,
+          "resolution": 3000,
+          "iterations": 120,
+          "seed": 0,
+          "roles": [
+            "ring"
+          ]
+        },
+        "pieces": 3,
+        "vertices": 254,
+        "sourceVolumeMm3": 477.4128848802641,
+        "compoundSummedVolumeMm3": 632.4039788136404,
+        "volumeExpansionRatio": 0.324647907172108,
+        "budgetReached": true,
+        "requestedConcavityGuaranteed": false,
+        "axisVoidProbes": 6,
+        "axisVoidFilledProbes": 0,
+        "decomposeSeconds": 14.712858667015098,
+        "cacheHit": false
+      },
+      {
+        "name": "sector-08",
+        "allocatedPieces": 2,
+        "sourceMeshSha256": "c3d9617ddedb5c9e0226dab911fe67d069c600c4f6968ba18420e76f97b815fe",
+        "method": "coacd",
+        "packageVersion": "1.0.14",
+        "cacheKey": "970ed9192d3f5b49805c0d6460eff538a9bcfe05c3d131ef2c03cb58b7f463bf",
+        "sourceHash": "4db6c74d26828cb558b1f443bce344eb72b2bc4e0fba7d6440939c8032cb4d76",
+        "geometryHash": "cae1b90435f56f1e8de8cce51b696a96c2ad0c29009a10c255a37bcec463a773",
+        "policy": {
+          "method": "coacd",
+          "quality": "study",
+          "concavity": 0.02,
+          "max_pieces": 2,
+          "max_vertices": 128,
+          "resolution": 3000,
+          "iterations": 120,
+          "seed": 0,
+          "roles": [
+            "ring"
+          ]
+        },
+        "pieces": 2,
+        "vertices": 202,
+        "sourceVolumeMm3": 690.5835364099263,
+        "compoundSummedVolumeMm3": 773.2952567235523,
+        "volumeExpansionRatio": 0.11977076769540695,
+        "budgetReached": true,
+        "requestedConcavityGuaranteed": false,
+        "axisVoidProbes": 6,
+        "axisVoidFilledProbes": 0,
+        "decomposeSeconds": 14.31663658306934,
+        "cacheHit": false
+      },
+      {
+        "name": "sector-09",
+        "allocatedPieces": 2,
+        "sourceMeshSha256": "c92856c2d6e365e0c9ecf83b7352a11a6350b42f90e247b0b0ce6014a1baabe4",
+        "method": "coacd",
+        "packageVersion": "1.0.14",
+        "cacheKey": "6d56a657a662d2057aeedbe02ce316814b52b803f371d3765e78a0403c9b1c09",
+        "sourceHash": "107b252e0d77672029e099b6fe7bf8bac03eb9d7c2686953dffe59fa281ae36d",
+        "geometryHash": "0344774fbcbb02eb2bb48a5fdac9c6c6b08115f3c67916f3582a4884793d9420",
+        "policy": {
+          "method": "coacd",
+          "quality": "study",
+          "concavity": 0.02,
+          "max_pieces": 2,
+          "max_vertices": 128,
+          "resolution": 3000,
+          "iterations": 120,
+          "seed": 0,
+          "roles": [
+            "ring"
+          ]
+        },
+        "pieces": 2,
+        "vertices": 189,
+        "sourceVolumeMm3": 506.44572442347,
+        "compoundSummedVolumeMm3": 751.4655244507417,
+        "volumeExpansionRatio": 0.48380268252081393,
+        "budgetReached": true,
+        "requestedConcavityGuaranteed": false,
+        "axisVoidProbes": 6,
+        "axisVoidFilledProbes": 0,
+        "decomposeSeconds": 13.169190082931891,
+        "cacheHit": false
+      },
+      {
+        "name": "sector-10",
+        "allocatedPieces": 2,
+        "sourceMeshSha256": "96e5839d89dbdebaa1b3d0af8ee84c608f056bfeddb3d33c5283cd79d40c6a4f",
+        "method": "coacd",
+        "packageVersion": "1.0.14",
+        "cacheKey": "28bfdc9fa97f48be6d0df5930fa5fc1fca42c8ef0cfd832a4c059f6fbb2157d3",
+        "sourceHash": "5e7ef62d7cc4c8d464aa8db35a649bbf341ce66baaaeedbce7b221d2f33bd520",
+        "geometryHash": "cc308667efa26651d978ee4e48f285413d37bda637b6ae4cf27fbaa64cefb0b9",
+        "policy": {
+          "method": "coacd",
+          "quality": "study",
+          "concavity": 0.02,
+          "max_pieces": 2,
+          "max_vertices": 128,
+          "resolution": 3000,
+          "iterations": 120,
+          "seed": 0,
+          "roles": [
+            "ring"
+          ]
+        },
+        "pieces": 2,
+        "vertices": 254,
+        "sourceVolumeMm3": 523.1894091028486,
+        "compoundSummedVolumeMm3": 747.9682521705979,
+        "volumeExpansionRatio": 0.4296318678415034,
+        "budgetReached": true,
+        "requestedConcavityGuaranteed": false,
+        "axisVoidProbes": 6,
+        "axisVoidFilledProbes": 0,
+        "decomposeSeconds": 14.223986125085503,
+        "cacheHit": false
+      },
+      {
+        "name": "sector-11",
+        "allocatedPieces": 2,
+        "sourceMeshSha256": "01640533c72737e9b6dc21a9a2120374c7b70df8e1b064a367932dcfa2d30211",
+        "method": "coacd",
+        "packageVersion": "1.0.14",
+        "cacheKey": "dc9b2ae30cee7a938db23b3912baba27eea5504ca9c372ab9af225097d04f378",
+        "sourceHash": "31a0b37671079a4e9df21a05eff7bd464976c8d9f0f2bfada7ad040f3974909f",
+        "geometryHash": "cec1c9ccb3d471a2f81a080340fa83d11ff93a7d470f6ef9b3e57b794e97afa4",
+        "policy": {
+          "method": "coacd",
+          "quality": "study",
+          "concavity": 0.02,
+          "max_pieces": 2,
+          "max_vertices": 128,
+          "resolution": 3000,
+          "iterations": 120,
+          "seed": 0,
+          "roles": [
+            "ring"
+          ]
+        },
+        "pieces": 2,
+        "vertices": 171,
+        "sourceVolumeMm3": 477.4096818117284,
+        "compoundSummedVolumeMm3": 710.4921248451826,
+        "volumeExpansionRatio": 0.4882231171955427,
+        "budgetReached": true,
+        "requestedConcavityGuaranteed": false,
+        "axisVoidProbes": 6,
+        "axisVoidFilledProbes": 0,
+        "decomposeSeconds": 11.0435513749253,
+        "cacheHit": false
+      }
+    ],
+    "decomposeOrCacheSeconds": 185.23317966703326,
+    "requestedConcavityGuaranteed": false,
+    "axisVoidFilledProbes": 0,
+    "compoundSummedVolumeMm3": 17729.59533120601,
+    "summedVolumesIncludeOverlaps": true,
+    "massPropertiesFromContactPartitions": false,
+    "note": "Source CAD boolean partitions allocate a separate center budget and distribute the remaining budget over closed outer sectors. Overlapping hull volumes are not a union error estimate."
+  },
+  "occupancy": {
+    "method": "seeded uniform points; closed-source ray containment; convex-union halfspaces",
+    "samples": 50000,
+    "seed": 71593,
+    "boundsMm": [
+      [
+        -31.24873543,
+        -32.37936783,
+        -3.097429069339291e-07
+      ],
+      [
+        33.38447952,
+        32.42150532624901,
+        9.000000004986646
+      ]
+    ],
+    "boundingBoxVolumeMm3": 37694.60019107799,
+    "sourceMeshVolumeMm3": 14499.926813053358,
+    "outerBand": {
+      "minimumRadiusMm": 23.46440511394933,
+      "sourceMaximumRadiusMm": 33.52057873421333,
+      "radiusFraction": 0.7
+    },
+    "global": {
+      "sampleCount": 50000,
+      "sourceSolid": {
+        "count": 19495,
+        "volumeEstimateMm3": 14697.124614501306,
+        "volume95PercentIntervalMm3": [
+          14536.30338207231,
+          14858.583507067762
+        ]
+      },
+      "collisionUnion": {
+        "count": 22141,
+        "volumeEstimateMm3": 16691.922856613153,
+        "volume95PercentIntervalMm3": [
+          16527.977647547552,
+          16856.199231951778
+        ]
+      },
+      "falseFill": {
+        "count": 2769,
+        "volumeEstimateMm3": 2087.5269585818987,
+        "volume95PercentIntervalMm3": [
+          2013.2368077631183,
+          2164.3921906932965
+        ]
+      },
+      "missingSource": {
+        "count": 123,
+        "volumeEstimateMm3": 92.72871647005185,
+        "volume95PercentIntervalMm3": [
+          77.73961639471963,
+          110.59939170243645
+        ]
+      },
+      "falseFillPerSourceVolumeEstimate": 0.1420364195947679,
+      "missingPerSourceVolumeEstimate": 0.006309310079507566,
+      "falseFillAmongSourceVoid": 0.09077200458941158
+    },
+    "outerAttackBand": {
+      "sampleCount": 29535,
+      "sourceSolid": {
+        "count": 8915,
+        "volumeEstimateMm3": 6720.947214069205,
+        "volume95PercentIntervalMm3": [
+          6595.414004695911,
+          6848.343595706082
+        ]
+      },
+      "collisionUnion": {
+        "count": 10112,
+        "volumeEstimateMm3": 7623.355942643612,
+        "volume95PercentIntervalMm3": [
+          7491.507982097742,
+          7756.928423466774
+        ]
+      },
+      "falseFill": {
+        "count": 1317,
+        "volumeEstimateMm3": 992.8757690329942,
+        "volume95PercentIntervalMm3": [
+          941.3197091704407,
+          1047.1750995650204
+        ]
+      },
+      "missingSource": {
+        "count": 120,
+        "volumeEstimateMm3": 90.46704045858716,
+        "volume95PercentIntervalMm3": [
+          75.67765592916462,
+          108.13834764377458
+        ]
+      },
+      "falseFillPerSourceVolumeEstimate": 0.1477285473920359,
+      "missingPerSourceVolumeEstimate": 0.01346045989904655,
+      "falseFillAmongSourceVoid": 0.06387002909796315
+    },
+    "notes": [
+      "Union membership counts overlaps only once. Summed block volume is not used as a fill-error estimate.",
+      "Confidence intervals describe Monte Carlo sampling uncertainty, not source tessellation error or contact-distance error.",
+      "Outer attack band is radial, with the complete source/hull vertical range; it is not an assertion that all sampled surfaces collide in every match."
+    ],
+    "wallSeconds": 18.89196620893199
+  },
+  "exposedSurface": {
+    "method": "piece-area-weighted surface samples; 0.001 mm offset and unobstructed outward normal ray; closest source triangles",
+    "seed": 71594,
+    "requestedSamples": 12000,
+    "exposedSamples": 4806,
+    "global": {
+      "samples": 4806,
+      "absoluteDistanceMm": {
+        "median": 0.02072014190076816,
+        "p95": 1.0616071659449302,
+        "p99": 1.6222111763664773,
+        "sampleMaximum": 2.2904302463593
+      },
+      "outwardOffsetMm": {
+        "p95": 1.0616071659449302,
+        "p99": 1.6222111763664773,
+        "sampleMaximum": 2.2904302463593
+      },
+      "inwardOffsetMm": {
+        "p99": 0.06718053780264216,
+        "sampleMaximum": 0.24251501489518734
+      },
+      "fractionOverPoint1Mm": 0.3470661672908864,
+      "fractionOverPoint25Mm": 0.25634623387432376
+    },
+    "outerAttackBand": {
+      "samples": 2529,
+      "absoluteDistanceMm": {
+        "median": 0.029563698289927654,
+        "p95": 0.7648895179046564,
+        "p99": 1.3300922785899036,
+        "sampleMaximum": 2.2904302463593
+      },
+      "outwardOffsetMm": {
+        "p95": 0.7648895179046564,
+        "p99": 1.3300922785899036,
+        "sampleMaximum": 2.2904302463593
+      },
+      "inwardOffsetMm": {
+        "p99": 0.08528836031090996,
+        "sampleMaximum": 0.24251501489518734
+      },
+      "fractionOverPoint1Mm": 0.3139580862000791,
+      "fractionOverPoint25Mm": 0.2210359826018189
+    },
+    "minimumOuterRadiusMm": 23.46440511394933,
+    "notes": [
+      "Sample maxima and percentiles do not guarantee a Hausdorff error bound.",
+      "Normal-ray accessibility excludes buried partitions and internal cracks; it can omit a true concavity accessible only along an oblique direction.",
+      "This measures a geometric proxy offset, not a calibrated outcome or a guarantee that each sampled location is reachable by an opponent.",
+      "Coincident overlapping convex faces can be sampled more than once; the metrics are a diagnostic distribution, not exact union surface area."
+    ],
+    "wallSeconds": 3.2807945830281824
+  }
+}

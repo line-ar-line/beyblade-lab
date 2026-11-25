@@ -1,0 +1,19 @@
+{
+  "partId": "p4-tip-flat",
+  "heightMm": 16.0,
+  "contactDiameterMm": 1.2,
+  "contactAreaMm2": 1.1309733552923256,
+  "oldContactDiameterMm": 2.9,
+  "oldContactAreaMm2": 6.60519855417254,
+  "areaReductionPercent": 82.87752675386444,
+  "interfaceChecks": [
+    {
+      "region": "entire upper/interface volume Z >= 1.0 mm",
+      "missingVolumeMm3": 0.0,
+      "addedVolumeMm3": 0.0
+    }
+  ],
+  "validSingleSolid": true,
+  "stepSha256": "f371a8be3ed8a207e09bc01eb5852b34a4fba3599da315613a2134bf67b5bc9b",
+  "note": "仅几何与接口验证；尚未实物打印或形成可靠对战结论。"
+}

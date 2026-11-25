@@ -1,0 +1,163 @@
+[
+  {
+    "part": 1,
+    "original_source": "obj_1_(未保存)-SOLID-5.stl",
+    "source_sha256": "e8279becd5e1671a99e69f1934cc55e53f32b418cdba37484042bb178af950e5",
+    "reference_file": "STL/part_01_source.stl",
+    "original_origin_mm": [
+      354.5014690813254,
+      119.0763941263817,
+      -7.34862837248329e-10
+    ],
+    "z_levels": [
+      0,
+      0.2,
+      0.4,
+      4,
+      4.5,
+      5,
+      6.2,
+      7.5,
+      8.5,
+      9.35,
+      10,
+      11.25,
+      11.8,
+      12,
+      12.95,
+      13,
+      13.95,
+      14.5,
+      15.5,
+      16.1,
+      17.1
+    ]
+  },
+  {
+    "part": 2,
+    "original_source": "obj_2_(未保存)-SOLID-3.stl",
+    "source_sha256": "e46237b9b7c6ab6891d9ccfa6e963616e4e5279ac6efa226da319b288a688853",
+    "reference_file": "STL/part_02_source.stl",
+    "original_origin_mm": [
+      125.99962547452702,
+      -126.00037466376585,
+      -7.348632813375389e-10
+    ],
+    "z_levels": [
+      0,
+      0.4,
+      1,
+      2,
+      2.6,
+      5.6,
+      6.6,
+      7,
+      7.6
+    ]
+  },
+  {
+    "part": 3,
+    "original_source": "obj_3_(未保存)-SOLID-1.stl",
+    "source_sha256": "26393dbb778bcdddba7faf9a561d0b263712d23fbb8fbdef84049b734e23d555",
+    "reference_file": "STL/part_03_source.stl",
+    "original_origin_mm": [
+      142.8560791015625,
+      90.0,
+      -1.4697265626750777e-09
+    ],
+    "z_levels": [
+      0.0,
+      0.2,
+      0.4,
+      1.6,
+      1.8,
+      2.0,
+      4.7,
+      4.9,
+      5.1,
+      8.2,
+      8.3007,
+      8.4,
+      10.0,
+      10.1001,
+      10.2
+    ]
+  },
+  {
+    "part": 4,
+    "original_source": "obj_4_(未保存)-SOLID-5.stl",
+    "source_sha256": "14566484721df02bd4d394cf512511b91935d2e5312853e87fd9eee75ff7b41f",
+    "reference_file": "STL/part_04_source.stl",
+    "original_origin_mm": [
+      98.70000076293945,
+      90.00000762939453,
+      0.0
+    ],
+    "z_levels": [
+      0.0,
+      0.25,
+      0.5,
+      0.75,
+      1.0,
+      1.25,
+      1.5,
+      1.75,
+      2.0,
+      2.25,
+      2.5,
+      2.75,
+      3.0,
+      4.0,
+      4.2,
+      5.8,
+      6.0,
+      7.0,
+      8.0,
+      10.4,
+      10.6,
+      10.8,
+      11.0,
+      13.0
+    ]
+  },
+  {
+    "part": 5,
+    "original_source": "obj_5_(未保存)-SOLID-2.stl",
+    "source_sha256": "c86e098d7d894489ae297dcfb478bce50f8cf48ac037fabf00a3ef6d30914303",
+    "reference_file": "STL/part_05_source.stl",
+    "original_origin_mm": [
+      293.0032569671361,
+      116.57525930293184,
+      1.5814207721120965e-09
+    ],
+    "z_levels": [
+      0,
+      0.4,
+      1,
+      1.4,
+      2,
+      3.4,
+      5
+    ]
+  },
+  {
+    "part": 6,
+    "original_source": "obj_6_(未保存)-SOLID-3.stl",
+    "source_sha256": "cbab6c064bdd2e41a5a280ede5df08ae00cd13794a1c291784f8a1600409f724",
+    "reference_file": "STL/part_06_source.stl",
+    "original_origin_mm": [
+      328.6534872323375,
+      63.42474166377012,
+      0.0
+    ],
+    "z_levels": [
+      0,
+      0.4,
+      1,
+      1.4,
+      2,
+      3.4,
+      5
+    ]
+  }
+]

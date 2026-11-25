@@ -1,0 +1,50 @@
+{
+  "p1-smooth-low": {
+    "vertices": 43514,
+    "triangles": 87028,
+    "horizontalTriangles": 3723,
+    "horizontalCornersWithNormalsOver1Degree": 11169,
+    "maxHorizontalNormalErrorDegrees": 89.9982238308348,
+    "hardAdjacentEdgesOver20Degrees": 7489,
+    "skinAdjacencyEdgeCount": 102047,
+    "skinMaxDihedralDegrees": 109.3167045868127,
+    "skinEdgesOver20Degrees": 637,
+    "meshSha256": "5c2f36b552b227258127826ca067982fc8e4216c5effb253b3615faa97d11e25"
+  },
+  "p1-smooth-high": {
+    "vertices": 30029,
+    "triangles": 60058,
+    "horizontalTriangles": 3723,
+    "horizontalCornersWithNormalsOver1Degree": 11169,
+    "maxHorizontalNormalErrorDegrees": 89.9982238308348,
+    "hardAdjacentEdgesOver20Degrees": 7489,
+    "skinAdjacencyEdgeCount": 61597,
+    "skinMaxDihedralDegrees": 109.3167045868127,
+    "skinEdgesOver20Degrees": 637,
+    "meshSha256": "8aaf0df5c4c26e10f820d003b01fde54dc66e15fa130bc7bda7a2697a3966429"
+  },
+  "p1-smooth-triwave": {
+    "vertices": 49522,
+    "triangles": 99044,
+    "horizontalTriangles": 3723,
+    "horizontalCornersWithNormalsOver1Degree": 11169,
+    "maxHorizontalNormalErrorDegrees": 89.9982238308348,
+    "hardAdjacentEdgesOver20Degrees": 7489,
+    "skinAdjacencyEdgeCount": 118797,
+    "skinMaxDihedralDegrees": 109.3167045868127,
+    "skinEdgesOver20Degrees": 637,
+    "meshSha256": "1799650e245061dbae21dc0a88f0172c44a1a4f65b9226f72d5928fb2c2a5dda"
+  },
+  "p1-smooth-mid": {
+    "vertices": 55461,
+    "triangles": 110922,
+    "horizontalTriangles": 3723,
+    "horizontalCornersWithNormalsOver1Degree": 11169,
+    "maxHorizontalNormalErrorDegrees": 89.9982238308348,
+    "hardAdjacentEdgesOver20Degrees": 7489,
+    "skinAdjacencyEdgeCount": 137630,
+    "skinMaxDihedralDegrees": 109.3167045868127,
+    "skinEdgesOver20Degrees": 637,
+    "meshSha256": "4e44123f7854349b4add5960f02d135ae85518f54f14cdd4a5c3dbb62c2f1cfc"
+  }
+}

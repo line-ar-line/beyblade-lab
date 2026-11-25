@@ -1,0 +1,75 @@
+import { useEffect, useMemo, useState } from 'react';
+import { ArrowDownToLine, ArrowUpRight, ChevronDown, ClipboardCheck, LoaderCircle, Search } from 'lucide-react';
+import { ROLES } from '../types';
+import type { AssemblyConfig, PartDefinition, Role } from '../types';
+
+interface BaselinePart {
+  id: string; name: string; role: Role;
+  massG_uniformPLA: number; heightMm: number; diameterEnvelopeMm: number;
+  comZMm: number; radialCOMOffsetMm: number; radiusOfGyrationZMm: number;
+  IzzKgM2_uniformPLA: number;
+}
+interface BaselineSnapshot {
+  schemaVersion: number; sourcePath: string; sourceSha256: string;
+  sourceModifiedAt: string; copiedAt: string; densityGcm3: number; parts: BaselinePart[];
+}
+interface Props {
+  configs: [AssemblyConfig, AssemblyConfig] | null;
+  parts: PartDefinition[];
+  metrics: { massG: number; inertia: number; heightMm: number; radiusMm: number }[];
+  onEdit: (index: 0 | 1) => void;
+  onInspect: (id: string) => void;
+}
+const fixed = (n: number, digits = 2) => Number.isFinite(n) ? n.toFixed(digits) : '—';
+const scientific = (n: number) => Number.isFinite(n) ? n.toExponential(3) : '—';
+
+export default function DesignEvaluation({ configs, parts, metrics, onEdit, onInspect }: Props) {
+  const [baseline, setBaseline] = useState<BaselineSnapshot | null>(null);
+  const [error, setError] = useState('');
+  const [request, setRequest] = useState(0);
+  const [role, setRole] = useState<Role | 'all'>('all');
+  const [query, setQuery] = useState('');
+  const available = useMemo(() => new Set(parts.map(part => part.id)), [parts]);
+
+  useEffect(() => {
+    const controller = new AbortController();
+    setError('');
+    fetch('/data/research/baseline-properties.json', { signal: controller.signal }).then(async response => {
+      if (!response.ok) throw new Error(`基线物性读取失败（${response.status}）。`);
+      const data = await response.json() as BaselineSnapshot;
+      if (data.schemaVersion !== 1 || !Array.isArray(data.parts) || !Number.isFinite(data.densityGcm3)) throw new Error('基线物性文件格式不正确。');
+      if (!controller.signal.aborted) setBaseline(data);
+    }).catch(caught => {
+      if (!controller.signal.aborted) setError(caught instanceof Error ? caught.message : '基线物性读取失败。');
+    });
+    return () => controller.abort();
+  }, [request]);
+
+  const rows = useMemo(() => baseline?.parts.filter(part => available.has(part.id) && (role === 'all' || part.role === role) && `${part.id} ${part.name}`.toLowerCase().includes(query.trim().toLowerCase())) || [], [baseline, available, role, query]);
+
+  return <section className="design-evaluation" aria-label="设计评估">
+    <div className="evaluation-heading"><div><span className="eyebrow">DESIGN EVALUATION</span><h1>设计评估</h1><p>核对当前配件的质量、尺寸与惯量，支持实物测量校准。</p></div><span className="evaluation-status"><ClipboardCheck size={14} />当前配件物性</span></div>
+
+    <div className="evaluation-assemblies">{([0, 1] as const).map(index => {
+      const config = configs?.[index];
+      const calibrated = config ? ROLES.filter(item => config.massOverridesG?.[config.selections[item.id]] !== undefined).length : 0;
+      return <article className={`evaluation-assembly evaluation-assembly-${index}`} key={index}>
+        <div className="evaluation-assembly-title"><span className={`pilot-letter pilot-${index}`}>{index ? 'B' : 'A'}</span><div><small>当前模拟输入</small><h2>{config?.name || '正在载入装配…'}</h2></div><button className="icon-button" type="button" aria-label={`编辑陀螺${index ? 'B' : 'A'}质量与装配`} disabled={!config} onClick={() => onEdit(index)}><ArrowUpRight size={17} /></button></div>
+        <dl><div><dt>组合质量</dt><dd>{fixed(metrics[index]?.massG)}<small>g</small></dd></div><div><dt>组合总高</dt><dd>{fixed(metrics[index]?.heightMm)}<small>mm</small></dd></div><div><dt>绕装配轴惯量 Izz</dt><dd className="small-value">{scientific(metrics[index]?.inertia)}<small>kg·m²</small></dd></div></dl>
+        <p>{calibrated ? `${calibrated}/5 个配件使用实测质量；其余采用 CAD 体积与所选密度。` : '质量采用 CAD 体积与所选密度，可在装配台逐件校准。'}</p>
+      </article>;
+    })}</div>
+
+    <section className="evaluation-pending" aria-label="对战评估进展"><ClipboardCheck size={25} /><div><h3>对战选型结果待验证</h3><p>目前没有足以指导实物选型的可靠对战结论。B、R、T 研究系列已撤下，旧研究矩阵已归档。</p></div></section>
+
+    <section className="evaluation-baseline" aria-labelledby="baseline-title">
+      <div className="evaluation-baseline-heading"><div><h2 id="baseline-title">零件基线物性</h2><p>均匀实心 PLA · 密度 {fixed(baseline?.densityGcm3 ?? 1.24)} g/cm³ · 零件源坐标</p></div><a className="quiet-button" href="/data/research/baseline-properties.csv" download><ArrowDownToLine size={13} />下载原始 CSV</a></div>
+      <div className="evaluation-filters"><label className="search-field"><Search size={14} /><input aria-label="搜索基线物性零件" placeholder="搜索零件名称或 ID" value={query} onChange={event => setQuery(event.currentTarget.value)} /></label><label className="evaluation-role-filter"><select aria-label="筛选基线物性类型" value={role} onChange={event => setRole(event.currentTarget.value as Role | 'all')}><option value="all">全部配件</option>{ROLES.map(item => <option value={item.id} key={item.id}>{item.label}</option>)}</select><ChevronDown size={12} /></label><span>{rows.length} / {baseline?.parts.length ?? 0} 件</span></div>
+      {error ? <div className="evaluation-data-message" role="alert"><p>{error}</p><button className="quiet-button" type="button" onClick={() => setRequest(value => value + 1)}>重新读取</button></div> : !baseline ? <div className="evaluation-data-message" role="status"><LoaderCircle size={19} /><p>正在读取已归档的基线物性…</p></div> : <>
+        <div className="evaluation-table-scroll" tabIndex={0} role="region" aria-label="基线物性表，可横向滚动"><table className="evaluation-table"><thead><tr><th scope="col">零件</th><th scope="col">质量 <small>g</small></th><th scope="col">高度 <small>mm</small></th><th scope="col">包络直径 <small>mm</small></th><th scope="col">质心 Z <small>mm</small></th><th scope="col">径向偏心 <small>mm</small></th><th scope="col">回转半径 kz <small>mm</small></th><th scope="col">Izz <small>kg·m²</small></th></tr></thead><tbody>{rows.map(part => <tr key={part.id}><th scope="row"><button type="button" disabled={!available.has(part.id)} onClick={() => onInspect(part.id)}><b>{part.name}</b><small>{part.id}</small></button></th><td>{fixed(part.massG_uniformPLA, 3)}</td><td>{fixed(part.heightMm)}</td><td>{fixed(part.diameterEnvelopeMm)}</td><td>{fixed(part.comZMm, 3)}</td><td>{fixed(part.radialCOMOffsetMm, 4)}</td><td>{fixed(part.radiusOfGyrationZMm, 3)}</td><td>{scientific(part.IzzKgM2_uniformPLA)}</td></tr>)}</tbody></table>{rows.length === 0 && <div className="evaluation-data-message"><p>没有匹配的基线零件。</p><button className="quiet-button" type="button" onClick={() => { setQuery(''); setRole('all'); }}>清除筛选</button></div>}</div>
+        <p className="evaluation-table-note">这些数值来自已归档的 CAD 物性快照，不随上方的实测质量校准改变。质心 Z 是各零件的源坐标值，不能直接比较为整机的接地重心高度；kz = √(Izz/m)，描述质量绕轴分布。</p>
+        <details className="evaluation-provenance"><summary>数据来源与版本 <ChevronDown size={12} /></summary><dl><div><dt>来源</dt><dd>{baseline.sourcePath}</dd></div><div><dt>源文件时间</dt><dd>{new Date(baseline.sourceModifiedAt).toLocaleString('zh-CN', { hour12: false })}</dd></div><div><dt>SHA-256</dt><dd>{baseline.sourceSha256}</dd></div></dl><a href="/data/research/baseline-properties.json" download>下载带来源信息的 JSON <ArrowDownToLine size={11} /></a></details>
+      </>}
+    </section>
+  </section>;
+}

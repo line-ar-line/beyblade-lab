@@ -1,0 +1,119 @@
+{
+  "at": "2026-11-22T21:56:57.085Z",
+  "passed": true,
+  "sourceDirectory": "/Users/linearline/工学创新实践/战斗陀螺项目/研究与优化/2026-11-23_四小时迭代/数值验证/v5_显式混合映射协议烟测_完整sourceHash",
+  "sourceHashes": {
+    "run.json": "b2de9388e09ce49ee1dd659bf4acada901d83c64a4f9f8e85019dd89e114ef54",
+    "results.jsonl": "19b5ba088a7d7551fe71499813681bc28eade1e9980d3a2b70da0e3d63f4f78c"
+  },
+  "frontendSourceHash": "e264d6ee82c09a1ab3da57be958b7e84c93088f8f60d69737ab07c5b4d52c82d",
+  "engineCodeHash": "0d964121056fcf6e98a8fe527c4c89aec4c0097372a195bc720f7b570623b340",
+  "planHash": "eba874a756f81e738f8ae2d3f2e8dbb1677aff0eb248869f85ddd65f12472d74",
+  "valid": 4,
+  "completePhysicalSnapshots": 4,
+  "importKind": "import",
+  "intendedUse": "protocol smoke only; raw imports retain unconfirmed-purpose notice",
+  "conditions": [
+    {
+      "label": "同旋转能 · 同向 · 逐装配：original-gale 凸分解≤64块 / reference CAD 外缘细分≤128块 · study · 平面",
+      "stats": {
+        "wins": 0,
+        "draws": 2,
+        "losses": 0,
+        "invalid": 0,
+        "valid": 2,
+        "seeds": 1,
+        "winRate": 0,
+        "scoreRate": 0.5,
+        "interval": null
+      },
+      "actual": [
+        {
+          "id": "reference",
+          "massKg": 0.034417478926300954,
+          "ring": [
+            {
+              "partId": "R01-low-recoil",
+              "method": "cad-loft",
+              "pieces": 128,
+              "sourceHash": "d3c8b57d40da3b65429cdf5b905a630579e34613c811b2c9a2f423fb06e4468e",
+              "geometryHash": "4de70b289e087f5d4e65ebe850c0191ddcb9311f882055586b2f8fa2c9aba7e8"
+            }
+          ]
+        },
+        {
+          "id": "original-gale",
+          "massKg": 0.03688356520095486,
+          "ring": [
+            {
+              "partId": "ring-gale-final",
+              "method": "coacd",
+              "pieces": 64,
+              "sourceHash": "6b492ee96d36d19cd79670a3e2c244a592aee6da551c4a9720a4455296404a22",
+              "geometryHash": "9f39a1808fc627590cf2fb8992e844e7082f01c18fa038346a26a899d6fd56a9"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "同旋转能 · 同向 · 逐装配：original-gale 凸分解≤128块 / reference CAD 外缘细分≤128块 · study · 平面",
+      "stats": {
+        "wins": 0,
+        "draws": 2,
+        "losses": 0,
+        "invalid": 0,
+        "valid": 2,
+        "seeds": 1,
+        "winRate": 0,
+        "scoreRate": 0.5,
+        "interval": null
+      },
+      "actual": [
+        {
+          "id": "reference",
+          "massKg": 0.034417478926300954,
+          "ring": [
+            {
+              "partId": "R01-low-recoil",
+              "method": "cad-loft",
+              "pieces": 128,
+              "sourceHash": "d3c8b57d40da3b65429cdf5b905a630579e34613c811b2c9a2f423fb06e4468e",
+              "geometryHash": "4de70b289e087f5d4e65ebe850c0191ddcb9311f882055586b2f8fa2c9aba7e8"
+            }
+          ]
+        },
+        {
+          "id": "original-gale",
+          "massKg": 0.03688356520095486,
+          "ring": [
+            {
+              "partId": "ring-gale-final",
+              "method": "coacd",
+              "pieces": 128,
+              "sourceHash": "6b492ee96d36d19cd79670a3e2c244a592aee6da551c4a9720a4455296404a22",
+              "geometryHash": "4183cbe44451ef9bc25253717a072289d681e121b6bf4592056399e05c53b149"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "oldCoarse": {
+    "sourceDirectory": "/Users/linearline/工学创新实践/战斗陀螺项目/研究与优化/2026-11-23_四小时迭代/对战结果/v2-coarse-single-factor/runs/reference--same-rpm--same-direction",
+    "valid": 18,
+    "label": "同 RPM · 同向 · 整体凸包 · preview · 浅碗",
+    "separateFromV5": true
+  },
+  "defaultBatchIndexHash": "54d67cfb2a7504aae8bf35864606e6fe5ebe0dc62fe6722dc571c4d42acd7757",
+  "notes": [
+    "Did not publish smoke data or change the default batch index.",
+    "Actual collider identities are checked for consistency within each assembly and declared policy; distinct budgets remain distinct conditions."
+  ],
+  "importableSmokeBundle": {
+    "path": "docs/validation/v5-native-smoke-import.json",
+    "kind": "smoke",
+    "records": 4,
+    "defaultIndexModified": false
+  }
+}

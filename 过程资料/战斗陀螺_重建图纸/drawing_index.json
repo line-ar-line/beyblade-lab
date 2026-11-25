@@ -1,0 +1,44 @@
+[
+  {
+    "part": 1,
+    "pages": 13,
+    "dimensions": 56,
+    "pdf": "PDF/part_01_重建图册.pdf",
+    "dense_sections": 508
+  },
+  {
+    "part": 2,
+    "pages": 13,
+    "dimensions": 30,
+    "pdf": "PDF/part_02_重建图册.pdf",
+    "dense_sections": 94
+  },
+  {
+    "part": 3,
+    "pages": 10,
+    "dimensions": 34,
+    "pdf": "PDF/part_03_重建图册.pdf",
+    "dense_sections": 116
+  },
+  {
+    "part": 4,
+    "pages": 10,
+    "dimensions": 40,
+    "pdf": "PDF/part_04_重建图册.pdf",
+    "dense_sections": 153
+  },
+  {
+    "part": 5,
+    "pages": 15,
+    "dimensions": 33,
+    "pdf": "PDF/part_05_重建图册.pdf",
+    "dense_sections": 91
+  },
+  {
+    "part": 6,
+    "pages": 15,
+    "dimensions": 33,
+    "pdf": "PDF/part_06_重建图册.pdf",
+    "dense_sections": 97
+  }
+]

@@ -1,0 +1,193 @@
+{
+  "decomposition": {
+    "method": "coacd",
+    "packageVersion": "1.0.14",
+    "cacheKey": "5824c9438f9fe3c0738ec924b5d971b65afefe700fc1fd9d51312283947c56ed",
+    "sourceHash": "cd4938466313842d68826d168133257d23d02b1b2fbd9b5b721e21e7a407a968",
+    "geometryHash": "fc2005dd8244940cb6de1634f6c1758427b1c779751f9c13cfbdd2d6171853d5",
+    "policy": {
+      "method": "coacd",
+      "quality": "study",
+      "concavity": 0.02,
+      "max_pieces": 64,
+      "max_vertices": 128,
+      "resolution": 3000,
+      "iterations": 120,
+      "seed": 0,
+      "roles": [
+        "ring"
+      ]
+    },
+    "pieces": 64,
+    "vertices": 4695,
+    "sourceVolumeMm3": 14498.04627295481,
+    "compoundSummedVolumeMm3": 14899.354616472692,
+    "volumeExpansionRatio": 0.027680167104066733,
+    "budgetReached": true,
+    "requestedConcavityGuaranteed": false,
+    "axisVoidProbes": 6,
+    "axisVoidFilledProbes": 0,
+    "decomposeSeconds": 91.38862316601444,
+    "cacheHit": false
+  },
+  "occupancy": {
+    "method": "seeded uniform points; closed-source ray containment; convex-union halfspaces",
+    "samples": 30000,
+    "seed": 71593,
+    "boundsMm": [
+      [
+        -30.286407,
+        -32.570583,
+        -0.0
+      ],
+      [
+        33.987431,
+        32.570572,
+        7.6
+      ]
+    ],
+    "boundingBoxVolumeMm3": 31820.22753138196,
+    "sourceMeshVolumeMm3": 14498.04627295481,
+    "outerBand": {
+      "minimumRadiusMm": 23.7912017,
+      "sourceMaximumRadiusMm": 33.987431,
+      "radiusFraction": 0.7
+    },
+    "global": {
+      "sampleCount": 30000,
+      "sourceSolid": {
+        "count": 13680,
+        "volumeEstimateMm3": 14510.023754310174,
+        "volume95PercentIntervalMm3": [
+          14330.876281085564,
+          14689.529740835915
+        ]
+      },
+      "collisionUnion": {
+        "count": 13715,
+        "volumeEstimateMm3": 14547.147353096787,
+        "volume95PercentIntervalMm3": [
+          14367.958518165218,
+          14726.685195294984
+        ]
+      },
+      "falseFill": {
+        "count": 564,
+        "volumeEstimateMm3": 598.2202775899809,
+        "volume95PercentIntervalMm3": [
+          551.240087549485,
+          649.1212994601024
+        ]
+      },
+      "missingSource": {
+        "count": 529,
+        "volumeEstimateMm3": 561.0966788033686,
+        "volume95PercentIntervalMm3": [
+          515.6332726694748,
+          610.4904228013878
+        ]
+      },
+      "falseFillPerSourceVolumeEstimate": 0.0412280701754386,
+      "missingPerSourceVolumeEstimate": 0.038669590643274854,
+      "falseFillAmongSourceVoid": 0.03455882352941177
+    },
+    "outerAttackBand": {
+      "sampleCount": 17416,
+      "sourceSolid": {
+        "count": 5918,
+        "volumeEstimateMm3": 6277.070217690615,
+        "volume95PercentIntervalMm3": [
+          6135.021591608877,
+          6421.5855239245175
+        ]
+      },
+      "collisionUnion": {
+        "count": 5749,
+        "volumeEstimateMm3": 6097.81626926383,
+        "volume95PercentIntervalMm3": [
+          5957.356283641597,
+          6240.7888356048115
+        ]
+      },
+      "falseFill": {
+        "count": 220,
+        "volumeEstimateMm3": 233.34833523013438,
+        "volume95PercentIntervalMm3": [
+          204.57037915482687,
+          266.1405538741499
+        ]
+      },
+      "missingSource": {
+        "count": 389,
+        "volumeEstimateMm3": 412.60228365691944,
+        "volume95PercentIntervalMm3": [
+          373.80548271100656,
+          455.3674466049561
+        ]
+      },
+      "falseFillPerSourceVolumeEstimate": 0.03717472118959108,
+      "missingPerSourceVolumeEstimate": 0.06573166610341331,
+      "falseFillAmongSourceVoid": 0.019133762393459732
+    },
+    "notes": [
+      "Union membership counts overlaps only once. Summed block volume is not used as a fill-error estimate.",
+      "Confidence intervals describe Monte Carlo sampling uncertainty, not source tessellation error or contact-distance error.",
+      "Outer attack band is radial, with the complete source/hull vertical range; it is not an assertion that all sampled surfaces collide in every match."
+    ],
+    "wallSeconds": 7.085214958060533
+  },
+  "exposedSurface": {
+    "method": "piece-area-weighted surface samples; 0.001 mm offset and unobstructed outward normal ray; closest source triangles",
+    "seed": 71594,
+    "requestedSamples": 12000,
+    "exposedSamples": 4389,
+    "global": {
+      "samples": 4389,
+      "absoluteDistanceMm": {
+        "median": 0.03553111451073684,
+        "p95": 0.3585998830404097,
+        "p99": 0.6720526184614678,
+        "sampleMaximum": 2.195105619420725
+      },
+      "outwardOffsetMm": {
+        "p95": 0.34694972047273326,
+        "p99": 0.6466955155807781,
+        "sampleMaximum": 0.9001685627247134
+      },
+      "inwardOffsetMm": {
+        "p99": 0.15211675073677883,
+        "sampleMaximum": 2.195105619420725
+      },
+      "fractionOverPoint1Mm": 0.29254955570745045,
+      "fractionOverPoint25Mm": 0.10412394622920938
+    },
+    "outerAttackBand": {
+      "samples": 2314,
+      "absoluteDistanceMm": {
+        "median": 0.033398610641062976,
+        "p95": 0.3932124244872498,
+        "p99": 0.7378106525326514,
+        "sampleMaximum": 1.1817125737923262
+      },
+      "outwardOffsetMm": {
+        "p95": 0.3743333822095361,
+        "p99": 0.6885958090666898,
+        "sampleMaximum": 0.8893184240109855
+      },
+      "inwardOffsetMm": {
+        "p99": 0.1881886986166029,
+        "sampleMaximum": 1.1817125737923262
+      },
+      "fractionOverPoint1Mm": 0.21305099394987034,
+      "fractionOverPoint25Mm": 0.0847018150388937
+    },
+    "minimumOuterRadiusMm": 23.7912017,
+    "notes": [
+      "Sample maxima and percentiles do not guarantee a Hausdorff error bound.",
+      "Normal-ray accessibility excludes buried partitions and internal cracks; it can omit a true concavity accessible only along an oblique direction.",
+      "This measures a geometric proxy offset, not a calibrated outcome or a guarantee that each sampled location is reachable by an opponent.",
+      "Coincident overlapping convex faces can be sampled more than once; the metrics are a diagnostic distribution, not exact union surface area."
+    ],
+    "wallSeconds": 4.37548341602087
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "主库P1-3L.step": {
+    "source": "战斗陀螺项目/STEP零件库/part1/外形方案/part1_三瓣弧肩外壳.step",
+    "sha256": "298e7ab2e721bf317c8422e05c7e564f169a3f0a5b0c1ada59c06ee078581bf6"
+  },
+  "网页P1-3L.step": {
+    "source": "战斗陀螺项目/陀螺实验室/public/models/p1-trilobe.step",
+    "sha256": "298e7ab2e721bf317c8422e05c7e564f169a3f0a5b0c1ada59c06ee078581bf6"
+  },
+  "打印基准P1.step": {
+    "source": "战斗陀螺项目/STEP零件库/part1/打印适配基准/part1_参数化基准.step",
+    "sha256": "54b105a6a081b0b2507cbe92dfd8f767e2872da798adb601ccc01e7034e05332"
+  },
+  "p1-trilobe_mesh.json": {
+    "source": "战斗陀螺项目/陀螺实验室/public/meshes/p1-trilobe.json",
+    "sha256": "db30d2cf25b23ffce7a664080d45d3d50ea361a66351df013ccd233258530d86",
+    "catalogMatches": true
+  }
+}

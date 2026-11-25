@@ -1,0 +1,49 @@
+{
+  "part": 5,
+  "units": "mm",
+  "source_sha256": "c86e098d7d894489ae297dcfb478bce50f8cf48ac037fabf00a3ef6d30914303",
+  "source_origin_translated_to_zero": [
+    293.0032569671361,
+    116.57525930293184,
+    1.5814207721120965e-09
+  ],
+  "step_sha256": "18fbe8cdc268efd41dec9593d878fbe74084ae01dbc4453a0125cde6f9901279",
+  "step_valid": true,
+  "step_solid_count": 1,
+  "step_dimensions_xyz_mm": [
+    40.0,
+    40.0,
+    5.0000000000018785
+  ],
+  "source_volume_mm3": 3818.5922566866725,
+  "rebuilt_volume_mm3": 3819.0628883555296,
+  "volume_change_percent": 0.012324742659627509,
+  "source_to_rebuilt": {
+    "samples": 8550,
+    "max_mm": 0.00267907602560944,
+    "p99_mm": 0.0025419177349180876,
+    "p95_mm": 0.0018494368677321924,
+    "mean_mm": 0.0004331582062139791,
+    "max_at_xyz_mm": [
+      -17.174796273776735,
+      8.454319859665816,
+      2.8571429236810304
+    ],
+    "sample_count_above_0_05_mm": 0
+  },
+  "rebuilt_to_source": {
+    "samples": 10000,
+    "max_mm": 0.0025225605210658373,
+    "p99_mm": 0.0017301232317479666,
+    "p95_mm": 0.0011095184075179743,
+    "mean_mm": 0.00023818406598896105,
+    "max_at_xyz_mm": [
+      -13.908228173042206,
+      12.530409623688303,
+      3.2760416817468627
+    ],
+    "sample_count_above_0_05_mm": 0
+  },
+  "comparison_method": "Source vertices + 5000 source surface samples, 10000 rebuilt surface samples; closest triangle distances. STEP meshed at linear tolerance 0.001 mm / angular tolerance 0.04 rad. Sampled maxima are not a certified global Hausdorff bound. Intended symmetry and fillet changes can exceed STL tessellation differences.",
+  "solidworks_tested": false
+}

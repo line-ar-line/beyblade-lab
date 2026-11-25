@@ -1,0 +1,7 @@
+node_modules/
+dist/
+.vite-cache/
+.physics-venv/
+__pycache__/
+*.tsbuildinfo
+.DS_Store

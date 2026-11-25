@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "name": "user-hex-ball-vs-spiral-flat-pilot-v1",
+  "purpose": "pilot: current user assemblies, frozen baseline, not a design ranking",
+  "assemblies": {
+    "hex-small-ball": {
+      "name": "A 六棱主体+小球尖+烈风天翼",
+      "density": 1.24,
+      "selections": {"body":"p1-hex-shell","ring":"ring-gale-final","cap":"p3-baseline","tip":"p4-tip-small-ball","lock":"p5-baseline"},
+      "transforms": {},
+      "massOverridesG": {}
+    },
+    "spiral-flat": {
+      "name": "B 螺旋主体+平柱尖+烈风天翼",
+      "density": 1.24,
+      "selections": {"body":"p1-spiral-shell","ring":"ring-gale-final","cap":"p3-baseline","tip":"p4-tip-flat","lock":"p5-baseline"},
+      "transforms": {},
+      "massOverridesG": {}
+    }
+  },
+  "pairings": [{"a":"hex-small-ball","b":"spiral-flat","pool":"pilot"}],
+  "seeds": [1103,2207],
+  "swapSides": [false,true],
+  "spinDirections": [[1,1]],
+  "resourceModes": ["same-rpm"],
+  "resourceReference": "hex-small-ball",
+  "collisionModels": [{"method":"convex"}],
+  "simulationPrecision": {"preset":"preview"},
+  "launchDefaults": {"rpm":6000,"speed":0.45,"tilt":8,"tiltAzimuth":0,"nutation":0.5},
+  "launchDistanceM": 0.105,
+  "arena": {"surface":"flat","radius":0.33,"wallHeight":0.12,"bowlDepth":0.025,"friction":0.2,"collisionFriction":0.18,"torsionalFriction":0.00003,"rollingFriction":0.00001,"restitution":0.6,"spinDrag":0.04},
+  "fairness": {"assemblyHeightMm":32.9,"tipHeightMm":16,"heightToleranceMm":0.1},
+  "rules": {"timeoutSeconds":20,"sampleIntervalSeconds":0.008333333333333333,"spinStopRpm":30,"spinStopHoldSeconds":1,"spinMetric":"total","toppleEnabled":false,"toppleHoldSeconds":0.5}
+}

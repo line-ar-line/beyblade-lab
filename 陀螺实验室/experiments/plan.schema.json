@@ -1,0 +1,640 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "spin-lab-experiment-v1",
+  "title": "Native Beyblade reproducible comparison plan v1",
+  "type": "object",
+  "required": [
+    "version",
+    "name",
+    "assemblies",
+    "pairings",
+    "arena"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "internalRingContactFilter": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "enabled": {"type": "boolean"},
+        "probeDistanceM": {"const": 0.000001}
+      }
+    },
+    "version": {
+      "const": 1
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "purpose": {
+      "type": "string"
+    },
+    "assemblies": {
+      "type": "object",
+      "minProperties": 2,
+      "additionalProperties": {
+        "$ref": "#/$defs/assembly"
+      }
+    },
+    "pairings": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "a",
+          "b"
+        ],
+        "properties": {
+          "a": {
+            "type": "string"
+          },
+          "b": {
+            "type": "string"
+          },
+          "pool": {
+            "enum": [
+              "pilot",
+              "screening",
+              "holdout"
+            ]
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "seeds": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "integer",
+        "minimum": 0
+      }
+    },
+    "swapSides": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "boolean"
+      }
+    },
+    "spinDirections": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "array",
+        "minItems": 2,
+        "maxItems": 2,
+        "items": {
+          "enum": [
+            -1,
+            1
+          ]
+        }
+      }
+    },
+    "resourceModes": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "same-rpm",
+          "same-spin-energy",
+          "same-angular-momentum"
+        ]
+      }
+    },
+    "resourceReference": {
+      "type": "string"
+    },
+    "launchDistanceM": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "maximum": 1
+    },
+    "launchDefaults": {
+      "type": "object",
+      "properties": {
+        "rpm": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 30000
+        },
+        "speed": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 5
+        },
+        "tilt": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 88
+        },
+        "tiltAzimuth": {
+          "type": "number",
+          "minimum": -360,
+          "maximum": 360
+        },
+        "nutation": {
+          "type": "number",
+          "minimum": -100,
+          "maximum": 100
+        },
+        "heightMm": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 500
+        }
+      },
+      "additionalProperties": false
+    },
+    "arena": {
+      "$ref": "#/$defs/arena"
+    },
+    "collisionModels": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "oneOf": [
+          {
+            "$ref": "#/$defs/collisionPolicy"
+          },
+          {
+            "type": "object",
+            "required": [
+              "collisionByAssembly"
+            ],
+            "properties": {
+              "collisionByAssembly": {
+                "type": "object",
+                "minProperties": 2,
+                "additionalProperties": {
+                  "allOf": [
+                    {
+                      "$ref": "#/$defs/collisionPolicy"
+                    },
+                    {
+                      "required": [
+                        "method"
+                      ]
+                    }
+                  ]
+                }
+              }
+            },
+            "additionalProperties": false
+          }
+        ]
+      }
+    },
+    "simulationPrecision": {
+      "type": "object",
+      "properties": {
+        "preset": {
+          "enum": [
+            "preview",
+            "study"
+          ]
+        },
+        "baseTimestep": {
+          "type": "number",
+          "minimum": 4.166666666666667e-06,
+          "maximum": 0.0005
+        },
+        "maxAngleStepDegrees": {
+          "type": "number",
+          "minimum": 0.1,
+          "maximum": 6
+        },
+        "minContactScaleMm": {
+          "type": "number",
+          "minimum": 0.05,
+          "maximum": 10
+        },
+        "integrator": {
+          "enum": [
+            "implicitfast",
+            "RK4"
+          ]
+        },
+        "multiCCD": {
+          "type": "boolean"
+        },
+        "nativeCCD": {
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": false
+    },
+    "fairness": {
+      "type": "object",
+      "properties": {
+        "assemblyHeightMm": {
+          "type": "number"
+        },
+        "tipHeightMm": {
+          "type": "number"
+        },
+        "heightToleranceMm": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        }
+      },
+      "additionalProperties": false
+    },
+    "rules": {
+      "type": "object",
+      "properties": {
+        "timeoutSeconds": {
+          "type": "number",
+          "minimum": 0.1,
+          "maximum": 300
+        },
+        "sampleIntervalSeconds": {
+          "type": "number",
+          "minimum": 0.001,
+          "maximum": 0.1
+        },
+        "spinStopRpm": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1000
+        },
+        "spinStopHoldSeconds": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 10
+        },
+        "spinMetric": {
+          "enum": [
+            "total",
+            "axial"
+          ]
+        },
+        "toppleEnabled": {
+          "type": "boolean"
+        },
+        "toppleHoldSeconds": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 10
+        },
+        "energyGrowthFraction": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 0.1,
+          "description": "Invalidate a no-external-work battle if sampled total energy grows by more than energyGrowthAbsoluteJ + this fraction of initial positive kinetic energy; default .01."
+        },
+        "energyGrowthAbsoluteJ": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 0.001,
+          "description": "Absolute energy-growth tolerance in joules, added to initial-kinetic-energy-relative tolerance; default 1e-8 J."
+        }
+      },
+      "additionalProperties": false
+    },
+    "customParts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "definition",
+          "mesh"
+        ]
+      }
+    },
+    "launchJitter": {
+      "type": "object",
+      "description": "Uniform per-seed launch ranges. Shared RPM resource draw; other fields drawn per assembly identity.",
+      "properties": {
+        "rpm": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 30000
+          }
+        },
+        "speed": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 5
+          }
+        },
+        "tilt": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 88
+          }
+        },
+        "tiltAzimuth": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": {
+            "type": "number",
+            "minimum": -360,
+            "maximum": 360
+          }
+        },
+        "nutation": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": {
+            "type": "number",
+            "minimum": -100,
+            "maximum": 100
+          }
+        },
+        "heightMm": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 500
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "researchManifests": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "diagnosticsLevel": {
+      "enum": [
+        "none",
+        "contacts",
+        "full"
+      ]
+    }
+  },
+  "$defs": {
+    "vector3": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": {
+        "type": "number"
+      }
+    },
+    "assembly": {
+      "type": "object",
+      "required": [
+        "name",
+        "selections",
+        "density"
+      ],
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "density": {
+          "type": "number",
+          "minimum": 0.05,
+          "maximum": 25
+        },
+        "selections": {
+          "type": "object",
+          "required": [
+            "body",
+            "ring",
+            "cap",
+            "tip",
+            "lock"
+          ],
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "transforms": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "required": [
+              "position",
+              "rotation"
+            ],
+            "properties": {
+              "position": {
+                "$ref": "#/$defs/vector3"
+              },
+              "rotation": {
+                "$ref": "#/$defs/vector3"
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "visible": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "boolean"
+          }
+        },
+        "massOverridesG": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "number",
+            "minimum": 0.05,
+            "maximum": 1000
+          }
+        },
+        "airDragOverride": {
+          "$ref": "#/$defs/airDrag"
+        },
+        "airDragMetadata": {
+          "type": "object",
+          "properties": {
+            "source": {
+              "type": "string"
+            },
+            "coefficientBasis": {
+              "enum": [
+                "uniform-normalized",
+                "surface-proxy",
+                "measured-spin-down",
+                "manual"
+              ]
+            },
+            "sourceHash": {
+              "type": "string",
+              "pattern": "^[a-fA-F0-9]{64}$"
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "arena": {
+      "type": "object",
+      "properties": {
+        "surface": {
+          "enum": [
+            "flat",
+            "bowl"
+          ]
+        },
+        "radius": {
+          "type": "number",
+          "minimum": 0.06,
+          "maximum": 2
+        },
+        "wallHeight": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "bowlDepth": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 0.25
+        },
+        "friction": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "collisionFriction": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "torsionalFriction": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 0.01
+        },
+        "rollingFriction": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 0.01
+        },
+        "restitution": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "spinDrag": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 10
+        },
+        "airDrag": {
+          "$ref": "#/$defs/airDrag"
+        }
+      },
+      "additionalProperties": false
+    },
+    "airDrag": {
+      "type": "object",
+      "properties": {
+        "axialLinear": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "transverseLinear": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "axialQuadratic": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 0.1
+        },
+        "transverseQuadratic": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 0.1
+        }
+      },
+      "additionalProperties": false
+    },
+    "collisionPolicy": {
+      "type": "object",
+      "properties": {
+        "method": {
+          "enum": [
+            "convex",
+            "coacd",
+            "cad-loft"
+          ]
+        },
+        "quality": {
+          "enum": [
+            "preview",
+            "study"
+          ]
+        },
+        "maxPieces": {
+          "type": "integer",
+          "minimum": 2,
+          "maximum": 128
+        },
+        "maxVertices": {
+          "type": "integer",
+          "minimum": 16,
+          "maximum": 160
+        },
+        "concavity": {
+          "type": "number",
+          "minimum": 0.005,
+          "maximum": 0.2
+        },
+        "resolution": {
+          "type": "integer",
+          "minimum": 300,
+          "maximum": 10000
+        },
+        "iterations": {
+          "type": "integer",
+          "minimum": 10,
+          "maximum": 300
+        },
+        "seed": {
+          "type": "integer"
+        },
+        "roles": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "body",
+              "ring",
+              "cap",
+              "lock"
+            ]
+          }
+        },
+        "useCadPartitions": {
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

@@ -1,0 +1,194 @@
+[
+  {
+    "id": "H",
+    "name": "双螺旋交织环",
+    "english": "WOVEN HELIX",
+    "color": "#2b9a90",
+    "theme": "两条闭合翼带上下交织，四个斜肋支撑，保留带间通透空间。",
+    "ribbon_center_radius": 28.7,
+    "radial_amplitude": 2.4,
+    "center_height": 7.4,
+    "height_amplitude": 2.4,
+    "ribbon_width": 3.0,
+    "ribbon_thickness": 2.8,
+    "corner_bevel": 0.4,
+    "ribbon_overlap_mm3": 0,
+    "ribbon_nominal_radial_gap_at_crossing_mm": 1.8,
+    "ribbon_nominal_vertical_gap_at_crossing_mm": 2.0,
+    "support_count": 4,
+    "construction_note": "Closed toroidal wave ribbons; the name describes appearance, not a screw-thread helix.",
+    "step": "STEP/part2_H_woven_helix.step",
+    "stl": "STL/part2_H_woven_helix.stl",
+    "valid_step": true,
+    "solid_count": 1,
+    "stl_watertight": true,
+    "stl_winding_consistent": true,
+    "dimensions_xyz_mm": [
+      61.124551571292486,
+      61.124551571292486,
+      11.20000010000142
+    ],
+    "swept_envelope_diameter_mm": 65.19970623193996,
+    "height_mm": 11.2,
+    "center_region_height_mm": 7.6,
+    "volume_mm3": 12641.181901299758,
+    "volume_change_percent": 0.26567032683013636,
+    "center_of_mass_xyz_mm": [
+      4.800057043247264e-11,
+      3.861508853903674e-11,
+      4.289617566966055
+    ],
+    "surface_types": {
+      "PLANE": 41,
+      "CYLINDER": 51,
+      "CONE": 55,
+      "BSPLINE": 76
+    },
+    "face_count": 223,
+    "protected_radius_mm": 23.5,
+    "protected_missing_volume_mm3": 0,
+    "protected_added_volume_mm3": 0,
+    "source_sha256": "1440d852650ca8346c9785582d7e9d622e0217c8047a9211f3dee3f4b3ef35c9",
+    "step_sha256": "a439e360dc4c0b75faf7435febaabc4de3fad22cadf4831ab360419e4ff57aee",
+    "stl_sha256": "b3edf72938de944a9c6beefa314934b3a7284ac54032b40766f418fa577fc39b",
+    "physical_print_or_collision_tested": false
+  },
+  {
+    "id": "I",
+    "name": "三向折面装甲环",
+    "english": "TRI FACET ARMOR",
+    "color": "#c17842",
+    "theme": "三组楔形装甲、菱形脊线、宽前缘、顶部三角凹槽与低位支撑翼。",
+    "armor_repeat_count": 3,
+    "pocket_floor_z": 7.9,
+    "armor_count": 3,
+    "buttress_count": 3,
+    "armor_vertices_xyz_mm": [
+      [
+        23,
+        -7,
+        1
+      ],
+      [
+        27,
+        -10,
+        1
+      ],
+      [
+        31.8,
+        -5,
+        1.7
+      ],
+      [
+        32,
+        4,
+        2.1
+      ],
+      [
+        28.2,
+        10,
+        0.8
+      ],
+      [
+        23.2,
+        7,
+        0.5
+      ],
+      [
+        23.2,
+        -6.5,
+        6.9
+      ],
+      [
+        27.2,
+        -9,
+        7
+      ],
+      [
+        32.4,
+        -4.6,
+        6
+      ],
+      [
+        32.4,
+        3.4,
+        7.7
+      ],
+      [
+        28.2,
+        9.2,
+        7.5
+      ],
+      [
+        23,
+        6.5,
+        7.3
+      ],
+      [
+        27.5,
+        -2.5,
+        11
+      ],
+      [
+        29.7,
+        2,
+        10.5
+      ],
+      [
+        26.6,
+        5.1,
+        9.8
+      ]
+    ],
+    "triangular_recess_vertices_xy_mm": [
+      [
+        25.8,
+        -3.4
+      ],
+      [
+        29.2,
+        -1.6
+      ],
+      [
+        27.8,
+        3.6
+      ]
+    ],
+    "triangular_recess_floor_z_mm": 7.9,
+    "construction_note": "Main armor consists of deliberate planar facets and sloping shoulders, not a vertical profile extrusion.",
+    "step": "STEP/part2_I_tri_facet_armor.step",
+    "stl": "STL/part2_I_tri_facet_armor.stl",
+    "valid_step": true,
+    "solid_count": 1,
+    "stl_watertight": true,
+    "stl_winding_consistent": true,
+    "dimensions_xyz_mm": [
+      61.460663116172185,
+      60.11844616523191,
+      11.000000000004109
+    ],
+    "swept_envelope_diameter_mm": 65.44982811283771,
+    "height_mm": 11.0,
+    "center_region_height_mm": 7.6,
+    "volume_mm3": 12485.537410670713,
+    "volume_change_percent": -0.9688502510277641,
+    "center_of_mass_xyz_mm": [
+      2.0672723024723434e-10,
+      -1.9346850126613082e-10,
+      3.6698029645652386
+    ],
+    "surface_types": {
+      "PLANE": 150,
+      "CYLINDER": 51,
+      "CONE": 43
+    },
+    "face_count": 244,
+    "protected_radius_mm": 23.5,
+    "protected_missing_volume_mm3": 0,
+    "protected_added_volume_mm3": 0,
+    "source_sha256": "1440d852650ca8346c9785582d7e9d622e0217c8047a9211f3dee3f4b3ef35c9",
+    "step_sha256": "773b8b1291a1ad20f49110020b8fba87a309ae06bcc32cf0a8a5b66cebc72661",
+    "stl_sha256": "be53f7fd3756719045a2414fa9f89ab0aded31e526c42b4ca0710a81125ce498",
+    "physical_print_or_collision_tested": false
+  }
+]

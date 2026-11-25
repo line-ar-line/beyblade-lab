@@ -1,0 +1,195 @@
+[
+  {
+    "主库文件": "STEP零件库/part1/历史版本/part1_CadQuery独立重建.step",
+    "sha256": "61cd5edc2006ec175e0be34d7a31fffaeac68215904056543015ddc6c19e3c8c",
+    "兼容链接": [
+      "过程资料/战斗陀螺_CadQuery重建/STEP/part_01_rebuilt.step"
+    ]
+  },
+  {
+    "主库文件": "STEP零件库/part2_战斗环/历史版本/part2_CadQuery独立重建.step",
+    "sha256": "948483055e9b6e797aff6d150dfe60422a39f4c79ab08a778f46458a2393452d",
+    "兼容链接": [
+      "过程资料/战斗陀螺_CadQuery重建/STEP/part_02_rebuilt.step"
+    ]
+  },
+  {
+    "主库文件": "STEP零件库/part3/历史版本/part3_CadQuery独立重建.step",
+    "sha256": "bf0e0f2954a99f0d7be99aeca3f676923c6262751a867fe895943a6b1f4f12f1",
+    "兼容链接": [
+      "过程资料/战斗陀螺_CadQuery重建/STEP/part_03_rebuilt.step"
+    ]
+  },
+  {
+    "主库文件": "STEP零件库/part4/历史版本/part4_CadQuery独立重建.step",
+    "sha256": "3553d3c10b8c5c1d4f55481f905e437d0edba82ca0cf3f48ec7888ae694f07b3",
+    "兼容链接": [
+      "过程资料/战斗陀螺_CadQuery重建/STEP/part_04_rebuilt.step"
+    ]
+  },
+  {
+    "主库文件": "STEP零件库/part5/历史版本/part5_CadQuery独立重建.step",
+    "sha256": "4ecc2e0c7d8f9a5c5b7584130f4fd1b5a31bffcd04934bab5119870c8b9ea108",
+    "兼容链接": [
+      "过程资料/战斗陀螺_CadQuery重建/STEP/part_05_rebuilt.step"
+    ]
+  },
+  {
+    "主库文件": "STEP零件库/part6/历史版本/part6_CadQuery独立重建.step",
+    "sha256": "77201dd1b683015a18d57af1379e2eca8ad304670ce838ac45652896363e1d1a",
+    "兼容链接": [
+      "过程资料/战斗陀螺_CadQuery重建/STEP/part_06_rebuilt.step"
+    ]
+  },
+  {
+    "主库文件": "STEP零件库/part1/打印适配基准/part1_参数化基准.step",
+    "sha256": "54b105a6a081b0b2507cbe92dfd8f767e2872da798adb601ccc01e7034e05332",
+    "兼容链接": [
+      "过程资料/战斗陀螺_参数化重建/STEP/part_01_rebuilt.step",
+      "过程资料/战斗陀螺_设计重建_STEP/part_01_rebuilt.step"
+    ]
+  },
+  {
+    "主库文件": "STEP零件库/part2_战斗环/打印适配基准/part2_参数化基准.step",
+    "sha256": "1440d852650ca8346c9785582d7e9d622e0217c8047a9211f3dee3f4b3ef35c9",
+    "兼容链接": [
+      "过程资料/战斗陀螺_参数化重建/STEP/part_02_rebuilt.step",
+      "过程资料/战斗陀螺_设计重建_STEP/part_02_rebuilt.step"
+    ]
+  },
+  {
+    "主库文件": "STEP零件库/part3/打印适配基准/part3_参数化基准.step",
+    "sha256": "3b27e846547d8cd5bd1580d6cd19c39651e79bc69780e83428e1c08ab1d05112",
+    "兼容链接": [
+      "过程资料/战斗陀螺_参数化重建/STEP/part_03_rebuilt.step",
+      "过程资料/战斗陀螺_设计重建_STEP/part_03_rebuilt.step"
+    ]
+  },
+  {
+    "主库文件": "STEP零件库/part4/打印适配基准/part4_参数化基准.step",
+    "sha256": "60147c1644b79aea19e2a4515f065dacbcc2ea774a4dc85ef5a44a6e29775e9d",
+    "兼容链接": [
+      "过程资料/战斗陀螺_参数化重建/STEP/part_04_rebuilt.step",
+      "过程资料/战斗陀螺_设计重建_STEP/part_04_rebuilt.step"
+    ]
+  },
+  {
+    "主库文件": "STEP零件库/part5/打印适配基准/part5_参数化基准.step",
+    "sha256": "18fbe8cdc268efd41dec9593d878fbe74084ae01dbc4453a0125cde6f9901279",
+    "兼容链接": [
+      "过程资料/战斗陀螺_参数化重建/STEP/part_05_rebuilt.step",
+      "过程资料/战斗陀螺_设计重建_STEP/part_05_rebuilt.step"
+    ]
+  },
+  {
+    "主库文件": "STEP零件库/part6/打印适配基准/part6_参数化基准.step",
+    "sha256": "a797d06c92d378cc3bb24b83da713b47e46b042f5d78c967fa33ad4de6aceed4",
+    "兼容链接": [
+      "过程资料/战斗陀螺_参数化重建/STEP/part_06_rebuilt.step",
+      "过程资料/战斗陀螺_设计重建_STEP/part_06_rebuilt.step"
+    ]
+  },
+  {
+    "主库文件": "STEP零件库/part2_战斗环/A-D_基础轮廓/A_三翼突击.step",
+    "sha256": "711651ffaa15b5810aa7f6d97cfd24885db0f40394ef010b7f0178ec47bb9b15",
+    "兼容链接": [
+      "过程资料/战斗陀螺_part2战斗环方案/STEP/part2_A_tri_wing.step",
+      "过程资料/战斗环_STEP/A_三翼突击.step"
+    ]
+  },
+  {
+    "主库文件": "STEP零件库/part2_战斗环/A-D_基础轮廓/B_四锤破阵.step",
+    "sha256": "dc987add87128da0c985f610c1687c76093b4dabd4f3437ee40665fc788cc204",
+    "兼容链接": [
+      "过程资料/战斗陀螺_part2战斗环方案/STEP/part2_B_quad_hammer.step",
+      "过程资料/战斗环_STEP/B_四锤破阵.step"
+    ]
+  },
+  {
+    "主库文件": "STEP零件库/part2_战斗环/A-D_基础轮廓/C_六齿旋锋.step",
+    "sha256": "8479dfc42daa2bd66ca372f0fbe472194adc4ff867c85741be2b2155851c86e8",
+    "兼容链接": [
+      "过程资料/战斗陀螺_part2战斗环方案/STEP/part2_C_hex_ratchet.step",
+      "过程资料/战斗环_STEP/C_六齿旋锋.step"
+    ]
+  },
+  {
+    "主库文件": "STEP零件库/part2_战斗环/A-D_基础轮廓/D_双翼重击.step",
+    "sha256": "b9fb85dd49c00bcbb6e7cd28da1dea09c3f4b1a722a47dc4d7677efa47c44271",
+    "兼容链接": [
+      "过程资料/战斗陀螺_part2战斗环方案/STEP/part2_D_twin_wing.step",
+      "过程资料/战斗环_STEP/D_双翼重击.step"
+    ]
+  },
+  {
+    "主库文件": "STEP零件库/part2_战斗环/H-I_整体结构/H_双螺旋交织环.step",
+    "sha256": "a439e360dc4c0b75faf7435febaabc4de3fad22cadf4831ab360419e4ff57aee",
+    "兼容链接": [
+      "过程资料/战斗环_STEP/概念设计V3/H_双螺旋交织环.step",
+      "过程资料/战斗环_概念设计V3/STEP/part2_H_woven_helix.step"
+    ]
+  },
+  {
+    "主库文件": "STEP零件库/part2_战斗环/H-I_整体结构/I_三向折面装甲环.step",
+    "sha256": "773b8b1291a1ad20f49110020b8fba87a309ae06bcc32cf0a8a5b66cebc72661",
+    "兼容链接": [
+      "过程资料/战斗环_STEP/概念设计V3/I_三向折面装甲环.step",
+      "过程资料/战斗环_概念设计V3/STEP/part2_I_tri_facet_armor.step"
+    ]
+  },
+  {
+    "主库文件": "STEP零件库/part2_战斗环/烈风天翼S/历史版本/烈风天翼S_V2_翘翼修订.step",
+    "sha256": "994a23f99efd12d46481818f8af55ab7697a5d1d149f33c4bb702dca777dfb1f",
+    "兼容链接": [
+      "过程资料/战斗环_STEP/烈风天翼S/烈风天翼S_V2_翘翼修订.step",
+      "过程资料/战斗环_烈风天翼S_翘翼修订V2/STEP/part2_gale_wing_s_v2_upturned.step"
+    ]
+  },
+  {
+    "主库文件": "STEP零件库/part2_战斗环/烈风天翼S/烈风天翼S_V3_最终版.step",
+    "sha256": "7ed0a0c70d71d494eb644c3744af5ca136ac797a507820c67483f133b7c357fe",
+    "兼容链接": [
+      "过程资料/战斗环_STEP/烈风天翼S/烈风天翼S_V3_双轮评估修订.step",
+      "过程资料/战斗环_烈风天翼S_双轮评估V3/第二轮/STEP/part2_gale_wing_s_v3_round2.step"
+    ]
+  },
+  {
+    "主库文件": "STEP零件库/part2_战斗环/烈风天翼S/历史版本/烈风天翼S_V1.step",
+    "sha256": "583b624866ba58c70554f7945930e215fbed96096fbe8d983a361eabd63154d7",
+    "兼容链接": [
+      "过程资料/战斗环_STEP/烈风天翼S/烈风天翼S_适配part2.step",
+      "过程资料/战斗环_烈风天翼S/STEP/part2_gale_wing_s.step"
+    ]
+  },
+  {
+    "主库文件": "STEP零件库/part2_战斗环/E-G_立体翼面/E_龙脊三翼.step",
+    "sha256": "95cf7785c1bab21aa8488051faa49e3a9878db20c189e8efb4d858c6fee037d3",
+    "兼容链接": [
+      "过程资料/战斗环_STEP/立体设计V2/E_龙脊三翼.step",
+      "过程资料/战斗环_立体设计V2/STEP/part2_E_dragon_crest.step"
+    ]
+  },
+  {
+    "主库文件": "STEP零件库/part2_战斗环/E-G_立体翼面/F_涡轮六翼.step",
+    "sha256": "cd23ec1fb97e56facdfa4d7379b8dc6400f6d7cee8886917efc505ac56fe9e73",
+    "兼容链接": [
+      "过程资料/战斗环_STEP/立体设计V2/F_涡轮六翼.step",
+      "过程资料/战斗环_立体设计V2/STEP/part2_F_turbine_six.step"
+    ]
+  },
+  {
+    "主库文件": "STEP零件库/part2_战斗环/E-G_立体翼面/G_双层四爪.step",
+    "sha256": "9e62b79a5643f271671c50b8852a03e8e895293da5301b99d794363b8d89ac65",
+    "兼容链接": [
+      "过程资料/战斗环_STEP/立体设计V2/G_双层四爪.step",
+      "过程资料/战斗环_立体设计V2/STEP/part2_G_twin_deck_claw.step"
+    ]
+  },
+  {
+    "主库文件": "STEP零件库/part2_战斗环/烈风天翼S/历史版本/烈风天翼S_V3_第一轮.step",
+    "sha256": "a4b7e704ab790b09311ab40179e467b293b3845b724ae238e2389615bf4a3b62",
+    "兼容链接": [
+      "过程资料/战斗环_烈风天翼S_双轮评估V3/第一轮/STEP/part2_gale_wing_s_v3_round1.step"
+    ]
+  }
+]

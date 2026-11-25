@@ -1,0 +1,90 @@
+{
+  "units": "mm",
+  "parts": [
+    {
+      "id": "p4-tip-flat",
+      "tipContact": {
+        "profile": "flat",
+        "axis": [
+          0,
+          0,
+          -1
+        ],
+        "lowestPoint": [
+          0,
+          0,
+          -3
+        ],
+        "radiusMm": 0.6,
+        "lowestZMm": -3,
+        "flatRadiusMm": 0.6,
+        "cylinderTopZMm": -2.3,
+        "capMaxZMm": -2.3,
+        "units": "mm",
+        "coordinateFrame": "source part coordinates; default assembly translation [0,0,-6]",
+        "analytic": true,
+        "description": "接触平面半径 0.60 mm（直径 1.20 mm），短圆柱高 0.70 mm。"
+      }
+    },
+    {
+      "id": "p4-tip-small-ball",
+      "tipContact": {
+        "profile": "sphere",
+        "axis": [
+          0,
+          0,
+          -1
+        ],
+        "lowestPoint": [
+          0,
+          0,
+          -3
+        ],
+        "sphereCenterMm": [
+          0,
+          0,
+          -0.6
+        ],
+        "radiusMm": 2.4,
+        "lowestZMm": -3,
+        "capMaxZMm": -1.1,
+        "units": "mm",
+        "coordinateFrame": "source part coordinates; default assembly translation [0,0,-6]",
+        "analytic": true,
+        "capRadiusMm": 2.3473389188611002,
+        "contactTiltLimitDegrees": 77.97530081943418,
+        "description": "球面半径 2.4 mm，小球冠轮廓圆滑紧凑。"
+      }
+    },
+    {
+      "id": "p4-tip-wide-ball",
+      "tipContact": {
+        "profile": "sphere",
+        "axis": [
+          0,
+          0,
+          -1
+        ],
+        "lowestPoint": [
+          0,
+          0,
+          -3
+        ],
+        "sphereCenterMm": [
+          0,
+          0,
+          3
+        ],
+        "radiusMm": 6.0,
+        "lowestZMm": -3,
+        "capMaxZMm": -1.55,
+        "units": "mm",
+        "coordinateFrame": "source part coordinates; default assembly translation [0,0,-6]",
+        "analytic": true,
+        "capRadiusMm": 3.911201861320891,
+        "contactTiltLimitDegrees": 40.6825122720437,
+        "description": "球面半径 6 mm，大球冠轮廓宽缓。"
+      }
+    }
+  ]
+}

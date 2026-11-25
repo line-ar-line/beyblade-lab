@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "updatedOn": "2026-11-24",
+  "retiredIdPattern": "^[BRT]0[1-9](?:[-_]|$)",
+  "retiredIds": [
+    "B01-low-skirt",
+    "B02-mid-rim",
+    "B03-smooth-belly",
+    "B04-high-shoulder",
+    "B05-clearance-low-com",
+    "R01-low-recoil",
+    "R02-rim-inertia",
+    "R03-bidirectional",
+    "R04-lifted-hook",
+    "R05-print-inner",
+    "R06-print-outer",
+    "R07-flat-control",
+    "R08-wave-lift",
+    "T01-rounded-flat",
+    "T02-half-flat-ball",
+    "T03-multi-cone",
+    "T04-point-ball",
+    "T05-point-ring",
+    "T06-point-ring-040"
+  ],
+  "reason": "用户撤下B/R/T系列；无可靠对战选型结果，几何质量未获采纳。"
+}

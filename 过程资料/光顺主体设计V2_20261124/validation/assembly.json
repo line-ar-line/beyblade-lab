@@ -1,0 +1,273 @@
+{
+  "passed": true,
+  "coordinateConvention": "Source mm; Three.js XYZ transforms",
+  "baselineBodyTipInterferenceMm3": 0.9023310005536486,
+  "checks": [
+    {
+      "bodyId": "p1-smooth-low",
+      "otherId": "p2-baseline",
+      "intersectionMm3": 0.0,
+      "baselineIntersectionMm3": 0.0,
+      "addedInterferenceMm3": 0.0
+    },
+    {
+      "bodyId": "p1-smooth-low",
+      "otherId": "ring-gale-final",
+      "intersectionMm3": 0.0,
+      "baselineIntersectionMm3": 0.0,
+      "addedInterferenceMm3": 0.0
+    },
+    {
+      "bodyId": "p1-smooth-low",
+      "otherId": "p3-baseline",
+      "intersectionMm3": 0.0,
+      "baselineIntersectionMm3": 0.0,
+      "addedInterferenceMm3": 0.0
+    },
+    {
+      "bodyId": "p1-smooth-low",
+      "otherId": "p5-baseline",
+      "intersectionMm3": 0.0,
+      "baselineIntersectionMm3": 0.0,
+      "addedInterferenceMm3": 0.0
+    },
+    {
+      "bodyId": "p1-smooth-low",
+      "otherId": "p6-baseline",
+      "intersectionMm3": 0.0,
+      "baselineIntersectionMm3": 0.0,
+      "addedInterferenceMm3": 0.0
+    },
+    {
+      "bodyId": "p1-smooth-low",
+      "otherId": "p4-baseline",
+      "intersectionMm3": 0.9023310005536486,
+      "baselineIntersectionMm3": 0.9023310005536486,
+      "addedInterferenceMm3": 0.0
+    },
+    {
+      "bodyId": "p1-smooth-low",
+      "otherId": "p4-tip-flat",
+      "intersectionMm3": 0.9023310005536486,
+      "baselineIntersectionMm3": 0.9023310005536486,
+      "addedInterferenceMm3": 0.0
+    },
+    {
+      "bodyId": "p1-smooth-low",
+      "otherId": "p4-tip-small-ball",
+      "intersectionMm3": 0.9023310005536486,
+      "baselineIntersectionMm3": 0.9023310005536486,
+      "addedInterferenceMm3": 0.0
+    },
+    {
+      "bodyId": "p1-smooth-low",
+      "otherId": "p4-tip-wide-ball",
+      "intersectionMm3": 0.9023310005536486,
+      "baselineIntersectionMm3": 0.9023310005536486,
+      "addedInterferenceMm3": 0.0
+    },
+    {
+      "bodyId": "p1-smooth-mid",
+      "otherId": "p2-baseline",
+      "intersectionMm3": 0.0,
+      "baselineIntersectionMm3": 0.0,
+      "addedInterferenceMm3": 0.0
+    },
+    {
+      "bodyId": "p1-smooth-mid",
+      "otherId": "ring-gale-final",
+      "intersectionMm3": 0.0,
+      "baselineIntersectionMm3": 0.0,
+      "addedInterferenceMm3": 0.0
+    },
+    {
+      "bodyId": "p1-smooth-mid",
+      "otherId": "p3-baseline",
+      "intersectionMm3": 0.0,
+      "baselineIntersectionMm3": 0.0,
+      "addedInterferenceMm3": 0.0
+    },
+    {
+      "bodyId": "p1-smooth-mid",
+      "otherId": "p5-baseline",
+      "intersectionMm3": 0.0,
+      "baselineIntersectionMm3": 0.0,
+      "addedInterferenceMm3": 0.0
+    },
+    {
+      "bodyId": "p1-smooth-mid",
+      "otherId": "p6-baseline",
+      "intersectionMm3": 0.0,
+      "baselineIntersectionMm3": 0.0,
+      "addedInterferenceMm3": 0.0
+    },
+    {
+      "bodyId": "p1-smooth-mid",
+      "otherId": "p4-baseline",
+      "intersectionMm3": 0.9023310005536486,
+      "baselineIntersectionMm3": 0.9023310005536486,
+      "addedInterferenceMm3": 0.0
+    },
+    {
+      "bodyId": "p1-smooth-mid",
+      "otherId": "p4-tip-flat",
+      "intersectionMm3": 0.9023310005536486,
+      "baselineIntersectionMm3": 0.9023310005536486,
+      "addedInterferenceMm3": 0.0
+    },
+    {
+      "bodyId": "p1-smooth-mid",
+      "otherId": "p4-tip-small-ball",
+      "intersectionMm3": 0.9023310005536486,
+      "baselineIntersectionMm3": 0.9023310005536486,
+      "addedInterferenceMm3": 0.0
+    },
+    {
+      "bodyId": "p1-smooth-mid",
+      "otherId": "p4-tip-wide-ball",
+      "intersectionMm3": 0.9023310005536486,
+      "baselineIntersectionMm3": 0.9023310005536486,
+      "addedInterferenceMm3": 0.0
+    },
+    {
+      "bodyId": "p1-smooth-high",
+      "otherId": "p2-baseline",
+      "intersectionMm3": 0.0,
+      "baselineIntersectionMm3": 0.0,
+      "addedInterferenceMm3": 0.0
+    },
+    {
+      "bodyId": "p1-smooth-high",
+      "otherId": "ring-gale-final",
+      "intersectionMm3": 0.0,
+      "baselineIntersectionMm3": 0.0,
+      "addedInterferenceMm3": 0.0
+    },
+    {
+      "bodyId": "p1-smooth-high",
+      "otherId": "p3-baseline",
+      "intersectionMm3": 0.0,
+      "baselineIntersectionMm3": 0.0,
+      "addedInterferenceMm3": 0.0
+    },
+    {
+      "bodyId": "p1-smooth-high",
+      "otherId": "p5-baseline",
+      "intersectionMm3": 0.0,
+      "baselineIntersectionMm3": 0.0,
+      "addedInterferenceMm3": 0.0
+    },
+    {
+      "bodyId": "p1-smooth-high",
+      "otherId": "p6-baseline",
+      "intersectionMm3": 0.0,
+      "baselineIntersectionMm3": 0.0,
+      "addedInterferenceMm3": 0.0
+    },
+    {
+      "bodyId": "p1-smooth-high",
+      "otherId": "p4-baseline",
+      "intersectionMm3": 0.9023310005536486,
+      "baselineIntersectionMm3": 0.9023310005536486,
+      "addedInterferenceMm3": 0.0
+    },
+    {
+      "bodyId": "p1-smooth-high",
+      "otherId": "p4-tip-flat",
+      "intersectionMm3": 0.9023310005536486,
+      "baselineIntersectionMm3": 0.9023310005536486,
+      "addedInterferenceMm3": 0.0
+    },
+    {
+      "bodyId": "p1-smooth-high",
+      "otherId": "p4-tip-small-ball",
+      "intersectionMm3": 0.9023310005536486,
+      "baselineIntersectionMm3": 0.9023310005536486,
+      "addedInterferenceMm3": 0.0
+    },
+    {
+      "bodyId": "p1-smooth-high",
+      "otherId": "p4-tip-wide-ball",
+      "intersectionMm3": 0.9023310005536486,
+      "baselineIntersectionMm3": 0.9023310005536486,
+      "addedInterferenceMm3": 0.0
+    },
+    {
+      "bodyId": "p1-smooth-triwave",
+      "otherId": "p2-baseline",
+      "intersectionMm3": 0.0,
+      "baselineIntersectionMm3": 0.0,
+      "addedInterferenceMm3": 0.0
+    },
+    {
+      "bodyId": "p1-smooth-triwave",
+      "otherId": "ring-gale-final",
+      "intersectionMm3": 0.0,
+      "baselineIntersectionMm3": 0.0,
+      "addedInterferenceMm3": 0.0
+    },
+    {
+      "bodyId": "p1-smooth-triwave",
+      "otherId": "p3-baseline",
+      "intersectionMm3": 0.0,
+      "baselineIntersectionMm3": 0.0,
+      "addedInterferenceMm3": 0.0
+    },
+    {
+      "bodyId": "p1-smooth-triwave",
+      "otherId": "p5-baseline",
+      "intersectionMm3": 0.0,
+      "baselineIntersectionMm3": 0.0,
+      "addedInterferenceMm3": 0.0
+    },
+    {
+      "bodyId": "p1-smooth-triwave",
+      "otherId": "p6-baseline",
+      "intersectionMm3": 0.0,
+      "baselineIntersectionMm3": 0.0,
+      "addedInterferenceMm3": 0.0
+    },
+    {
+      "bodyId": "p1-smooth-triwave",
+      "otherId": "p4-baseline",
+      "intersectionMm3": 0.9023310005536486,
+      "baselineIntersectionMm3": 0.9023310005536486,
+      "addedInterferenceMm3": 0.0
+    },
+    {
+      "bodyId": "p1-smooth-triwave",
+      "otherId": "p4-tip-flat",
+      "intersectionMm3": 0.9023310005536486,
+      "baselineIntersectionMm3": 0.9023310005536486,
+      "addedInterferenceMm3": 0.0
+    },
+    {
+      "bodyId": "p1-smooth-triwave",
+      "otherId": "p4-tip-small-ball",
+      "intersectionMm3": 0.9023310005536486,
+      "baselineIntersectionMm3": 0.9023310005536486,
+      "addedInterferenceMm3": 0.0
+    },
+    {
+      "bodyId": "p1-smooth-triwave",
+      "otherId": "p4-tip-wide-ball",
+      "intersectionMm3": 0.9023310005536486,
+      "baselineIntersectionMm3": 0.9023310005536486,
+      "addedInterferenceMm3": 0.0
+    }
+  ],
+  "ringLowerZBoundsMm": {
+    "p2-baseline": 11.8,
+    "ring-a": 11.8,
+    "ring-b": 11.8,
+    "ring-c": 11.8,
+    "ring-d": 11.8,
+    "ring-e": 11.8,
+    "ring-f": 11.8,
+    "ring-g": 11.8,
+    "ring-h": 11.8,
+    "ring-i": 11.8,
+    "ring-gale-final": 11.8
+  },
+  "additionalRingClearanceEvidence": "All retained current rings start above z7.4; independent STEP audit confirms new bodies equal the printed baseline for z>=7.4."
+}

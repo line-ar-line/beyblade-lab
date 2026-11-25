@@ -1,0 +1,1121 @@
+{
+  "units": "mm",
+  "designPolicy": "Real curvature fairness first; different volumes deliberately retained. No equal-mass performance claim.",
+  "sourceGenerator": "过程资料/光顺主体设计V2_20261124/scripts/build_smooth_bodies.py",
+  "sourceGeneratorSha256": "47fd82213d9bc23abb1e54a36abf5a85035dc59e75c60def163b444617c0c9e1",
+  "baseline": "STEP零件库/part1/打印适配基准/part1_参数化基准.step",
+  "baselineSha256": "54b105a6a081b0b2507cbe92dfd8f767e2872da798adb601ccc01e7034e05332",
+  "parts": [
+    {
+      "id": "p1-smooth-low",
+      "name": "part1 · 厚腹圆肩（低重心）",
+      "code": "P1-LC",
+      "color": "#6ca4a5",
+      "targetVolumeMm3": 6200.0,
+      "designNote": "宽缓厚腹圆肩；本组最低的实际轴向重心。体积6200mm³，与其他方案质量不同。",
+      "role": "body",
+      "partNumber": 1,
+      "historical": false,
+      "family": "光顺主体 V2 · 高17.1mm",
+      "step": "STEP零件库/part1/光顺曲面V2/part1_低腹圆肩.step",
+      "stl": "过程资料/光顺主体设计V2_20261124/STL/p1-smooth-low.stl",
+      "sourceStep": "STEP零件库/part1/打印适配基准/part1_参数化基准.step",
+      "sourceSha256": "54b105a6a081b0b2507cbe92dfd8f767e2872da798adb601ccc01e7034e05332",
+      "stepSha256": "6adae59cd97a75fda5a24495f3d8b10b224cb4ee123ab90be50151ce102b626b",
+      "protectedRegion": "Z<=0.8mm OR Z>=10mm OR R<=10.4mm; additionally all baseline geometry Z>=7.4mm identical. All original baseline material retained.",
+      "bounds": [
+        [
+          -17.5000001,
+          -17.5000001,
+          0.0
+        ],
+        [
+          17.5000001,
+          17.5000001,
+          17.1
+        ]
+      ],
+      "dimensionsMm": [
+        35.0000002,
+        35.0000002,
+        17.1
+      ],
+      "heightMm": 17.1,
+      "validStep": true,
+      "solidCount": 1,
+      "shellCount": 1,
+      "faceCount": 102,
+      "surfaceTypes": [
+        "BSPLINE",
+        "CONE",
+        "CYLINDER",
+        "PLANE",
+        "REVOLUTION"
+      ],
+      "defaultTransform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ]
+      },
+      "interfaceChecks": [
+        {
+          "region": "bottom Z<=0.8mm",
+          "missingVolumeMm3": 0.0,
+          "addedVolumeMm3": 0.0
+        },
+        {
+          "region": "upper Z>=10mm",
+          "missingVolumeMm3": 0.0,
+          "addedVolumeMm3": 0.0
+        },
+        {
+          "region": "internal R<=10.4mm",
+          "missingVolumeMm3": 0.0,
+          "addedVolumeMm3": 0.0
+        },
+        {
+          "region": "stronger upper Z>=7.4mm",
+          "missingVolumeMm3": 0.0,
+          "addedVolumeMm3": 0.0
+        }
+      ],
+      "baselineMissingVolumeMm3": 0.0,
+      "profile": {
+        "degree": 6,
+        "meanControlR": [
+          12.0,
+          12.0,
+          12.0,
+          20.32518096310166,
+          12.7,
+          13.8,
+          14.9
+        ],
+        "amplitudeControlR": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "meanBumpAmplitudeMm": 2.5609940509692684,
+        "lobeAmplitudeMm": 0.0,
+        "p": 3,
+        "q": 3,
+        "zBandMm": [
+          0.8,
+          7.4
+        ]
+      },
+      "envelope": {
+        "analyticMinimumClearanceMm": 0.0,
+        "skinMaxRadiusMm": 15.043806150027958,
+        "skinMaxRadiusZMm": 4.4366,
+        "wholeMaxRadiusMm": 17.5,
+        "radialSlopeRange": [
+          -0.6103908380828471,
+          1.453005429723305
+        ],
+        "minMeridianCurvatureRadiusMm": 0.8290267597188647,
+        "fixedGroundPivotZMm": -9.0,
+        "bodyOnlyGeometricGroundTouchAngleDeg": 37.806529944704465,
+        "baselineGroundTouchAngleDeg": 37.806529944704465,
+        "groundTouchAngleChangeDeg": 0.0,
+        "groundTouchModel": "Minimum atan((z+9)/r) of actual outer-envelope formula, plus unchanged baseline. Fixed point at (0,0,-9); excludes tip rolling and other assembled parts."
+      },
+      "surfaceQuality": {
+        "outerSkinFaces": [
+          {
+            "type": "REVOLUTION",
+            "areaMm2": 726.1575697970002,
+            "maxAbsPrincipalCurvaturePerMm": 1.2062296124190466,
+            "minPrincipalCurvatureRadiusMm": 0.8290295559852314,
+            "samplingUV": [
+              49,
+              401
+            ]
+          }
+        ],
+        "allOuterSkinSharedEdges": [
+          {
+            "faceTypes": [
+              "CYLINDER",
+              "REVOLUTION"
+            ],
+            "lengthMm": 75.39822368615503,
+            "normalGapDeg": 1.2074182697257333e-06,
+            "principalCurvatureGapPerMm": 1.8168774358998458e-16,
+            "projectionDistanceMm": 2.9391523179536475e-15
+          },
+          {
+            "faceTypes": [
+              "REVOLUTION",
+              "CONE"
+            ],
+            "lengthMm": 93.61946107697584,
+            "normalGapDeg": 1.2074182697257333e-06,
+            "principalCurvatureGapPerMm": 2.566002965664893e-14,
+            "projectionDistanceMm": 1.8397646402721154e-12
+          }
+        ],
+        "periodicSeams": [
+          {
+            "positionGapMm": 3.68466273479663e-15,
+            "normalGapDeg": 1.2074182697257333e-06,
+            "principalCurvatureGapPerMm": 0.0
+          }
+        ],
+        "minNewSkinCurvatureRadiusMm": 0.8290295559852314,
+        "noHorizontalOuterCaps": true,
+        "minWholeBodyFaceAreaMm2": 0.044194083007044596,
+        "minWholeBodyEdgeLengthMm": 0.2370534033120002,
+        "continuity": "True smooth meridian revolution or positive rational Bezier patches. All new joins geometric G2; no global parameter-C2 claim across separate patches."
+      },
+      "analyticalProperties": {
+        "volumeMm3": 6199.999999999996,
+        "centerOfMassMm": [
+          2.1468857143660115e-10,
+          5.360151032706906e-13,
+          7.705394638917576
+        ],
+        "inertiaTensorMm5": [
+          [
+            523905.08215937595,
+            48.42426451571373,
+            -2.1831020211131415e-07
+          ],
+          [
+            48.42426451571373,
+            517655.5675600918,
+            -2.15048929876064e-09
+          ],
+          [
+            -2.1831020211131415e-07,
+            -2.15048929876064e-09,
+            881130.9653397924
+          ]
+        ],
+        "addedVolumeMm3": 734.6454707445181,
+        "addedMaterialCenterZMm": 4.167181375891997,
+        "method": "Gauss-Legendre 128-point exact-polynomial radial integrals plus independently integrated original baseline; no symmetry correction to original body."
+      },
+      "propertyCrossCheck": {
+        "volumeDifferenceMm3": -3.44289219356142e-08,
+        "comDifferenceMm": 3.019004404472045e-11,
+        "inertiaRelativeFrobeniusDifference": 2.3919444077972255e-12
+      },
+      "volumeMm3": 6199.999999965567,
+      "centerOfMassMm": [
+        2.1111029655707236e-10,
+        6.759599331924078e-13,
+        7.705394638947553
+      ],
+      "inertiaTensorMm5": [
+        [
+          523905.08215770376,
+          48.4242640763332,
+          6.4952203440506e-08
+        ],
+        [
+          48.4242640763332,
+          517655.5675585749,
+          -5.6148032888174176e-09
+        ],
+        [
+          6.4952203440506e-08,
+          -5.6148032888174176e-09,
+          881130.9653384134
+        ]
+      ],
+      "propertyIntegration": {
+        "method": "angular-sector-adaptive",
+        "sectors": 8,
+        "relativeTolerance": 1e-09
+      },
+      "stlWatertight": true,
+      "stlWindingConsistent": true,
+      "stlTriangles": 87028,
+      "stlClosedShells": 1,
+      "stlVolumeMm3": 6199.686972092991,
+      "meshToleranceMm": 0.012,
+      "meshAngularToleranceRad": 0.04,
+      "stlSha256": "60b0f790364d537ca4c7c2d086ea70a5e10147ff330daa6ab77e8e9fbfa8df00",
+      "centerOffsetMm": 2.1111137874175877e-10
+    },
+    {
+      "id": "p1-smooth-mid",
+      "name": "part1 · 中腹鼓形",
+      "code": "P1-MC",
+      "color": "#7199b6",
+      "targetVolumeMm3": 6000.0,
+      "designNote": "鼓形腹部向较低位置展开，连续收回原圆锥；体积6000mm³。",
+      "role": "body",
+      "partNumber": 1,
+      "historical": false,
+      "family": "光顺主体 V2 · 高17.1mm",
+      "step": "STEP零件库/part1/光顺曲面V2/part1_中腹鼓形.step",
+      "stl": "过程资料/光顺主体设计V2_20261124/STL/p1-smooth-mid.stl",
+      "sourceStep": "STEP零件库/part1/打印适配基准/part1_参数化基准.step",
+      "sourceSha256": "54b105a6a081b0b2507cbe92dfd8f767e2872da798adb601ccc01e7034e05332",
+      "stepSha256": "1bae8be0bbf1f0e13616cfdfadd41356275a2af1a0f5d885488f9a38518fce78",
+      "protectedRegion": "Z<=0.8mm OR Z>=10mm OR R<=10.4mm; additionally all baseline geometry Z>=7.4mm identical. All original baseline material retained.",
+      "bounds": [
+        [
+          -17.5000001,
+          -17.5000001,
+          0.0
+        ],
+        [
+          17.5000001,
+          17.5000001,
+          17.1
+        ]
+      ],
+      "dimensionsMm": [
+        35.0000002,
+        35.0000002,
+        17.1
+      ],
+      "heightMm": 17.1,
+      "validStep": true,
+      "solidCount": 1,
+      "shellCount": 1,
+      "faceCount": 102,
+      "surfaceTypes": [
+        "BSPLINE",
+        "CONE",
+        "CYLINDER",
+        "PLANE",
+        "REVOLUTION"
+      ],
+      "defaultTransform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ]
+      },
+      "interfaceChecks": [
+        {
+          "region": "bottom Z<=0.8mm",
+          "missingVolumeMm3": 0.0,
+          "addedVolumeMm3": 0.0
+        },
+        {
+          "region": "upper Z>=10mm",
+          "missingVolumeMm3": 0.0,
+          "addedVolumeMm3": 0.0
+        },
+        {
+          "region": "internal R<=10.4mm",
+          "missingVolumeMm3": 0.0,
+          "addedVolumeMm3": 0.0
+        },
+        {
+          "region": "stronger upper Z>=7.4mm",
+          "missingVolumeMm3": 0.0,
+          "addedVolumeMm3": 0.0
+        }
+      ],
+      "baselineMissingVolumeMm3": 0.0,
+      "profile": {
+        "degree": 7,
+        "meanControlR": [
+          12.0,
+          12.0,
+          12.0,
+          18.769312303465217,
+          12.374285714285714,
+          13.014285714285716,
+          13.957142857142857,
+          14.9
+        ],
+        "amplitudeControlR": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "meanBumpAmplitudeMm": 1.9666985603111247,
+        "lobeAmplitudeMm": 0.0,
+        "p": 3,
+        "q": 4,
+        "zBandMm": [
+          0.8,
+          7.4
+        ]
+      },
+      "envelope": {
+        "analyticMinimumClearanceMm": 0.0,
+        "skinMaxRadiusMm": 14.9,
+        "skinMaxRadiusZMm": 7.4,
+        "wholeMaxRadiusMm": 17.5,
+        "radialSlopeRange": [
+          -0.43834409451167766,
+          1.270392394251062
+        ],
+        "minMeridianCurvatureRadiusMm": 0.9613299279908165,
+        "fixedGroundPivotZMm": -9.0,
+        "bodyOnlyGeometricGroundTouchAngleDeg": 37.806529944704465,
+        "baselineGroundTouchAngleDeg": 37.806529944704465,
+        "groundTouchAngleChangeDeg": 0.0,
+        "groundTouchModel": "Minimum atan((z+9)/r) of actual outer-envelope formula, plus unchanged baseline. Fixed point at (0,0,-9); excludes tip rolling and other assembled parts."
+      },
+      "surfaceQuality": {
+        "outerSkinFaces": [
+          {
+            "type": "REVOLUTION",
+            "areaMm2": 682.1647430048619,
+            "maxAbsPrincipalCurvaturePerMm": 1.040202288023013,
+            "minPrincipalCurvatureRadiusMm": 0.9613514712610172,
+            "samplingUV": [
+              49,
+              401
+            ]
+          }
+        ],
+        "allOuterSkinSharedEdges": [
+          {
+            "faceTypes": [
+              "CYLINDER",
+              "REVOLUTION"
+            ],
+            "lengthMm": 75.39822368615503,
+            "normalGapDeg": 1.2074182697257333e-06,
+            "principalCurvatureGapPerMm": 2.532247969539463e-16,
+            "projectionDistanceMm": 2.9391523179536475e-15
+          },
+          {
+            "faceTypes": [
+              "REVOLUTION",
+              "CONE"
+            ],
+            "lengthMm": 93.61946107697584,
+            "normalGapDeg": 1.2074182697257333e-06,
+            "principalCurvatureGapPerMm": 2.6326163471424024e-14,
+            "projectionDistanceMm": 1.8397646402721154e-12
+          }
+        ],
+        "periodicSeams": [
+          {
+            "positionGapMm": 3.649447461459124e-15,
+            "normalGapDeg": 1.7075472925031877e-06,
+            "principalCurvatureGapPerMm": 0.0
+          }
+        ],
+        "minNewSkinCurvatureRadiusMm": 0.9613514712610172,
+        "noHorizontalOuterCaps": true,
+        "minWholeBodyFaceAreaMm2": 0.044194083007044596,
+        "minWholeBodyEdgeLengthMm": 0.2370534033120002,
+        "continuity": "True smooth meridian revolution or positive rational Bezier patches. All new joins geometric G2; no global parameter-C2 claim across separate patches."
+      },
+      "analyticalProperties": {
+        "volumeMm3": 5999.999999999999,
+        "centerOfMassMm": [
+          2.2184485715115442e-10,
+          5.538822733797134e-13,
+          7.795699053692443
+        ],
+        "inertiaTensorMm5": [
+          [
+            501450.0350270281,
+            48.42426451571373,
+            -9.810878213621883e-08
+          ],
+          [
+            48.42426451571373,
+            495200.52042774396,
+            -1.85038121145027e-09
+          ],
+          [
+            -9.810878213621883e-08,
+            -1.85038121145027e-09,
+            839417.7976046042
+          ]
+        ],
+        "addedVolumeMm3": 534.6454707445212,
+        "addedMaterialCenterZMm": 3.8570390983842606,
+        "method": "Gauss-Legendre 128-point exact-polynomial radial integrals plus independently integrated original baseline; no symmetry correction to original body."
+      },
+      "propertyCrossCheck": {
+        "volumeDifferenceMm3": -8.604911272414029e-08,
+        "comDifferenceMm": 1.8912760135851193e-11,
+        "inertiaRelativeFrobeniusDifference": 1.420450167453346e-11
+      },
+      "volumeMm3": 5999.99999991395,
+      "centerOfMassMm": [
+        2.358221233138332e-10,
+        6.957634468662685e-13,
+        7.795699053679703
+      ],
+      "inertiaTensorMm5": [
+        [
+          501450.03502014553,
+          48.42426417152819,
+          -2.0923301483308502e-07
+        ],
+        [
+          48.42426417152819,
+          495200.5204228204,
+          -5.211169394542743e-09
+        ],
+        [
+          -2.0923301483308502e-07,
+          -5.211169394542743e-09,
+          839417.7975915462
+        ]
+      ],
+      "propertyIntegration": {
+        "method": "angular-sector-adaptive",
+        "sectors": 8,
+        "relativeTolerance": 1e-09
+      },
+      "stlWatertight": true,
+      "stlWindingConsistent": true,
+      "stlTriangles": 110922,
+      "stlClosedShells": 1,
+      "stlVolumeMm3": 5999.401977708677,
+      "meshToleranceMm": 0.012,
+      "meshAngularToleranceRad": 0.04,
+      "stlSha256": "82734363bd3cb9b210b3fc26d934b66681dade5fa6ead231db7fc2201b9dc99d",
+      "centerOffsetMm": 2.3582314969277027e-10
+    },
+    {
+      "id": "p1-smooth-high",
+      "name": "part1 · 轻量高腹收腰",
+      "code": "P1-HC",
+      "color": "#b392b4",
+      "targetVolumeMm3": 5800.0,
+      "designNote": "较轻且配重靠上，腹部峰向上移动；本组最高轴向重心，仍低于原基准；体积5800mm³。",
+      "role": "body",
+      "partNumber": 1,
+      "historical": false,
+      "family": "光顺主体 V2 · 高17.1mm",
+      "step": "STEP零件库/part1/光顺曲面V2/part1_高腹收腰.step",
+      "stl": "过程资料/光顺主体设计V2_20261124/STL/p1-smooth-high.stl",
+      "sourceStep": "STEP零件库/part1/打印适配基准/part1_参数化基准.step",
+      "sourceSha256": "54b105a6a081b0b2507cbe92dfd8f767e2872da798adb601ccc01e7034e05332",
+      "stepSha256": "1ff0bb75b2bb83c071f1c8422a25928770ea690ac81e700b474c44965d4a7b42",
+      "protectedRegion": "Z<=0.8mm OR Z>=10mm OR R<=10.4mm; additionally all baseline geometry Z>=7.4mm identical. All original baseline material retained.",
+      "bounds": [
+        [
+          -17.5000001,
+          -17.5000001,
+          0.0
+        ],
+        [
+          17.5000001,
+          17.5000001,
+          17.1
+        ]
+      ],
+      "dimensionsMm": [
+        35.0000002,
+        35.0000002,
+        17.1
+      ],
+      "heightMm": 17.1,
+      "validStep": true,
+      "solidCount": 1,
+      "shellCount": 1,
+      "faceCount": 102,
+      "surfaceTypes": [
+        "BSPLINE",
+        "CONE",
+        "CYLINDER",
+        "PLANE",
+        "REVOLUTION"
+      ],
+      "defaultTransform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ]
+      },
+      "interfaceChecks": [
+        {
+          "region": "bottom Z<=0.8mm",
+          "missingVolumeMm3": 0.0,
+          "addedVolumeMm3": 0.0
+        },
+        {
+          "region": "upper Z>=10mm",
+          "missingVolumeMm3": 0.0,
+          "addedVolumeMm3": 0.0
+        },
+        {
+          "region": "internal R<=10.4mm",
+          "missingVolumeMm3": 0.0,
+          "addedVolumeMm3": 0.0
+        },
+        {
+          "region": "stronger upper Z>=7.4mm",
+          "missingVolumeMm3": 0.0,
+          "addedVolumeMm3": 0.0
+        }
+      ],
+      "baselineMissingVolumeMm3": 0.0,
+      "profile": {
+        "degree": 9,
+        "meanControlR": [
+          12.0,
+          12.0,
+          12.0,
+          12.030952380952382,
+          12.145238095238096,
+          12.397619047619049,
+          17.42016027885555,
+          13.433333333333334,
+          14.166666666666666,
+          14.9
+        ],
+        "amplitudeControlR": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "meanBumpAmplitudeMm": 1.2547468200542313,
+        "lobeAmplitudeMm": 0.0,
+        "p": 6,
+        "q": 3,
+        "zBandMm": [
+          0.8,
+          7.4
+        ]
+      },
+      "envelope": {
+        "analyticMinimumClearanceMm": 0.0,
+        "skinMaxRadiusMm": 14.9,
+        "skinMaxRadiusZMm": 7.4,
+        "wholeMaxRadiusMm": 17.5,
+        "radialSlopeRange": [
+          -0.09461885201117899,
+          1.096654196649681
+        ],
+        "minMeridianCurvatureRadiusMm": 0.8562648468644829,
+        "fixedGroundPivotZMm": -9.0,
+        "bodyOnlyGeometricGroundTouchAngleDeg": 37.806529944704465,
+        "baselineGroundTouchAngleDeg": 37.806529944704465,
+        "groundTouchAngleChangeDeg": 0.0,
+        "groundTouchModel": "Minimum atan((z+9)/r) of actual outer-envelope formula, plus unchanged baseline. Fixed point at (0,0,-9); excludes tip rolling and other assembled parts."
+      },
+      "surfaceQuality": {
+        "outerSkinFaces": [
+          {
+            "type": "REVOLUTION",
+            "areaMm2": 634.2527448274685,
+            "maxAbsPrincipalCurvaturePerMm": 1.1676506559834763,
+            "minPrincipalCurvatureRadiusMm": 0.8564205354363722,
+            "samplingUV": [
+              49,
+              401
+            ]
+          }
+        ],
+        "allOuterSkinSharedEdges": [
+          {
+            "faceTypes": [
+              "CYLINDER",
+              "REVOLUTION"
+            ],
+            "lengthMm": 75.39822368615503,
+            "normalGapDeg": 1.2074182697257333e-06,
+            "principalCurvatureGapPerMm": 2.7755575615628914e-17,
+            "projectionDistanceMm": 2.9391523179536475e-15
+          },
+          {
+            "faceTypes": [
+              "REVOLUTION",
+              "CONE"
+            ],
+            "lengthMm": 93.61946107697584,
+            "normalGapDeg": 1.2074182697257333e-06,
+            "principalCurvatureGapPerMm": 1.2318791881858997e-13,
+            "projectionDistanceMm": 1.8397646402721154e-12
+          }
+        ],
+        "periodicSeams": [
+          {
+            "positionGapMm": 3.649447461459125e-15,
+            "normalGapDeg": 1.4787793334710982e-06,
+            "principalCurvatureGapPerMm": 0.0
+          }
+        ],
+        "minNewSkinCurvatureRadiusMm": 0.8564205354363722,
+        "noHorizontalOuterCaps": true,
+        "minWholeBodyFaceAreaMm2": 0.044194083007044596,
+        "minWholeBodyEdgeLengthMm": 0.2370534033120002,
+        "continuity": "True smooth meridian revolution or positive rational Bezier patches. All new joins geometric G2; no global parameter-C2 claim across separate patches."
+      },
+      "analyticalProperties": {
+        "volumeMm3": 5800.000000000001,
+        "centerOfMassMm": [
+          2.2949467981153898e-10,
+          5.729816621169447e-13,
+          7.99132366417015
+        ],
+        "inertiaTensorMm5": [
+          [
+            479153.4233857022,
+            48.42426451571373,
+            1.6228110046384346e-07
+          ],
+          [
+            48.42426451571373,
+            472903.90878641803,
+            -1.2002631875677917e-09
+          ],
+          [
+            1.6228110046384346e-07,
+            -1.2002631875677917e-09,
+            806784.1236638441
+          ]
+        ],
+        "addedVolumeMm3": 334.64547074452315,
+        "addedMaterialCenterZMm": 4.893630894882515,
+        "method": "Gauss-Legendre 128-point exact-polynomial radial integrals plus independently integrated original baseline; no symmetry correction to original body."
+      },
+      "propertyCrossCheck": {
+        "volumeDifferenceMm3": 5.947276804363355e-08,
+        "comDifferenceMm": 3.063552448779369e-11,
+        "inertiaRelativeFrobeniusDifference": 1.503680090130595e-11
+      },
+      "volumeMm3": 5800.000000059474,
+      "centerOfMassMm": [
+        1.98942243826045e-10,
+        7.233619067647409e-13,
+        7.991323664167901
+      ],
+      "inertiaTensorMm5": [
+        [
+          479153.42339304247,
+          48.424263960161625,
+          1.089869664118364e-07
+        ],
+        [
+          48.424263960161625,
+          472903.9087917641,
+          -4.605702940528748e-09
+        ],
+        [
+          1.089869664118364e-07,
+          -4.605702940528748e-09,
+          806784.1236767501
+        ]
+      ],
+      "propertyIntegration": {
+        "method": "angular-sector-adaptive",
+        "sectors": 8,
+        "relativeTolerance": 1e-09
+      },
+      "stlWatertight": true,
+      "stlWindingConsistent": true,
+      "stlTriangles": 60058,
+      "stlClosedShells": 1,
+      "stlVolumeMm3": 5799.658349732256,
+      "meshToleranceMm": 0.012,
+      "meshAngularToleranceRad": 0.04,
+      "stlSha256": "5b9bd4e2988992f50c03d89a560f41867160dd93aa1946aac2c42aeee52fcb0e",
+      "centerOffsetMm": 1.989435589080222e-10
+    },
+    {
+      "id": "p1-smooth-triwave",
+      "name": "part1 · 三瓣流线",
+      "code": "P1-TW",
+      "color": "#8fa56c",
+      "targetVolumeMm3": 5900.0,
+      "designNote": "连续三向流线曲面，最大径向幅度1mm（峰谷差2mm），上下G2归零；体积5900mm³。",
+      "role": "body",
+      "partNumber": 1,
+      "historical": false,
+      "family": "光顺主体 V2 · 高17.1mm",
+      "step": "STEP零件库/part1/光顺曲面V2/part1_三瓣流线.step",
+      "stl": "过程资料/光顺主体设计V2_20261124/STL/p1-smooth-triwave.stl",
+      "sourceStep": "STEP零件库/part1/打印适配基准/part1_参数化基准.step",
+      "sourceSha256": "54b105a6a081b0b2507cbe92dfd8f767e2872da798adb601ccc01e7034e05332",
+      "stepSha256": "0d8044b008cc435e325e4497ceb9f18a8e1268233b2263c401bce0b5aa738aa1",
+      "protectedRegion": "Z<=0.8mm OR Z>=10mm OR R<=10.4mm; additionally all baseline geometry Z>=7.4mm identical. All original baseline material retained.",
+      "bounds": [
+        [
+          -17.5000001,
+          -17.5000001,
+          0.0
+        ],
+        [
+          17.5000001,
+          17.5000001,
+          17.1
+        ]
+      ],
+      "dimensionsMm": [
+        35.0000002,
+        35.0000002,
+        17.1
+      ],
+      "heightMm": 17.1,
+      "validStep": true,
+      "solidCount": 1,
+      "shellCount": 1,
+      "faceCount": 105,
+      "surfaceTypes": [
+        "BSPLINE",
+        "CONE",
+        "CYLINDER",
+        "PLANE"
+      ],
+      "defaultTransform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ]
+      },
+      "interfaceChecks": [
+        {
+          "region": "bottom Z<=0.8mm",
+          "missingVolumeMm3": 0.0,
+          "addedVolumeMm3": 0.0
+        },
+        {
+          "region": "upper Z>=10mm",
+          "missingVolumeMm3": 0.0,
+          "addedVolumeMm3": 0.0
+        },
+        {
+          "region": "internal R<=10.4mm",
+          "missingVolumeMm3": 0.0,
+          "addedVolumeMm3": 0.0
+        },
+        {
+          "region": "stronger upper Z>=7.4mm",
+          "missingVolumeMm3": 0.0,
+          "addedVolumeMm3": 0.0
+        }
+      ],
+      "baselineMissingVolumeMm3": 0.0,
+      "profile": {
+        "degree": 6,
+        "meanControlR": [
+          12.0,
+          12.0,
+          12.0,
+          16.674475948482065,
+          12.7,
+          13.8,
+          14.9
+        ],
+        "amplitudeControlR": [
+          0.0,
+          0.0,
+          0.0,
+          3.2,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "meanBumpAmplitudeMm": 1.4201487339006453,
+        "lobeAmplitudeMm": 1.0,
+        "p": 3,
+        "q": 3,
+        "zBandMm": [
+          0.8,
+          7.4
+        ]
+      },
+      "envelope": {
+        "analyticMinimumClearanceMm": 0.0,
+        "skinMaxRadiusMm": 14.907631766813974,
+        "skinMaxRadiusZMm": 4.462010000000001,
+        "wholeMaxRadiusMm": 17.5,
+        "radialSlopeRange": [
+          -0.5381766714242661,
+          1.3800836956247062
+        ],
+        "minMeridianCurvatureRadiusMm": 0.8837506444764518,
+        "fixedGroundPivotZMm": -9.0,
+        "bodyOnlyGeometricGroundTouchAngleDeg": 37.806529944704465,
+        "baselineGroundTouchAngleDeg": 37.806529944704465,
+        "groundTouchAngleChangeDeg": 0.0,
+        "groundTouchModel": "Minimum atan((z+9)/r) of actual outer-envelope formula, plus unchanged baseline. Fixed point at (0,0,-9); excludes tip rolling and other assembled parts."
+      },
+      "surfaceQuality": {
+        "outerSkinFaces": [
+          {
+            "type": "BSPLINE",
+            "areaMm2": 158.92800238827493,
+            "maxAbsPrincipalCurvaturePerMm": 1.131446852866197,
+            "minPrincipalCurvatureRadiusMm": 0.8838241031532202,
+            "samplingUV": [
+              49,
+              401
+            ]
+          },
+          {
+            "type": "BSPLINE",
+            "areaMm2": 164.5549862424534,
+            "maxAbsPrincipalCurvaturePerMm": 1.1310660657078926,
+            "minPrincipalCurvatureRadiusMm": 0.8841216532954128,
+            "samplingUV": [
+              49,
+              401
+            ]
+          },
+          {
+            "type": "BSPLINE",
+            "areaMm2": 164.55498624244964,
+            "maxAbsPrincipalCurvaturePerMm": 1.1310660657081486,
+            "minPrincipalCurvatureRadiusMm": 0.8841216532952126,
+            "samplingUV": [
+              49,
+              401
+            ]
+          },
+          {
+            "type": "BSPLINE",
+            "areaMm2": 158.9280023882726,
+            "maxAbsPrincipalCurvaturePerMm": 1.131446852866197,
+            "minPrincipalCurvatureRadiusMm": 0.8838241031532202,
+            "samplingUV": [
+              49,
+              401
+            ]
+          }
+        ],
+        "allOuterSkinSharedEdges": [
+          {
+            "faceTypes": [
+              "CYLINDER",
+              "BSPLINE"
+            ],
+            "lengthMm": 18.84955592153886,
+            "normalGapDeg": 1.2074182697257333e-06,
+            "principalCurvatureGapPerMm": 5.284661597215745e-14,
+            "projectionDistanceMm": 2.0139727198685876e-13
+          },
+          {
+            "faceTypes": [
+              "CYLINDER",
+              "BSPLINE"
+            ],
+            "lengthMm": 18.84955592153885,
+            "normalGapDeg": 1.2074182697257333e-06,
+            "principalCurvatureGapPerMm": 5.281886039654182e-14,
+            "projectionDistanceMm": 1.8690828014754323e-13
+          },
+          {
+            "faceTypes": [
+              "CYLINDER",
+              "BSPLINE"
+            ],
+            "lengthMm": 18.849555921538855,
+            "normalGapDeg": 1.2074182697257333e-06,
+            "principalCurvatureGapPerMm": 5.280498260873401e-14,
+            "projectionDistanceMm": 1.9857293961532692e-13
+          },
+          {
+            "faceTypes": [
+              "CYLINDER",
+              "BSPLINE"
+            ],
+            "lengthMm": 18.849555921538844,
+            "normalGapDeg": 1.2074182697257333e-06,
+            "principalCurvatureGapPerMm": 5.2888249335580895e-14,
+            "projectionDistanceMm": 1.869193588354746e-13
+          },
+          {
+            "faceTypes": [
+              "BSPLINE",
+              "BSPLINE"
+            ],
+            "lengthMm": 8.164727128246017,
+            "normalGapDeg": 1.2074182697257333e-06,
+            "principalCurvatureGapPerMm": 1.9212409441138334e-13,
+            "projectionDistanceMm": 2.6928830977234244e-13
+          },
+          {
+            "faceTypes": [
+              "BSPLINE",
+              "BSPLINE"
+            ],
+            "lengthMm": 7.477002790397034,
+            "normalGapDeg": 1.2074182697257333e-06,
+            "principalCurvatureGapPerMm": 3.597122599785507e-14,
+            "projectionDistanceMm": 8.652132731857408e-14
+          },
+          {
+            "faceTypes": [
+              "BSPLINE",
+              "CONE"
+            ],
+            "lengthMm": 23.404865269243956,
+            "normalGapDeg": 1.2074182697257333e-06,
+            "principalCurvatureGapPerMm": 8.535442296940495e-14,
+            "projectionDistanceMm": 1.9749998756764684e-12
+          },
+          {
+            "faceTypes": [
+              "BSPLINE",
+              "BSPLINE"
+            ],
+            "lengthMm": 7.369537112160407,
+            "normalGapDeg": 1.2074182697257333e-06,
+            "principalCurvatureGapPerMm": 1.1556473045692047e-15,
+            "projectionDistanceMm": 1.0958596065809801e-14
+          },
+          {
+            "faceTypes": [
+              "BSPLINE",
+              "CONE"
+            ],
+            "lengthMm": 23.404865269243853,
+            "normalGapDeg": 1.2074182697257333e-06,
+            "principalCurvatureGapPerMm": 8.377733393343789e-13,
+            "projectionDistanceMm": 1.962373688845995e-12
+          },
+          {
+            "faceTypes": [
+              "BSPLINE",
+              "BSPLINE"
+            ],
+            "lengthMm": 7.477002790396764,
+            "normalGapDeg": 1.4787793334710982e-06,
+            "principalCurvatureGapPerMm": 3.730349362740526e-14,
+            "projectionDistanceMm": 1.7066856106716848e-13
+          },
+          {
+            "faceTypes": [
+              "BSPLINE",
+              "CONE"
+            ],
+            "lengthMm": 23.404865269243754,
+            "normalGapDeg": 1.2074182697257333e-06,
+            "principalCurvatureGapPerMm": 1.5476044965387756e-12,
+            "projectionDistanceMm": 1.9539028960078285e-12
+          },
+          {
+            "faceTypes": [
+              "BSPLINE",
+              "CONE"
+            ],
+            "lengthMm": 23.404865269243853,
+            "normalGapDeg": 1.2074182697257333e-06,
+            "principalCurvatureGapPerMm": 8.39050065355575e-13,
+            "projectionDistanceMm": 1.965993916337068e-12
+          }
+        ],
+        "periodicSeams": [],
+        "minNewSkinCurvatureRadiusMm": 0.8838241031532202,
+        "noHorizontalOuterCaps": true,
+        "minWholeBodyFaceAreaMm2": 0.044194083007044596,
+        "minWholeBodyEdgeLengthMm": 0.2370534033120002,
+        "continuity": "True smooth meridian revolution or positive rational Bezier patches. All new joins geometric G2; no global parameter-C2 claim across separate patches."
+      },
+      "analyticalProperties": {
+        "volumeMm3": 5899.999999999999,
+        "centerOfMassMm": [
+          2.2560493947575026e-10,
+          5.632701085217424e-13,
+          7.88692503348524
+        ],
+        "inertiaTensorMm5": [
+          [
+            490456.7254335969,
+            48.42426451571373,
+            2.3319304597422492e-08
+          ],
+          [
+            48.42426451571373,
+            484207.2108343127,
+            -1.5472104929767103e-09
+          ],
+          [
+            2.3319304597422492e-08,
+            -1.5472104929767103e-09,
+            822977.7115582994
+          ]
+        ],
+        "addedVolumeMm3": 434.6454707445213,
+        "addedMaterialCenterZMm": 4.189188620152854,
+        "method": "Gauss-Legendre 128-point exact-polynomial radial integrals plus independently integrated original baseline; no symmetry correction to original body."
+      },
+      "propertyCrossCheck": {
+        "volumeDifferenceMm3": -7.00401869835332e-08,
+        "comDifferenceMm": 5.230043657223887e-11,
+        "inertiaRelativeFrobeniusDifference": 1.1824185814405617e-11
+      },
+      "volumeMm3": 5899.999999929959,
+      "centerOfMassMm": [
+        2.366610037159425e-10,
+        5.769664821307145e-12,
+        7.886925033536093
+      ],
+      "inertiaTensorMm5": [
+        [
+          490456.7254282957,
+          48.424264074365055,
+          9.210506358487873e-07
+        ],
+        [
+          48.424264074365055,
+          484207.2108278981,
+          2.5210987239648258e-08
+        ],
+        [
+          9.210506358487873e-07,
+          2.5210987239648258e-08,
+          822977.7115488204
+        ]
+      ],
+      "propertyIntegration": {
+        "method": "angular-sector-adaptive",
+        "sectors": 8,
+        "relativeTolerance": 1e-09
+      },
+      "stlWatertight": true,
+      "stlWindingConsistent": true,
+      "stlTriangles": 99044,
+      "stlClosedShells": 1,
+      "stlVolumeMm3": 5899.6052893626065,
+      "meshToleranceMm": 0.012,
+      "meshAngularToleranceRad": 0.04,
+      "stlSha256": "3e345ae7270783c7b7cf45b186aee0a8aec041ae1c491825380582504d445df9",
+      "centerOffsetMm": 2.367313238926939e-10
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "passed": true,
+  "checks": [
+    {
+      "bodyId": "p1-smooth-low",
+      "assembledMassG": 37.024305623063405,
+      "assembledSourceCOMMm": [
+        -2.5715689811997325e-09,
+        2.874670208222654e-10,
+        14.084414587260262
+      ],
+      "positiveDefiniteFullInertia": true,
+      "freeRigidBodies": 1,
+      "degreesOfFreedom": 6,
+      "allPartsShareOneRigidRotation": true,
+      "finiteStateAfterSeconds": 0.01
+    },
+    {
+      "bodyId": "p1-smooth-mid",
+      "assembledMassG": 36.7763056229994,
+      "assembledSourceCOMMm": [
+        -2.5853345963537875e-09,
+        2.8940499474469233e-10,
+        14.14570029160186
+      ],
+      "positiveDefiniteFullInertia": true,
+      "freeRigidBodies": 1,
+      "degreesOfFreedom": 6,
+      "allPartsShareOneRigidRotation": true,
+      "finiteStateAfterSeconds": 0.01
+    },
+    {
+      "bodyId": "p1-smooth-high",
+      "assembledMassG": 36.528305623179854,
+      "assembledSourceCOMMm": [
+        -2.6117493709453335e-09,
+        2.913705492977564e-10,
+        14.227328290865323
+      ],
+      "positiveDefiniteFullInertia": true,
+      "freeRigidBodies": 1,
+      "degreesOfFreedom": 6,
+      "allPartsShareOneRigidRotation": true,
+      "finiteStateAfterSeconds": 0.01
+    },
+    {
+      "bodyId": "p1-smooth-triwave",
+      "assembledMassG": 36.65230562301925,
+      "assembledSourceCOMMm": [
+        -2.5947115285363345e-09,
+        2.913945178017186e-10,
+        14.185392458227364
+      ],
+      "positiveDefiniteFullInertia": true,
+      "freeRigidBodies": 1,
+      "degreesOfFreedom": 6,
+      "allPartsShareOneRigidRotation": true,
+      "finiteStateAfterSeconds": 0.01
+    }
+  ],
+  "scope": "New asset ingestion, CAD mass/COM/full inertia, one rigid assembly, short native integration. No battle ranking or collision accuracy claim."
+}

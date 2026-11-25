@@ -1,0 +1,531 @@
+{
+  "method": "Independent read-only source-STL replay and before/after face-corner audit. Geometry remains unchanged; local fan smoothing is checked against hard edges and saved-STEP evidence for isolated threshold endpoints.",
+  "hardAngleThresholdDeg": 20,
+  "parts": [
+    {
+      "id": "p1-smooth-low",
+      "beforeSha256": "5c2f36b552b227258127826ca067982fc8e4216c5effb253b3615faa97d11e25",
+      "legacyReplayedSha256": "5c2f36b552b227258127826ca067982fc8e4216c5effb253b3615faa97d11e25",
+      "legacyReplayMatchesFrozenBefore": true,
+      "afterSha256": "d9e0f9eace655ab89bbdf5bdd5196f3ce59506c4b75b10d659fb75fa837008ee",
+      "stlSha256": "60b0f790364d537ca4c7c2d086ea70a5e10147ff330daa6ab77e8e9fbfa8df00",
+      "sourceSTLHashMatchesManifest": true,
+      "sourceSTLWatertight": true,
+      "sourceSTLWindingConsistent": true,
+      "displayGeometryWeldsToWatertightMesh": true,
+      "displayGeometryWindingConsistent": true,
+      "beforeVertices": 43514,
+      "afterVertices": 51065,
+      "triangles": 87028,
+      "orderedOrientedTriangleCoordinatesUnchanged": true,
+      "horizontalFaceCount": 3723,
+      "horizontalCornerCount": 11169,
+      "beforeHorizontalCornerErrorsAbove1Deg": 11169,
+      "beforeMaxHorizontalCornerErrorDeg": 89.9982238308348,
+      "afterHorizontalCornerErrorsAbove1Deg": 0,
+      "afterMaxHorizontalCornerErrorDeg": 8.537736462515939e-07,
+      "hardEdgesAtLeast20Deg": 7489,
+      "hardEdgeUnsplitEndpointCount": 1,
+      "everyThresholdEdgeEndpointSplit": false,
+      "unsplitThresholdEndpointsHaveIndependentSameSmoothCADEvidence": true,
+      "unsplitThresholdEndpointDetails": [
+        {
+          "adjacentTriangles": [
+            71595,
+            71596
+          ],
+          "endpointCoordinatesMm": [
+            -2.52343,
+            -8.378234,
+            4.356969
+          ],
+          "edgeCoordinatesMm": [
+            [
+              -3.217969,
+              -8.136779,
+              4.698779
+            ],
+            [
+              -2.52343,
+              -8.378234,
+              4.356969
+            ]
+          ],
+          "meshFaceAngleDeg": 20.61536915382945,
+          "nearestCADFaces": [
+            {
+              "triangleIndex": 71595,
+              "cadFaceIndex": 10,
+              "cadSurfaceType": "BSPLINE",
+              "distanceMm": 0.005605572662011906,
+              "CADNormal": [
+                0.335171537217288,
+                0.9421571209938394,
+                -0.0
+              ],
+              "triangleNormal": [
+                0.32430108904586086,
+                0.9459088873481453,
+                -0.009229327140292428
+              ],
+              "triangleAreaMm2": 0.22641244250375214
+            },
+            {
+              "triangleIndex": 71596,
+              "cadFaceIndex": 10,
+              "cadSurfaceType": "BSPLINE",
+              "distanceMm": 0.005741473456349786,
+              "CADNormal": [
+                0.3361202577547612,
+                0.9418190762173343,
+                -0.0
+              ],
+              "triangleNormal": [
+                0.44489239410788894,
+                0.8399888503378178,
+                0.31062757278307096
+              ],
+              "triangleAreaMm2": 0.006003406015415452
+            }
+          ],
+          "CADNormalsAngleDeg": 0.05770527060874066,
+          "candidateEndpointNormal": [
+            0.297395,
+            0.954746,
+            0.004075
+          ],
+          "CADNormalAtEndpoint": [
+            0.2883922096832801,
+            0.9575123672277006,
+            -0.0
+          ],
+          "candidateEndpointNormalErrorFromCADDeg": 0.5879718287099381,
+          "incidentTriangleCount": 12,
+          "incidentAdjacentFaceAnglesDeg": [
+            1.6921258285772824,
+            1.6710670848182507,
+            1.320839628581925,
+            2.1554529333129793,
+            20.61536915382945,
+            10.17551247655912,
+            8.07321500945517,
+            6.405164274744847,
+            4.403146573143874,
+            2.3474448190792345,
+            0.5493331810722973,
+            9.861642471717007
+          ],
+          "confirmedSameSmoothCADFace": true,
+          "explanation": "A single threshold edge ending inside a locally connected smooth fan does not split that endpoint. Here both triangles approximate the same smooth saved-STEP face; their skinny tessellation exaggerates their face-normal angle."
+        }
+      ],
+      "edgesAtLeast30Deg": 7484,
+      "atLeast30DegUnsplitEndpointCount": 0,
+      "rightAngleEdges": 2778,
+      "rightAngleUnsplitEndpointCount": 0,
+      "obtuseEdges": 598,
+      "obtuseUnsplitEndpointCount": 0,
+      "newSkinFaces": 67062,
+      "newSkinAdjacentEdges": 100278,
+      "newSkinMaxAdjacentFaceAngleDeg": 5.6191399880104065,
+      "newSkinFalseSplitEndpointCount": 0,
+      "finiteNormalValues": true,
+      "maxNormalLengthError": 8.102041717528152e-07,
+      "passed": true
+    },
+    {
+      "id": "p1-smooth-mid",
+      "beforeSha256": "4e44123f7854349b4add5960f02d135ae85518f54f14cdd4a5c3dbb62c2f1cfc",
+      "legacyReplayedSha256": "4e44123f7854349b4add5960f02d135ae85518f54f14cdd4a5c3dbb62c2f1cfc",
+      "legacyReplayMatchesFrozenBefore": true,
+      "afterSha256": "8e32eb7503b76fef9c56bcd8878ad9ac4f2f92ffc61312447acf7c5af12e9fbd",
+      "stlSha256": "82734363bd3cb9b210b3fc26d934b66681dade5fa6ead231db7fc2201b9dc99d",
+      "sourceSTLHashMatchesManifest": true,
+      "sourceSTLWatertight": true,
+      "sourceSTLWindingConsistent": true,
+      "displayGeometryWeldsToWatertightMesh": true,
+      "displayGeometryWindingConsistent": true,
+      "beforeVertices": 55461,
+      "afterVertices": 63012,
+      "triangles": 110922,
+      "orderedOrientedTriangleCoordinatesUnchanged": true,
+      "horizontalFaceCount": 3723,
+      "horizontalCornerCount": 11169,
+      "beforeHorizontalCornerErrorsAbove1Deg": 11169,
+      "beforeMaxHorizontalCornerErrorDeg": 89.9982238308348,
+      "afterHorizontalCornerErrorsAbove1Deg": 0,
+      "afterMaxHorizontalCornerErrorDeg": 8.537736462515939e-07,
+      "hardEdgesAtLeast20Deg": 7489,
+      "hardEdgeUnsplitEndpointCount": 1,
+      "everyThresholdEdgeEndpointSplit": false,
+      "unsplitThresholdEndpointsHaveIndependentSameSmoothCADEvidence": true,
+      "unsplitThresholdEndpointDetails": [
+        {
+          "adjacentTriangles": [
+            95489,
+            95490
+          ],
+          "endpointCoordinatesMm": [
+            -2.52343,
+            -8.378234,
+            4.356969
+          ],
+          "edgeCoordinatesMm": [
+            [
+              -3.217969,
+              -8.136779,
+              4.698779
+            ],
+            [
+              -2.52343,
+              -8.378234,
+              4.356969
+            ]
+          ],
+          "meshFaceAngleDeg": 20.61536915382945,
+          "nearestCADFaces": [
+            {
+              "triangleIndex": 95489,
+              "cadFaceIndex": 10,
+              "cadSurfaceType": "BSPLINE",
+              "distanceMm": 0.005605572662011906,
+              "CADNormal": [
+                0.335171537217288,
+                0.9421571209938394,
+                -0.0
+              ],
+              "triangleNormal": [
+                0.32430108904586086,
+                0.9459088873481453,
+                -0.009229327140292428
+              ],
+              "triangleAreaMm2": 0.22641244250375214
+            },
+            {
+              "triangleIndex": 95490,
+              "cadFaceIndex": 10,
+              "cadSurfaceType": "BSPLINE",
+              "distanceMm": 0.005741473456349786,
+              "CADNormal": [
+                0.3361202577547612,
+                0.9418190762173343,
+                -0.0
+              ],
+              "triangleNormal": [
+                0.44489239410788894,
+                0.8399888503378178,
+                0.31062757278307096
+              ],
+              "triangleAreaMm2": 0.006003406015415452
+            }
+          ],
+          "CADNormalsAngleDeg": 0.05770527060874066,
+          "candidateEndpointNormal": [
+            0.297395,
+            0.954746,
+            0.004075
+          ],
+          "CADNormalAtEndpoint": [
+            0.2883922096832801,
+            0.9575123672277006,
+            -0.0
+          ],
+          "candidateEndpointNormalErrorFromCADDeg": 0.5879718287099381,
+          "incidentTriangleCount": 12,
+          "incidentAdjacentFaceAnglesDeg": [
+            1.6921258285772824,
+            1.6710670848182507,
+            1.320839628581925,
+            2.1554529333129793,
+            20.61536915382945,
+            10.17551247655912,
+            8.07321500945517,
+            6.405164274744847,
+            4.403146573143874,
+            2.3474448190792345,
+            0.5493331810722973,
+            9.861642471717007
+          ],
+          "confirmedSameSmoothCADFace": true,
+          "explanation": "A single threshold edge ending inside a locally connected smooth fan does not split that endpoint. Here both triangles approximate the same smooth saved-STEP face; their skinny tessellation exaggerates their face-normal angle."
+        }
+      ],
+      "edgesAtLeast30Deg": 7484,
+      "atLeast30DegUnsplitEndpointCount": 0,
+      "rightAngleEdges": 2778,
+      "rightAngleUnsplitEndpointCount": 0,
+      "obtuseEdges": 598,
+      "obtuseUnsplitEndpointCount": 0,
+      "newSkinFaces": 90956,
+      "newSkinAdjacentEdges": 136119,
+      "newSkinMaxAdjacentFaceAngleDeg": 7.897307301153303,
+      "newSkinFalseSplitEndpointCount": 0,
+      "finiteNormalValues": true,
+      "maxNormalLengthError": 7.981353185027018e-07,
+      "passed": true
+    },
+    {
+      "id": "p1-smooth-high",
+      "beforeSha256": "8aaf0df5c4c26e10f820d003b01fde54dc66e15fa130bc7bda7a2697a3966429",
+      "legacyReplayedSha256": "8aaf0df5c4c26e10f820d003b01fde54dc66e15fa130bc7bda7a2697a3966429",
+      "legacyReplayMatchesFrozenBefore": true,
+      "afterSha256": "c78d1cae0afb22035dbd83c87123ac0db052e038fa9127d0850699867295d927",
+      "stlSha256": "5b9bd4e2988992f50c03d89a560f41867160dd93aa1946aac2c42aeee52fcb0e",
+      "sourceSTLHashMatchesManifest": true,
+      "sourceSTLWatertight": true,
+      "sourceSTLWindingConsistent": true,
+      "displayGeometryWeldsToWatertightMesh": true,
+      "displayGeometryWindingConsistent": true,
+      "beforeVertices": 30029,
+      "afterVertices": 37580,
+      "triangles": 60058,
+      "orderedOrientedTriangleCoordinatesUnchanged": true,
+      "horizontalFaceCount": 3723,
+      "horizontalCornerCount": 11169,
+      "beforeHorizontalCornerErrorsAbove1Deg": 11169,
+      "beforeMaxHorizontalCornerErrorDeg": 89.9982238308348,
+      "afterHorizontalCornerErrorsAbove1Deg": 0,
+      "afterMaxHorizontalCornerErrorDeg": 8.537736462515939e-07,
+      "hardEdgesAtLeast20Deg": 7489,
+      "hardEdgeUnsplitEndpointCount": 1,
+      "everyThresholdEdgeEndpointSplit": false,
+      "unsplitThresholdEndpointsHaveIndependentSameSmoothCADEvidence": true,
+      "unsplitThresholdEndpointDetails": [
+        {
+          "adjacentTriangles": [
+            44625,
+            44626
+          ],
+          "endpointCoordinatesMm": [
+            -2.52343,
+            -8.378234,
+            4.356969
+          ],
+          "edgeCoordinatesMm": [
+            [
+              -3.217969,
+              -8.136779,
+              4.698779
+            ],
+            [
+              -2.52343,
+              -8.378234,
+              4.356969
+            ]
+          ],
+          "meshFaceAngleDeg": 20.61536915382945,
+          "nearestCADFaces": [
+            {
+              "triangleIndex": 44625,
+              "cadFaceIndex": 10,
+              "cadSurfaceType": "BSPLINE",
+              "distanceMm": 0.005605572662011906,
+              "CADNormal": [
+                0.335171537217288,
+                0.9421571209938394,
+                -0.0
+              ],
+              "triangleNormal": [
+                0.32430108904586086,
+                0.9459088873481453,
+                -0.009229327140292428
+              ],
+              "triangleAreaMm2": 0.22641244250375214
+            },
+            {
+              "triangleIndex": 44626,
+              "cadFaceIndex": 10,
+              "cadSurfaceType": "BSPLINE",
+              "distanceMm": 0.005741473456349786,
+              "CADNormal": [
+                0.3361202577547612,
+                0.9418190762173343,
+                -0.0
+              ],
+              "triangleNormal": [
+                0.44489239410788894,
+                0.8399888503378178,
+                0.31062757278307096
+              ],
+              "triangleAreaMm2": 0.006003406015415452
+            }
+          ],
+          "CADNormalsAngleDeg": 0.05770527060874066,
+          "candidateEndpointNormal": [
+            0.297395,
+            0.954746,
+            0.004075
+          ],
+          "CADNormalAtEndpoint": [
+            0.2883922096832801,
+            0.9575123672277006,
+            -0.0
+          ],
+          "candidateEndpointNormalErrorFromCADDeg": 0.5879718287099381,
+          "incidentTriangleCount": 12,
+          "incidentAdjacentFaceAnglesDeg": [
+            1.6921258285772824,
+            1.6710670848182507,
+            1.320839628581925,
+            2.1554529333129793,
+            20.61536915382945,
+            10.17551247655912,
+            8.07321500945517,
+            6.405164274744847,
+            4.403146573143874,
+            2.3474448190792345,
+            0.5493331810722973,
+            9.861642471717007
+          ],
+          "confirmedSameSmoothCADFace": true,
+          "explanation": "A single threshold edge ending inside a locally connected smooth fan does not split that endpoint. Here both triangles approximate the same smooth saved-STEP face; their skinny tessellation exaggerates their face-normal angle."
+        }
+      ],
+      "edgesAtLeast30Deg": 7484,
+      "atLeast30DegUnsplitEndpointCount": 0,
+      "rightAngleEdges": 2778,
+      "rightAngleUnsplitEndpointCount": 0,
+      "obtuseEdges": 598,
+      "obtuseUnsplitEndpointCount": 0,
+      "newSkinFaces": 40092,
+      "newSkinAdjacentEdges": 59823,
+      "newSkinMaxAdjacentFaceAngleDeg": 4.314187051344592,
+      "newSkinFalseSplitEndpointCount": 0,
+      "finiteNormalValues": true,
+      "maxNormalLengthError": 8.167553335880484e-07,
+      "passed": true
+    },
+    {
+      "id": "p1-smooth-triwave",
+      "beforeSha256": "1799650e245061dbae21dc0a88f0172c44a1a4f65b9226f72d5928fb2c2a5dda",
+      "legacyReplayedSha256": "1799650e245061dbae21dc0a88f0172c44a1a4f65b9226f72d5928fb2c2a5dda",
+      "legacyReplayMatchesFrozenBefore": true,
+      "afterSha256": "6a5af4cf7f3180bda857b0b42381034a021e8f833b24505b7fc398bddc69fdc4",
+      "stlSha256": "3e345ae7270783c7b7cf45b186aee0a8aec041ae1c491825380582504d445df9",
+      "sourceSTLHashMatchesManifest": true,
+      "sourceSTLWatertight": true,
+      "sourceSTLWindingConsistent": true,
+      "displayGeometryWeldsToWatertightMesh": true,
+      "displayGeometryWindingConsistent": true,
+      "beforeVertices": 49522,
+      "afterVertices": 57073,
+      "triangles": 99044,
+      "orderedOrientedTriangleCoordinatesUnchanged": true,
+      "horizontalFaceCount": 3723,
+      "horizontalCornerCount": 11169,
+      "beforeHorizontalCornerErrorsAbove1Deg": 11169,
+      "beforeMaxHorizontalCornerErrorDeg": 89.9982238308348,
+      "afterHorizontalCornerErrorsAbove1Deg": 0,
+      "afterMaxHorizontalCornerErrorDeg": 8.537736462515939e-07,
+      "hardEdgesAtLeast20Deg": 7489,
+      "hardEdgeUnsplitEndpointCount": 1,
+      "everyThresholdEdgeEndpointSplit": false,
+      "unsplitThresholdEndpointsHaveIndependentSameSmoothCADEvidence": true,
+      "unsplitThresholdEndpointDetails": [
+        {
+          "adjacentTriangles": [
+            83566,
+            83567
+          ],
+          "endpointCoordinatesMm": [
+            -2.52343,
+            -8.378234,
+            4.356969
+          ],
+          "edgeCoordinatesMm": [
+            [
+              -3.217969,
+              -8.136779,
+              4.698779
+            ],
+            [
+              -2.52343,
+              -8.378234,
+              4.356969
+            ]
+          ],
+          "meshFaceAngleDeg": 20.61536915382945,
+          "nearestCADFaces": [
+            {
+              "triangleIndex": 83566,
+              "cadFaceIndex": 13,
+              "cadSurfaceType": "BSPLINE",
+              "distanceMm": 0.005605572662011906,
+              "CADNormal": [
+                0.335171537217288,
+                0.9421571209938394,
+                -0.0
+              ],
+              "triangleNormal": [
+                0.32430108904586086,
+                0.9459088873481453,
+                -0.009229327140292428
+              ],
+              "triangleAreaMm2": 0.22641244250375214
+            },
+            {
+              "triangleIndex": 83567,
+              "cadFaceIndex": 13,
+              "cadSurfaceType": "BSPLINE",
+              "distanceMm": 0.005741473456349786,
+              "CADNormal": [
+                0.3361202577547612,
+                0.9418190762173343,
+                -0.0
+              ],
+              "triangleNormal": [
+                0.44489239410788894,
+                0.8399888503378178,
+                0.31062757278307096
+              ],
+              "triangleAreaMm2": 0.006003406015415452
+            }
+          ],
+          "CADNormalsAngleDeg": 0.05770527060874066,
+          "candidateEndpointNormal": [
+            0.297395,
+            0.954746,
+            0.004075
+          ],
+          "CADNormalAtEndpoint": [
+            0.2883922096832801,
+            0.9575123672277006,
+            -0.0
+          ],
+          "candidateEndpointNormalErrorFromCADDeg": 0.5879718287099381,
+          "incidentTriangleCount": 12,
+          "incidentAdjacentFaceAnglesDeg": [
+            1.6921258285772824,
+            1.6710670848182507,
+            1.320839628581925,
+            2.1554529333129793,
+            20.61536915382945,
+            10.17551247655912,
+            8.07321500945517,
+            6.405164274744847,
+            4.403146573143874,
+            2.3474448190792345,
+            0.5493331810722973,
+            9.861642471717007
+          ],
+          "confirmedSameSmoothCADFace": true,
+          "explanation": "A single threshold edge ending inside a locally connected smooth fan does not split that endpoint. Here both triangles approximate the same smooth saved-STEP face; their skinny tessellation exaggerates their face-normal angle."
+        }
+      ],
+      "edgesAtLeast30Deg": 7484,
+      "atLeast30DegUnsplitEndpointCount": 0,
+      "rightAngleEdges": 2778,
+      "rightAngleUnsplitEndpointCount": 0,
+      "obtuseEdges": 598,
+      "obtuseUnsplitEndpointCount": 0,
+      "newSkinFaces": 78972,
+      "newSkinAdjacentEdges": 118090,
+      "newSkinMaxAdjacentFaceAngleDeg": 7.552972228825215,
+      "newSkinFalseSplitEndpointCount": 0,
+      "finiteNormalValues": true,
+      "maxNormalLengthError": 8.201993363377014e-07,
+      "passed": true
+    }
+  ],
+  "allPassed": true
+}

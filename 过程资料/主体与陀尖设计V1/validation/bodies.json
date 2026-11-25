@@ -1,0 +1,261 @@
+{
+  "units": "mm",
+  "parts": [
+    {
+      "id": "p1-trilobe",
+      "name": "part1 · 三瓣弧肩外壳",
+      "code": "P1-3L",
+      "color": "#6ca4a5",
+      "role": "body",
+      "partNumber": 1,
+      "historical": false,
+      "family": "主体外形 · 高17.1 mm",
+      "sourceStep": "STEP零件库/part1/打印适配基准/part1_参数化基准.step",
+      "sourceSha256": "54b105a6a081b0b2507cbe92dfd8f767e2872da798adb601ccc01e7034e05332",
+      "protectedRegion": "Z<=0.8 mm OR Z>=10 mm OR R<=10.4 mm. G2 skin joins at Z0.8 and Z7.4; original slots from Z7.5 are unchanged.",
+      "defaultTransform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ]
+      },
+      "surfaceRecipe": "Exact rational Fourier/Bezier patches: r=m(z)+a(z)*cos(3theta), G2 cylinder/cone joins; 4 degree-8x6 patches, no interpolated ring loft.",
+      "step": "STEP零件库/part1/外形方案/part1_三瓣弧肩外壳.step",
+      "stl": "过程资料/主体与陀尖设计V1/STL/p1-trilobe.stl",
+      "bounds": [
+        [
+          -17.5000001,
+          -17.5000001,
+          0.0
+        ],
+        [
+          17.5000001,
+          17.5000001,
+          17.1
+        ]
+      ],
+      "dimensionsMm": [
+        35.0000002,
+        35.0000002,
+        17.1
+      ],
+      "heightMm": 17.1,
+      "validStep": true,
+      "solidCount": 1,
+      "volumeMm3": 5727.814325749305,
+      "centerOfMassMm": [
+        -8.177477896451278e-08,
+        1.6370369014252553e-07,
+        7.999679207057019
+      ],
+      "centerOffsetMm": 1.8299183763483806e-07,
+      "faceCount": 105,
+      "surfaceTypes": [
+        "BSPLINE",
+        "CONE",
+        "CYLINDER",
+        "PLANE"
+      ],
+      "interfaceChecks": [
+        {
+          "region": "all original bottom geometry Z <= 0.8 mm",
+          "missingVolumeMm3": 0.0,
+          "addedVolumeMm3": 0.0
+        },
+        {
+          "region": "all original upper geometry Z >= 10.0 mm",
+          "missingVolumeMm3": 0.0,
+          "addedVolumeMm3": 0.0
+        },
+        {
+          "region": "entire internal volume R <= 10.4 mm",
+          "missingVolumeMm3": 0.0,
+          "addedVolumeMm3": 0.0
+        }
+      ],
+      "baselineMissingVolumeMm3": 0,
+      "stepSha256": "298e7ab2e721bf317c8422e05c7e564f169a3f0a5b0c1ada59c06ee078581bf6",
+      "stlWatertight": true,
+      "stlWindingConsistent": true,
+      "stlTriangles": 23464,
+      "stlClosedShells": 1,
+      "addedExteriorVolumeMm3": 262.4596193907621
+    },
+    {
+      "id": "p1-hex-shell",
+      "name": "part1 · 六棱折面外壳",
+      "code": "P1-HX",
+      "color": "#7199b6",
+      "role": "body",
+      "partNumber": 1,
+      "historical": false,
+      "family": "主体外形 · 高17.1 mm",
+      "sourceStep": "STEP零件库/part1/打印适配基准/part1_参数化基准.step",
+      "sourceSha256": "54b105a6a081b0b2507cbe92dfd8f767e2872da798adb601ccc01e7034e05332",
+      "protectedRegion": "Z<=0.8 mm OR Z>=10 mm OR R<=10.4 mm; actual skin starts at Z0.9 and R10.5, ends at Z9.7.",
+      "defaultTransform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ]
+      },
+      "step": "STEP零件库/part1/外形方案/part1_六棱折面外壳.step",
+      "stl": "过程资料/主体与陀尖设计V1/STL/p1-hex-shell.stl",
+      "bounds": [
+        [
+          -17.5000001,
+          -17.80000010000208,
+          0.0
+        ],
+        [
+          17.5000001,
+          17.80000010000338,
+          17.1
+        ]
+      ],
+      "dimensionsMm": [
+        35.0000002,
+        35.60000020000546,
+        17.1
+      ],
+      "heightMm": 17.1,
+      "validStep": true,
+      "solidCount": 1,
+      "volumeMm3": 6634.684732910393,
+      "centerOfMassMm": [
+        -7.70833430438489e-08,
+        -2.3227660236637798e-07,
+        7.665435548116594
+      ],
+      "centerOffsetMm": 2.4473304186742777e-07,
+      "faceCount": 140,
+      "surfaceTypes": [
+        "BSPLINE",
+        "CONE",
+        "CYLINDER",
+        "PLANE"
+      ],
+      "interfaceChecks": [
+        {
+          "region": "all original bottom geometry Z <= 0.8 mm",
+          "missingVolumeMm3": 0.0,
+          "addedVolumeMm3": 0.0
+        },
+        {
+          "region": "all original upper geometry Z >= 10.0 mm",
+          "missingVolumeMm3": 0.0,
+          "addedVolumeMm3": 0.0
+        },
+        {
+          "region": "entire internal volume R <= 10.4 mm",
+          "missingVolumeMm3": 0.0,
+          "addedVolumeMm3": 0.0
+        }
+      ],
+      "baselineMissingVolumeMm3": 0,
+      "stepSha256": "706e2b42a00c28399c483b538d7199203ec76efc6bf9fdad4e03c00c1918d034",
+      "stlWatertight": true,
+      "stlWindingConsistent": true,
+      "stlTriangles": 12514,
+      "stlClosedShells": 1,
+      "addedExteriorVolumeMm3": 1169.330447889459
+    },
+    {
+      "id": "p1-spiral-shell",
+      "name": "part1 · 螺旋六脊外壳",
+      "code": "P1-SP",
+      "color": "#9b8eb8",
+      "role": "body",
+      "partNumber": 1,
+      "historical": false,
+      "family": "主体外形 · 高17.1 mm",
+      "sourceStep": "STEP零件库/part1/打印适配基准/part1_参数化基准.step",
+      "sourceSha256": "54b105a6a081b0b2507cbe92dfd8f767e2872da798adb601ccc01e7034e05332",
+      "protectedRegion": "Z<=0.8 mm OR Z>=10 mm OR R<=10.4 mm; actual skin starts at Z0.9 and R10.5, ends at Z9.7.",
+      "defaultTransform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ]
+      },
+      "step": "STEP零件库/part1/外形方案/part1_螺旋六脊外壳.step",
+      "stl": "过程资料/主体与陀尖设计V1/STL/p1-spiral-shell.stl",
+      "bounds": [
+        [
+          -17.64129089045,
+          -17.5000001,
+          0.0
+        ],
+        [
+          17.641290890455007,
+          17.5000001,
+          17.1
+        ]
+      ],
+      "dimensionsMm": [
+        35.282581780905005,
+        35.0000002,
+        17.1
+      ],
+      "heightMm": 17.1,
+      "validStep": true,
+      "solidCount": 1,
+      "volumeMm3": 6804.708778455517,
+      "centerOfMassMm": [
+        3.794961578767416e-07,
+        3.410949896750014e-09,
+        7.641170263157205
+      ],
+      "centerOffsetMm": 3.795114865487037e-07,
+      "faceCount": 165,
+      "surfaceTypes": [
+        "BSPLINE",
+        "CONE",
+        "CYLINDER",
+        "PLANE"
+      ],
+      "interfaceChecks": [
+        {
+          "region": "all original bottom geometry Z <= 0.8 mm",
+          "missingVolumeMm3": 0.0,
+          "addedVolumeMm3": 0.0
+        },
+        {
+          "region": "all original upper geometry Z >= 10.0 mm",
+          "missingVolumeMm3": 0.0,
+          "addedVolumeMm3": 0.0
+        },
+        {
+          "region": "entire internal volume R <= 10.4 mm",
+          "missingVolumeMm3": 0.0,
+          "addedVolumeMm3": 0.0
+        }
+      ],
+      "baselineMissingVolumeMm3": 0,
+      "stepSha256": "a5c3cfa64ed6bfed5fd6cad9ba2ea6d17b23782af1bbe23465eaee5643cfb03c",
+      "stlWatertight": true,
+      "stlWindingConsistent": true,
+      "stlTriangles": 22964,
+      "stlClosedShells": 1,
+      "addedExteriorVolumeMm3": 1339.3590885084413
+    }
+  ]
+}

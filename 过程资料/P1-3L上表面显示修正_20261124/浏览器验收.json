@@ -1,0 +1,26 @@
+{
+  "passed": true,
+  "catalogCount": 35,
+  "partId": "p1-trilobe",
+  "meshSha256": "9eaddd9b87f3f19f2ead833da7b1f15e4d7cf1fd6cfc1c7096c657422b3c8d92",
+  "stepSha256": "298e7ab2e721bf317c8422e05c7e564f169a3f0a5b0c1ada59c06ee078581bf6",
+  "views": [
+    "iso",
+    "top",
+    "iso-zoom"
+  ],
+  "checks": [
+    {
+      "assembly": "A",
+      "replacementPreservesOtherSettings": true
+    },
+    {
+      "assembly": "B",
+      "replacementPreservesOtherSettings": true
+    }
+  ],
+  "realSTEPDownloadHashMatches": true,
+  "configurationReloadPreserved": true,
+  "pageErrors": [],
+  "isolatedBrowserContext": true
+}

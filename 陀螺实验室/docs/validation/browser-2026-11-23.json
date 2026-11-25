@@ -1,0 +1,42 @@
+{
+  "checkedAt": "2026-11-22T21:01:51.767190+00:00",
+  "browser": "IAB http://127.0.0.1:5186",
+  "server": "frozen headless-v2-mechanism on 5187 with live public assets",
+  "checks": {
+    "airQuadraticEdit": true,
+    "airExportReload": true,
+    "unifiedDragClearsOverride": true,
+    "massCalibrationBOnly": true,
+    "originalAssembliesRestored": true,
+    "launchSettingsRestoredWithExplicitDefaultHeightZero": true,
+    "originalRollingFrictionNormalizationM": [
+      3e-06,
+      1e-05
+    ],
+    "newCandidateAssemblyHeightMm": 32.9,
+    "newCandidateNativePreview": {
+      "parts": [
+        "R04-lifted-hook",
+        "B01-low-skirt",
+        "T05-point-ring"
+      ],
+      "timeSeconds": 49.17,
+      "axialRpm": 1126,
+      "solverError": false
+    },
+    "evaluationPilot": {
+      "valid": 4,
+      "draws": 4,
+      "invalid": 0,
+      "scoreRate": 0.5,
+      "winRate": 0,
+      "confidence": "degenerate bootstrap; no inference"
+    }
+  },
+  "screenshots": [
+    "研究候选装配验收_2026-11-23.jpg",
+    "研究候选三维验收_2026-11-23.jpg",
+    "空气阻力交互验收_2026-11-23.jpg",
+    "真实批次评估验收_2026-11-23.jpg"
+  ]
+}

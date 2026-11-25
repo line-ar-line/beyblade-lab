@@ -1,0 +1,4 @@
+# Optional offline collision-union audit, not required by the live service.
+scipy>=1.15,<2
+trimesh>=4.8,<5
+rtree>=1.4,<2

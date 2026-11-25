@@ -1,0 +1,207 @@
+{
+  "version": 2,
+  "configs": [
+    {
+      "name": "烈风 · 试验组合",
+      "selections": {
+        "cap": "p3-baseline",
+        "lock": "p5-baseline",
+        "ring": "ring-gale-final",
+        "body": "p1-hex-shell",
+        "tip": "p4-tip-small-ball"
+      },
+      "transforms": {
+        "cap": {
+          "position": [
+            0,
+            0,
+            23.9
+          ],
+          "rotation": [
+            180,
+            0,
+            90
+          ]
+        },
+        "lock": {
+          "position": [
+            0,
+            0,
+            17.4
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        },
+        "ring": {
+          "position": [
+            0,
+            0,
+            11.8
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        },
+        "body": {
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        },
+        "tip": {
+          "position": [
+            0,
+            0,
+            -6
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "visible": {
+        "cap": true,
+        "lock": true,
+        "ring": true,
+        "body": true,
+        "tip": true
+      },
+      "density": 1.24
+    },
+    {
+      "name": "龙脊 · 对照组合",
+      "selections": {
+        "cap": "p3-baseline",
+        "lock": "p5-baseline",
+        "ring": "ring-gale-final",
+        "body": "p1-spiral-shell",
+        "tip": "p4-tip-flat"
+      },
+      "transforms": {
+        "cap": {
+          "position": [
+            0,
+            0,
+            23.9
+          ],
+          "rotation": [
+            180,
+            0,
+            90
+          ]
+        },
+        "lock": {
+          "position": [
+            0,
+            0,
+            17.4
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        },
+        "ring": {
+          "position": [
+            0,
+            0,
+            11.8
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        },
+        "body": {
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        },
+        "tip": {
+          "position": [
+            0,
+            0,
+            -6
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "visible": {
+        "cap": true,
+        "lock": true,
+        "ring": true,
+        "body": true,
+        "tip": true
+      },
+      "density": 1.24
+    }
+  ],
+  "arena": {
+    "radius": 0.33,
+    "bowlDepth": 0.025,
+    "wallHeight": 0.12,
+    "surface": "bowl",
+    "friction": 0.1,
+    "collisionFriction": 0.18,
+    "torsionalFriction": 0.00003,
+    "rollingFriction": 0.00001,
+    "restitution": 0.6,
+    "spinDrag": 0.035
+  },
+  "launches": [
+    {
+      "rpm": 6000,
+      "direction": 1,
+      "speed": 0.04,
+      "angle": 0,
+      "x": -0.105,
+      "y": 0,
+      "tilt": 2.5,
+      "tiltAzimuth": 0,
+      "nutation": 0.4,
+      "heightMm": 0
+    },
+    {
+      "rpm": 6000,
+      "direction": 1,
+      "speed": 0.04,
+      "angle": 180,
+      "x": 0.105,
+      "y": 0.012,
+      "tilt": 4,
+      "tiltAzimuth": 180,
+      "nutation": 0.6,
+      "heightMm": 0
+    }
+  ],
+  "experiment": "battle",
+  "contactFidelity": "fast",
+  "filterInternalRingFaces": false,
+  "note": "单位：实测质量 g；装配和落盘高度 mm / deg；场地与速度 m / m·s⁻¹；摩擦长度 m；线性角速度阻尼 s⁻¹，二次阻力 rad⁻¹；初始倾角/方位 deg；横向角速度扰动 rad/s。airDrag 存在时替代 spinDrag。接触精度 fast=凸包快速预览，verified=战斗环 CAD 外缘细分；两种模式均使用 RK4、原生碰撞检测并关闭多点凸体接触。filterInternalRingFaces 为细分模式的研究性内部切面过滤，缺失默认关闭，需要相应本机服务。自定义零件需在本机已导入。"
+}

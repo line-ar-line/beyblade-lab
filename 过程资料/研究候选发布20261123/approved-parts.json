@@ -1,0 +1,26 @@
+{
+  "ids": [
+    "R01-low-recoil",
+    "R02-rim-inertia",
+    "R03-bidirectional",
+    "R04-lifted-hook",
+    "B01-low-skirt",
+    "B02-mid-rim",
+    "B03-smooth-belly",
+    "B04-high-shoulder",
+    "T01-rounded-flat",
+    "T02-half-flat-ball",
+    "T03-multi-cone",
+    "T04-point-ball",
+    "T05-point-ring",
+    "R07-flat-control",
+    "R08-wave-lift",
+    "R05-print-inner",
+    "R06-print-outer",
+    "T06-point-ring-040",
+    "B05-clearance-low-com"
+  ],
+  "stepCount": 19,
+  "sourceManifest": "研究与优化/2026-11-23_四小时迭代/CAD候选",
+  "sourceAssetsUnchanged": true
+}

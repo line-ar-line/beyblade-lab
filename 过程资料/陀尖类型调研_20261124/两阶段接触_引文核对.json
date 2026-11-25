@@ -1,0 +1,40 @@
+{
+  "checkedDate": "2026-11-24",
+  "sources": [
+    {
+      "url": "https://beyblade.wiki/xtend-plus-driver/",
+      "httpStatus": 200,
+      "htmlSha256": "aff9d49263367f5ca100feff9fdf355e7bd2f23aa25e9d99722e208963996490",
+      "exactCheckedQuotes": [
+        "It features a sharp tip protruding from a low angle cone base",
+        "The flat edge that creates the second point of contact with the stadium floor"
+      ]
+    },
+    {
+      "url": "https://beyblade.wiki/eternal-driver/",
+      "httpStatus": 200,
+      "htmlSha256": "e19138cad9fb442db3670784ba4fcec62cf9ff54598c7d73c96b31692f968684",
+      "exactCheckedQuotes": [
+        "a sharp plastic tip of a small diameter surrounded by a free-spinning “guard disc” made of POM"
+      ]
+    },
+    {
+      "url": "https://beyblade.wiki/revolve-driver/",
+      "httpStatus": 200,
+      "htmlSha256": "ae54ac818df787f2781ab2797e477e3a643c0ab931b98979c3555a03ae5c25bb",
+      "exactCheckedQuotes": [
+        "This Driver features a small, sharp plastic tip surrounded by a free-spinning disc.",
+        "The free-spinning ring prevents the combination from being destabilized, increasing defense potential."
+      ]
+    },
+    {
+      "url": "https://beyblade.wiki/bearing-drift-driver/",
+      "httpStatus": 200,
+      "htmlSha256": "3de1146dd11924bfef9208a41644f47daf09acdac154f459f3155d9b75237d78",
+      "exactCheckedQuotes": [
+        "The tip is a low angled free-spinning disc, with a small, sharp cone protruding in its center."
+      ]
+    }
+  ],
+  "allQuotesVerified": true
+}

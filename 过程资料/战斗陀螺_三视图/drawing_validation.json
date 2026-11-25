@@ -1,0 +1,392 @@
+[
+  {
+    "part_id": "part_01",
+    "source": "obj_1_(未保存)-SOLID-5.stl",
+    "source_sha256": "e8279becd5e1671a99e69f1934cc55e53f32b418cdba37484042bb178af950e5",
+    "dimensions_xyz_mm": [
+      34.9970703125,
+      34.99852752685547,
+      17.10000038220459
+    ],
+    "views": {
+      "right": {
+        "candidate_edges": 3930,
+        "visible_segments": 789,
+        "hidden_segments": 3124,
+        "projected_bounds_mm": [
+          [
+            -17.499263763427734,
+            -8.550000191102294
+          ],
+          [
+            17.499263763427734,
+            8.550000191102296
+          ]
+        ]
+      },
+      "front": {
+        "candidate_edges": 3960,
+        "visible_segments": 789,
+        "hidden_segments": 3141,
+        "projected_bounds_mm": [
+          [
+            -17.49853515625,
+            -8.550000191102294
+          ],
+          [
+            17.49853515625,
+            8.550000191102296
+          ]
+        ]
+      },
+      "top": {
+        "candidate_edges": 4964,
+        "visible_segments": 2019,
+        "hidden_segments": 3955,
+        "projected_bounds_mm": [
+          [
+            -17.49853515625,
+            -17.499263763427734
+          ],
+          [
+            17.49853515625,
+            17.499263763427734
+          ]
+        ]
+      }
+    },
+    "sheet_mm": [
+      297,
+      210
+    ],
+    "scale": 2,
+    "projection": "first_angle",
+    "occlusion_depth_tolerance_mm": 0.001,
+    "feature_angle_threshold_deg": 12
+  },
+  {
+    "part_id": "part_02",
+    "source": "obj_2_(未保存)-SOLID-3.stl",
+    "source_sha256": "e46237b9b7c6ab6891d9ccfa6e963616e4e5279ac6efa226da319b288a688853",
+    "dimensions_xyz_mm": [
+      54.999053955078125,
+      54.999053955078125,
+      7.600000382204589
+    ],
+    "views": {
+      "right": {
+        "candidate_edges": 3438,
+        "visible_segments": 614,
+        "hidden_segments": 2816,
+        "projected_bounds_mm": [
+          [
+            -27.499526977539062,
+            -3.800000191102295
+          ],
+          [
+            27.499526977539062,
+            3.8000001911022947
+          ]
+        ]
+      },
+      "front": {
+        "candidate_edges": 3440,
+        "visible_segments": 616,
+        "hidden_segments": 2816,
+        "projected_bounds_mm": [
+          [
+            -27.499526977539062,
+            -3.800000191102295
+          ],
+          [
+            27.499526977539062,
+            3.8000001911022947
+          ]
+        ]
+      },
+      "top": {
+        "candidate_edges": 3716,
+        "visible_segments": 1809,
+        "hidden_segments": 2504,
+        "projected_bounds_mm": [
+          [
+            -27.499526977539062,
+            -27.499526977539062
+          ],
+          [
+            27.499526977539062,
+            27.499526977539062
+          ]
+        ]
+      }
+    },
+    "sheet_mm": [
+      297,
+      210
+    ],
+    "scale": 2,
+    "projection": "first_angle",
+    "occlusion_depth_tolerance_mm": 0.001,
+    "feature_angle_threshold_deg": 12
+  },
+  {
+    "part_id": "part_03",
+    "source": "obj_3_(未保存)-SOLID-1.stl",
+    "source_sha256": "26393dbb778bcdddba7faf9a561d0b263712d23fbb8fbdef84049b734e23d555",
+    "dimensions_xyz_mm": [
+      21.0,
+      20.99700927734375,
+      10.200000764409179
+    ],
+    "views": {
+      "right": {
+        "candidate_edges": 2306,
+        "visible_segments": 720,
+        "hidden_segments": 1570,
+        "projected_bounds_mm": [
+          [
+            -10.498504638671875,
+            -5.10000038220459
+          ],
+          [
+            10.498504638671875,
+            5.100000382204589
+          ]
+        ]
+      },
+      "front": {
+        "candidate_edges": 2302,
+        "visible_segments": 742,
+        "hidden_segments": 1549,
+        "projected_bounds_mm": [
+          [
+            -10.5,
+            -5.10000038220459
+          ],
+          [
+            10.5,
+            5.100000382204589
+          ]
+        ]
+      },
+      "top": {
+        "candidate_edges": 2500,
+        "visible_segments": 1286,
+        "hidden_segments": 1374,
+        "projected_bounds_mm": [
+          [
+            -10.5,
+            -10.498504638671875
+          ],
+          [
+            10.5,
+            10.498504638671875
+          ]
+        ]
+      }
+    },
+    "sheet_mm": [
+      297,
+      210
+    ],
+    "scale": 2,
+    "projection": "first_angle",
+    "occlusion_depth_tolerance_mm": 0.001,
+    "feature_angle_threshold_deg": 12
+  },
+  {
+    "part_id": "part_04",
+    "source": "obj_4_(未保存)-SOLID-5.stl",
+    "source_sha256": "14566484721df02bd4d394cf512511b91935d2e5312853e87fd9eee75ff7b41f",
+    "dimensions_xyz_mm": [
+      19.312171936035156,
+      20.0,
+      13.0
+    ],
+    "views": {
+      "right": {
+        "candidate_edges": 1869,
+        "visible_segments": 634,
+        "hidden_segments": 1215,
+        "projected_bounds_mm": [
+          [
+            -10.0,
+            -6.5
+          ],
+          [
+            10.0,
+            6.5
+          ]
+        ]
+      },
+      "front": {
+        "candidate_edges": 1861,
+        "visible_segments": 678,
+        "hidden_segments": 1177,
+        "projected_bounds_mm": [
+          [
+            -9.656085968017578,
+            -6.5
+          ],
+          [
+            9.656085968017578,
+            6.5
+          ]
+        ]
+      },
+      "top": {
+        "candidate_edges": 1825,
+        "visible_segments": 716,
+        "hidden_segments": 1097,
+        "projected_bounds_mm": [
+          [
+            -9.656085968017578,
+            -10.0
+          ],
+          [
+            9.656085968017578,
+            10.0
+          ]
+        ]
+      }
+    },
+    "sheet_mm": [
+      297,
+      210
+    ],
+    "scale": 2,
+    "projection": "first_angle",
+    "occlusion_depth_tolerance_mm": 0.001,
+    "feature_angle_threshold_deg": 12
+  },
+  {
+    "part_id": "part_05",
+    "source": "obj_5_(未保存)-SOLID-2.stl",
+    "source_sha256": "c86e098d7d894489ae297dcfb478bce50f8cf48ac037fabf00a3ef6d30914303",
+    "dimensions_xyz_mm": [
+      39.999542236328125,
+      39.999534606933594,
+      5.000000475255737
+    ],
+    "views": {
+      "right": {
+        "candidate_edges": 2333,
+        "visible_segments": 530,
+        "hidden_segments": 1793,
+        "projected_bounds_mm": [
+          [
+            -19.999767303466797,
+            -2.500000237627869
+          ],
+          [
+            19.999767303466797,
+            2.5000002376278685
+          ]
+        ]
+      },
+      "front": {
+        "candidate_edges": 2332,
+        "visible_segments": 528,
+        "hidden_segments": 1794,
+        "projected_bounds_mm": [
+          [
+            -19.999771118164062,
+            -2.500000237627869
+          ],
+          [
+            19.999771118164062,
+            2.5000002376278685
+          ]
+        ]
+      },
+      "top": {
+        "candidate_edges": 3336,
+        "visible_segments": 2998,
+        "hidden_segments": 1804,
+        "projected_bounds_mm": [
+          [
+            -19.999771118164062,
+            -19.999767303466797
+          ],
+          [
+            19.999771118164062,
+            19.999767303466797
+          ]
+        ]
+      }
+    },
+    "sheet_mm": [
+      297,
+      210
+    ],
+    "scale": 2,
+    "projection": "first_angle",
+    "occlusion_depth_tolerance_mm": 0.001,
+    "feature_angle_threshold_deg": 12
+  },
+  {
+    "part_id": "part_06",
+    "source": "obj_6_(未保存)-SOLID-3.stl",
+    "source_sha256": "cbab6c064bdd2e41a5a280ede5df08ae00cd13794a1c291784f8a1600409f724",
+    "dimensions_xyz_mm": [
+      39.99951171875,
+      39.99953079223633,
+      5.0
+    ],
+    "views": {
+      "right": {
+        "candidate_edges": 2338,
+        "visible_segments": 530,
+        "hidden_segments": 1798,
+        "projected_bounds_mm": [
+          [
+            -19.999765396118164,
+            -2.5
+          ],
+          [
+            19.999765396118164,
+            2.5
+          ]
+        ]
+      },
+      "front": {
+        "candidate_edges": 2334,
+        "visible_segments": 530,
+        "hidden_segments": 1794,
+        "projected_bounds_mm": [
+          [
+            -19.999755859375,
+            -2.5
+          ],
+          [
+            19.999755859375,
+            2.5
+          ]
+        ]
+      },
+      "top": {
+        "candidate_edges": 3342,
+        "visible_segments": 3009,
+        "hidden_segments": 1821,
+        "projected_bounds_mm": [
+          [
+            -19.999755859375,
+            -19.999765396118164
+          ],
+          [
+            19.999755859375,
+            19.999765396118164
+          ]
+        ]
+      }
+    },
+    "sheet_mm": [
+      297,
+      210
+    ],
+    "scale": 2,
+    "projection": "first_angle",
+    "occlusion_depth_tolerance_mm": 0.001,
+    "feature_angle_threshold_deg": 12
+  }
+]

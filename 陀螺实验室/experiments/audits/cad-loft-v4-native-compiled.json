@@ -1,0 +1,500 @@
+{
+  "method": "Actual MuJoCo mesh_vert + geom_xmat/xpos, 4 body poses times 150 directions, against exact generated CAD section slices",
+  "rows": [
+    {
+      "ring": "R01-low-recoil",
+      "ringGeoms": 128,
+      "outerGeoms": 96,
+      "centerGeoms": 32,
+      "maximumOuterMeshVertices": 102,
+      "maximumCompiledSupportDifferenceMm": 2.017906591822438e-06,
+      "poseCount": 4,
+      "directionsPerPose": 150,
+      "massG": 34.41747892630095,
+      "inertiaTensor": [
+        [
+          7.149317117724389e-06,
+          6.004134253209848e-11,
+          2.8292023503938685e-14
+        ],
+        [
+          6.004134253209848e-11,
+          7.144108313880329e-06,
+          -1.9491011677611486e-16
+        ],
+        [
+          2.8292023503938685e-14,
+          -1.9491011677611486e-16,
+          1.2064417370734302e-05
+        ]
+      ],
+      "collisionGeometry": {
+        "partId": "R01-low-recoil",
+        "role": "ring",
+        "cadVolumeMm3": 14500.625812699574,
+        "method": "cad-loft",
+        "pieces": 128,
+        "vertices": 11903,
+        "geometryHash": "4de70b289e087f5d4e65ebe850c0191ddcb9311f882055586b2f8fa2c9aba7e8",
+        "maxPieces": 128,
+        "partitions": [
+          {
+            "name": "center",
+            "method": "coacd",
+            "packageVersion": "1.0.14",
+            "cacheKey": "ddeb8408fcd001970c80ebea3223a171eceda14c73518675cc4471abf04e48bb",
+            "sourceHash": "103cef33fc17a505ae388fd4fed8228ddb3c30589ad8ac22a371ad7e80ec14b7",
+            "geometryHash": "a0c27716b97751586e63303082035f4660077b22d0b09e1c5b647102fa220115",
+            "policy": {
+              "method": "coacd",
+              "quality": "study",
+              "concavity": 0.02,
+              "max_pieces": 32,
+              "max_vertices": 128,
+              "resolution": 3000,
+              "iterations": 120,
+              "seed": 0,
+              "roles": [
+                "ring"
+              ]
+            },
+            "pieces": 32,
+            "vertices": 2111,
+            "sourceVolumeMm3": 8474.148428238059,
+            "compoundSummedVolumeMm3": 9970.668621406467,
+            "volumeExpansionRatio": 0.1765982984416008,
+            "budgetReached": true,
+            "requestedConcavityGuaranteed": false,
+            "axisVoidProbes": 6,
+            "axisVoidFilledProbes": 0,
+            "decomposeSeconds": 19.69777516706381,
+            "cacheHit": false
+          },
+          {
+            "name": "outer-loft",
+            "buildSeconds": 0.05058841605205089,
+            "cacheHit": "disk",
+            "cacheKey": "6944b437a874270a533f13ceee685205612a8ae07337ca2ec086661fe54f9bfc",
+            "geometryHash": "07095bccb34c11968fcf6b76914e92caf1204bc02a1a91ce6bbd2de28d089376",
+            "innerRadiusMm": 24.0,
+            "maximumPieceVertices": 102,
+            "method": "cad-loft-outer",
+            "note": "Actual sampled smooth CAD sections; one small angular convex hull per slice. No mass properties from this proxy. Native 160-vertex cap does not simplify these pieces.",
+            "pieces": 96,
+            "policy": {
+              "kind": "source-cad-loft-angular-slices",
+              "profileHash": "6f62bcd2e389dbf8a396b81f58287a53498815c8001f98267164f8a45fbee1e5",
+              "scipy": "1.18.1",
+              "version": 1
+            },
+            "profileHash": "6f62bcd2e389dbf8a396b81f58287a53498815c8001f98267164f8a45fbee1e5",
+            "scipyVersion": "1.18.1",
+            "sectionCount": 49,
+            "sourceCadValidation": null,
+            "vertices": 9792,
+            "zRangeMm": [
+              1.0,
+              5.3662109375
+            ]
+          }
+        ],
+        "axisVoidFilledProbes": 0,
+        "massPropertiesFromContactPartitions": false,
+        "note": "Fine angular slices of true sampled CAD loft outside the specified radius; separately controlled CoACD center. CAD source mass, COM and full inertia remain unchanged.",
+        "sourceCadValidation": {
+          "id": "R01-low-recoil",
+          "allPassed": true,
+          "sourceStepSha256": "24574841d4467f33ac42e55b6d3d3061fc74a170bfd1185a3552d3f5799fd87f",
+          "sourceStepUnchanged": true,
+          "loftRuled": false,
+          "actualCadSectionsUsed": 49,
+          "angularSectors": 96,
+          "sourcePointsPerSector": 102,
+          "maximumHullVertices": 102,
+          "nativeHullVertexCap": 160,
+          "sourceOutsideCenterZBoundsMm": [
+            0.9999999,
+            5.3662110375
+          ],
+          "centerVolumeMm3": 8474.71244268492,
+          "exactCadRadialErrorMm": {
+            "samples": 23520,
+            "median": 0.014743396264751851,
+            "p95": 0.02723285643162575,
+            "p99": 0.030144461195712336,
+            "sampleMaximum": 0.032651120965418556,
+            "signedRangeMm": [
+              -0.032651120965418556,
+              -0.0025244550062346605
+            ]
+          },
+          "exactCadAccessibleNormalLineDistanceMm": {
+            "samples": 1937,
+            "median": 8.881784197001252e-16,
+            "p95": 0.01698052274843771,
+            "p99": 0.02386373603554256,
+            "sampleMaximum": 0.030033693985075247,
+            "signedRangeMm": [
+              -1.7763568394002505e-15,
+              0.030033693985075247
+            ]
+          },
+          "normalDistanceMethod": "Sampled outward-facing hull points whose outward normal ray is unobstructed by every other outer hull; nearest signed actual STEP intersection along that normal. R>24.05 excludes center seams. This is a diagnostic distribution, not a Hausdorff bound.",
+          "exactCadOccupancy": {
+            "method": "Exact STEP solid classifier versus convex union; uniform annular volume R>24.05, shell Z range only.",
+            "samples": 12000,
+            "seed": 72641,
+            "sourceOccupiedSamples": 9056,
+            "falseFillSamples": 0,
+            "missingSamples": 17,
+            "falseFillPerSourceFraction": 0.0,
+            "missingPerSourceFraction": 0.001877208480565371,
+            "centerExcludedFromAudit": true,
+            "sampleRegion": {
+              "innerRadiusMm": 24.05,
+              "outerRadiusMm": 33.957280756386545,
+              "zRangeMm": [
+                1.0,
+                5.3662109375
+              ]
+            }
+          },
+          "outerPiecesSha256": "76bb7c55ef29c25a8c418926b3a651439e13258fc38fe78dd9dc3565b81e98ee",
+          "wallSeconds": 81.06735683395527,
+          "physicalPerformanceValidated": false
+        }
+      },
+      "firstAssembleCompileAuditWallSeconds": 20.717231582966633
+    },
+    {
+      "ring": "R02-rim-inertia",
+      "ringGeoms": 128,
+      "outerGeoms": 96,
+      "centerGeoms": 32,
+      "maximumOuterMeshVertices": 102,
+      "maximumCompiledSupportDifferenceMm": 2.0150504875804387e-06,
+      "poseCount": 4,
+      "directionsPerPose": 150,
+      "massG": 34.417294032349865,
+      "inertiaTensor": [
+        [
+          7.29838719417281e-06,
+          6.004554390435481e-11,
+          2.7872522195373137e-14
+        ],
+        [
+          6.004554390435481e-11,
+          7.293178386334053e-06,
+          -1.5149554779832068e-17
+        ],
+        [
+          2.7872522195373137e-14,
+          -1.5149554779832068e-17,
+          1.2384646893040635e-05
+        ]
+      ],
+      "collisionGeometry": {
+        "partId": "R02-rim-inertia",
+        "role": "ring",
+        "cadVolumeMm3": 14500.476704674504,
+        "method": "cad-loft",
+        "pieces": 128,
+        "vertices": 11810,
+        "geometryHash": "cd5bad736d33606f97b4d2c34c60b1804f00611fa3bc008b90c423dadb136ac3",
+        "maxPieces": 128,
+        "partitions": [
+          {
+            "name": "center",
+            "method": "coacd",
+            "packageVersion": "1.0.14",
+            "cacheKey": "7e64edba95103fb8ea5f25a6e6774a97ec1619bab0a4c19978e6a0bf4968885d",
+            "sourceHash": "be9a277b633c971ff5d872297543c631fb3bf5b52951969049ab7febe43d0517",
+            "geometryHash": "059444216830caf844a65c201e42e0e2ad16175414713e7ffe7f073d7e253ee9",
+            "policy": {
+              "method": "coacd",
+              "quality": "study",
+              "concavity": 0.02,
+              "max_pieces": 32,
+              "max_vertices": 128,
+              "resolution": 3000,
+              "iterations": 120,
+              "seed": 0,
+              "roles": [
+                "ring"
+              ]
+            },
+            "pieces": 32,
+            "vertices": 2018,
+            "sourceVolumeMm3": 8474.148428238059,
+            "compoundSummedVolumeMm3": 9945.27125006667,
+            "volumeExpansionRatio": 0.17360125731648135,
+            "budgetReached": true,
+            "requestedConcavityGuaranteed": false,
+            "axisVoidProbes": 6,
+            "axisVoidFilledProbes": 0,
+            "decomposeSeconds": 20.551462583011016,
+            "cacheHit": false
+          },
+          {
+            "name": "outer-loft",
+            "method": "cad-loft-outer",
+            "cacheKey": "2da9abf8910781a2385d1a22b0a9998db8b22c30f8ced88fb7a8cc8abca1f230",
+            "geometryHash": "e7f73aeb46359af93da827c6ba5453df00f7780bcfe3fa923bdc2e4015bcf45f",
+            "profileHash": "654df0edadc5c2aae610ae2e1947a759fda7934893f576003d790613b66ac711",
+            "pieces": 96,
+            "vertices": 9792,
+            "maximumPieceVertices": 102,
+            "sectionCount": 49,
+            "innerRadiusMm": 24.0,
+            "zRangeMm": [
+              1.0,
+              4.5634765625
+            ],
+            "scipyVersion": "1.18.1",
+            "policy": {
+              "kind": "source-cad-loft-angular-slices",
+              "version": 1,
+              "profileHash": "654df0edadc5c2aae610ae2e1947a759fda7934893f576003d790613b66ac711",
+              "scipy": "1.18.1"
+            },
+            "buildSeconds": 0.048984166933223605,
+            "cacheHit": false,
+            "sourceCadValidation": null,
+            "note": "Actual sampled smooth CAD sections; one small angular convex hull per slice. No mass properties from this proxy. Native 160-vertex cap does not simplify these pieces."
+          }
+        ],
+        "axisVoidFilledProbes": 0,
+        "massPropertiesFromContactPartitions": false,
+        "note": "Fine angular slices of true sampled CAD loft outside the specified radius; separately controlled CoACD center. CAD source mass, COM and full inertia remain unchanged.",
+        "sourceCadValidation": {
+          "id": "R02-rim-inertia",
+          "allPassed": true,
+          "sourceStepSha256": "892320c1e8adcf7754a747d00910d1749ffc257013533c505658692af2a1fc41",
+          "sourceStepUnchanged": true,
+          "loftRuled": false,
+          "actualCadSectionsUsed": 49,
+          "angularSectors": 96,
+          "sourcePointsPerSector": 102,
+          "maximumHullVertices": 102,
+          "nativeHullVertexCap": 160,
+          "sourceOutsideCenterZBoundsMm": [
+            0.9999999,
+            4.5634766625
+          ],
+          "centerVolumeMm3": 8474.712442684917,
+          "exactCadRadialErrorMm": {
+            "samples": 23520,
+            "median": 0.0161543264380839,
+            "p95": 0.019974291690284928,
+            "p99": 0.02182984080307939,
+            "sampleMaximum": 0.024238373686621628,
+            "signedRangeMm": [
+              -0.024238373686621628,
+              -0.00948314421697205
+            ]
+          },
+          "exactCadAccessibleNormalLineDistanceMm": {
+            "samples": 2133,
+            "median": 8.881784197001252e-16,
+            "p95": 0.014909302812126731,
+            "p99": 0.017957072405098848,
+            "sampleMaximum": 0.019355276863243474,
+            "signedRangeMm": [
+              -1.7763568394002505e-15,
+              0.019355276863243474
+            ]
+          },
+          "normalDistanceMethod": "Sampled outward-facing hull points whose outward normal ray is unobstructed by every other outer hull; nearest signed actual STEP intersection along that normal. R>24.05 excludes center seams. This is a diagnostic distribution, not a Hausdorff bound.",
+          "exactCadOccupancy": {
+            "method": "Exact STEP solid classifier versus convex union; uniform annular volume R>24.05, shell Z range only.",
+            "samples": 12000,
+            "seed": 72641,
+            "sourceOccupiedSamples": 11234,
+            "falseFillSamples": 0,
+            "missingSamples": 15,
+            "falseFillPerSourceFraction": 0.0,
+            "missingPerSourceFraction": 0.001335232330425494,
+            "centerExcludedFromAudit": true,
+            "sampleRegion": {
+              "innerRadiusMm": 24.05,
+              "outerRadiusMm": 33.901203294552595,
+              "zRangeMm": [
+                1.0,
+                4.5634765625
+              ]
+            }
+          },
+          "outerPiecesSha256": "3f80f32db6afc37b05f5d00aff1cd45d4cbfda5e784c0d1972a6272f43ee3c45",
+          "wallSeconds": 69.78246041596867,
+          "physicalPerformanceValidated": false
+        }
+      },
+      "firstAssembleCompileAuditWallSeconds": 22.475015167030506
+    },
+    {
+      "ring": "R03-bidirectional",
+      "ringGeoms": 128,
+      "outerGeoms": 96,
+      "centerGeoms": 32,
+      "maximumOuterMeshVertices": 102,
+      "maximumCompiledSupportDifferenceMm": 1.996967608636213e-06,
+      "poseCount": 4,
+      "directionsPerPose": 150,
+      "massG": 34.41657521977608,
+      "inertiaTensor": [
+        [
+          7.149911847783731e-06,
+          6.004297127916554e-11,
+          2.812623294527961e-14
+        ],
+        [
+          6.004297127916554e-11,
+          7.1447030481157255e-06,
+          -1.2764400007985674e-16
+        ],
+        [
+          2.812623294527961e-14,
+          -1.2764400007985674e-16,
+          1.206482058825922e-05
+        ]
+      ],
+      "collisionGeometry": {
+        "partId": "R03-bidirectional",
+        "role": "ring",
+        "cadVolumeMm3": 14499.897017114992,
+        "method": "cad-loft",
+        "pieces": 128,
+        "vertices": 12068,
+        "geometryHash": "97fe8bed1b5ee4ea756fa7792b6cd780923ad2c835565efa44260757d2b122ec",
+        "maxPieces": 128,
+        "partitions": [
+          {
+            "name": "center",
+            "method": "coacd",
+            "packageVersion": "1.0.14",
+            "cacheKey": "c3a8171bf9589a93a6c476bc87d47eedf17307948e1ff20dbf298c473c6345bd",
+            "sourceHash": "e2fd4da499366fc15e8782471cd6891390d6dab498e4bead6f148d87c1062b67",
+            "geometryHash": "17e99ce018b135338e5a47c9bbc82330178fa7b930d6cbcc38a1fb03831501d2",
+            "policy": {
+              "method": "coacd",
+              "quality": "study",
+              "concavity": 0.02,
+              "max_pieces": 32,
+              "max_vertices": 128,
+              "resolution": 3000,
+              "iterations": 120,
+              "seed": 0,
+              "roles": [
+                "ring"
+              ]
+            },
+            "pieces": 32,
+            "vertices": 2276,
+            "sourceVolumeMm3": 8474.14842823806,
+            "compoundSummedVolumeMm3": 9661.660621400486,
+            "volumeExpansionRatio": 0.1401335134991648,
+            "budgetReached": true,
+            "requestedConcavityGuaranteed": false,
+            "axisVoidProbes": 6,
+            "axisVoidFilledProbes": 0,
+            "decomposeSeconds": 28.05681533308234,
+            "cacheHit": false
+          },
+          {
+            "name": "outer-loft",
+            "method": "cad-loft-outer",
+            "cacheKey": "c66ccc93ac800b71252f8d00e3da9ad67a9dec71b96bb0cf0d3cf4e906a3f879",
+            "geometryHash": "e85dbe013b7feab36e53816231791a7168d58cba6731fcc5a676bce6477a0ea0",
+            "profileHash": "b46855542ea25348a5e1356920ee59570364646039bf40e0c8f1b10645648129",
+            "pieces": 96,
+            "vertices": 9792,
+            "maximumPieceVertices": 102,
+            "sectionCount": 49,
+            "innerRadiusMm": 24.0,
+            "zRangeMm": [
+              1.0,
+              5.3919921875
+            ],
+            "scipyVersion": "1.18.1",
+            "policy": {
+              "kind": "source-cad-loft-angular-slices",
+              "version": 1,
+              "profileHash": "b46855542ea25348a5e1356920ee59570364646039bf40e0c8f1b10645648129",
+              "scipy": "1.18.1"
+            },
+            "buildSeconds": 0.10608633293304592,
+            "cacheHit": false,
+            "sourceCadValidation": null,
+            "note": "Actual sampled smooth CAD sections; one small angular convex hull per slice. No mass properties from this proxy. Native 160-vertex cap does not simplify these pieces."
+          }
+        ],
+        "axisVoidFilledProbes": 0,
+        "massPropertiesFromContactPartitions": false,
+        "note": "Fine angular slices of true sampled CAD loft outside the specified radius; separately controlled CoACD center. CAD source mass, COM and full inertia remain unchanged.",
+        "sourceCadValidation": {
+          "id": "R03-bidirectional",
+          "allPassed": true,
+          "sourceStepSha256": "c7e41030efa0e45c598aa281df56edfe44835c88f3e932b619224ebe5f139e44",
+          "sourceStepUnchanged": true,
+          "loftRuled": false,
+          "actualCadSectionsUsed": 49,
+          "angularSectors": 96,
+          "sourcePointsPerSector": 102,
+          "maximumHullVertices": 102,
+          "nativeHullVertexCap": 160,
+          "sourceOutsideCenterZBoundsMm": [
+            0.9999999,
+            5.3919922875
+          ],
+          "centerVolumeMm3": 8474.71244268492,
+          "exactCadRadialErrorMm": {
+            "samples": 23520,
+            "median": 0.013910750820361528,
+            "p95": 0.025948437593973674,
+            "p99": 0.027946345102914164,
+            "sampleMaximum": 0.030059816139640816,
+            "signedRangeMm": [
+              -0.030059816139640816,
+              -0.0038792254992863207
+            ]
+          },
+          "exactCadAccessibleNormalLineDistanceMm": {
+            "samples": 1943,
+            "median": 0.0,
+            "p95": 0.018434577367496145,
+            "p99": 0.02480433726045478,
+            "sampleMaximum": 0.027526280287415633,
+            "signedRangeMm": [
+              -8.881784197001252e-16,
+              0.027526280287415633
+            ]
+          },
+          "normalDistanceMethod": "Sampled outward-facing hull points whose outward normal ray is unobstructed by every other outer hull; nearest signed actual STEP intersection along that normal. R>24.05 excludes center seams. This is a diagnostic distribution, not a Hausdorff bound.",
+          "exactCadOccupancy": {
+            "method": "Exact STEP solid classifier versus convex union; uniform annular volume R>24.05, shell Z range only.",
+            "samples": 12000,
+            "seed": 72641,
+            "sourceOccupiedSamples": 8914,
+            "falseFillSamples": 0,
+            "missingSamples": 16,
+            "falseFillPerSourceFraction": 0.0,
+            "missingPerSourceFraction": 0.0017949293246578416,
+            "centerExcludedFromAudit": true,
+            "sampleRegion": {
+              "innerRadiusMm": 24.05,
+              "outerRadiusMm": 34.0372355362121,
+              "zRangeMm": [
+                1.0,
+                5.3919921875
+              ]
+            }
+          },
+          "outerPiecesSha256": "608fc0150ed938e94e41bb546abe58431c1d8ef2917cfaf2dcfdd2419071f77e",
+          "wallSeconds": 65.35315387498122,
+          "physicalPerformanceValidated": false
+        }
+      },
+      "firstAssembleCompileAuditWallSeconds": 29.419871625024825
+    }
+  ]
+}

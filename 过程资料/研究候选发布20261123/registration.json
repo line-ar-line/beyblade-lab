@@ -1,0 +1,313 @@
+{
+  "version": 1,
+  "researchOnly": true,
+  "createdAt": "2026-11-22T21:58:20.298890+00:00",
+  "partsByStep": {},
+  "partMetadataOverrides": {
+    "ring-gale-final": {
+      "nativeContactMeshes": [
+        {
+          "name": "center",
+          "meshPath": "/meshes/research-20261123/partitions/ring-gale-final/center.json",
+          "sha256": "f3b44b93527e8e2bc2209834415f29342fccdccc88e7101072a93c5dddc78156",
+          "closed": true,
+          "volumeMm3": 7907.6549687119605,
+          "solidCount": 1,
+          "triangles": 11046,
+          "sourceRRangeMm": [
+            0,
+            23.5
+          ]
+        },
+        {
+          "name": "sector-00",
+          "meshPath": "/meshes/research-20261123/partitions/ring-gale-final/sector-00.json",
+          "sha256": "c8c97432030c6dfae3f36d037cc64aae77682f0438095046e611815991bd2dc8",
+          "closed": true,
+          "volumeMm3": 753.9463544231348,
+          "solidCount": 1,
+          "triangles": 1884,
+          "angleRangeDegrees": [
+            0,
+            30
+          ],
+          "sourceRRangeMm": [
+            23.5,
+            34.01
+          ]
+        },
+        {
+          "name": "sector-01",
+          "meshPath": "/meshes/research-20261123/partitions/ring-gale-final/sector-01.json",
+          "sha256": "b03ace31cab7d20ccfea2814ef10b5ec7bd328693949361209fe514015add3bb",
+          "closed": true,
+          "volumeMm3": 580.2830569841218,
+          "solidCount": 2,
+          "triangles": 1238,
+          "angleRangeDegrees": [
+            30,
+            60
+          ],
+          "sourceRRangeMm": [
+            23.5,
+            34.01
+          ]
+        },
+        {
+          "name": "sector-02",
+          "meshPath": "/meshes/research-20261123/partitions/ring-gale-final/sector-02.json",
+          "sha256": "9ab0a2219d73fd0e318212b77f7ea7c45d1395fbdec0d01d0cf8304f098442ae",
+          "closed": true,
+          "volumeMm3": 787.1676080246931,
+          "solidCount": 1,
+          "triangles": 2764,
+          "angleRangeDegrees": [
+            60,
+            90
+          ],
+          "sourceRRangeMm": [
+            23.5,
+            34.01
+          ]
+        },
+        {
+          "name": "sector-03",
+          "meshPath": "/meshes/research-20261123/partitions/ring-gale-final/sector-03.json",
+          "sha256": "684d83b5a8986f4ee4c4349faffe7ab24ff8e98e26f397247f361722ef62eb43",
+          "closed": true,
+          "volumeMm3": 739.1862688602122,
+          "solidCount": 1,
+          "triangles": 2174,
+          "angleRangeDegrees": [
+            90,
+            120
+          ],
+          "sourceRRangeMm": [
+            23.5,
+            34.01
+          ]
+        },
+        {
+          "name": "sector-04",
+          "meshPath": "/meshes/research-20261123/partitions/ring-gale-final/sector-04.json",
+          "sha256": "c11fb99d652989b395718ce60df30e1a0d884f61ac69e919c467f7ff20a6f354",
+          "closed": true,
+          "volumeMm3": 753.9463544650444,
+          "solidCount": 1,
+          "triangles": 1874,
+          "angleRangeDegrees": [
+            120,
+            150
+          ],
+          "sourceRRangeMm": [
+            23.5,
+            34.01
+          ]
+        },
+        {
+          "name": "sector-05",
+          "meshPath": "/meshes/research-20261123/partitions/ring-gale-final/sector-05.json",
+          "sha256": "65f7ca9c04b5b5f6caf9a44eef606721875b73c3cc18e153e4795e704d7103da",
+          "closed": true,
+          "volumeMm3": 580.2830569801781,
+          "solidCount": 2,
+          "triangles": 1246,
+          "angleRangeDegrees": [
+            150,
+            180
+          ],
+          "sourceRRangeMm": [
+            23.5,
+            34.01
+          ]
+        },
+        {
+          "name": "sector-06",
+          "meshPath": "/meshes/research-20261123/partitions/ring-gale-final/sector-06.json",
+          "sha256": "bc62d1faa4d303440a01a8816c0585b106d0d7b6a1cb02157acb5442272ea474",
+          "closed": true,
+          "volumeMm3": 787.1676080292743,
+          "solidCount": 1,
+          "triangles": 2758,
+          "angleRangeDegrees": [
+            180,
+            210
+          ],
+          "sourceRRangeMm": [
+            23.5,
+            34.01
+          ]
+        },
+        {
+          "name": "sector-07",
+          "meshPath": "/meshes/research-20261123/partitions/ring-gale-final/sector-07.json",
+          "sha256": "44c013f9796926dccba17ee5f3a3a0008ddd227f32c0b87781e4a3e378245b92",
+          "closed": true,
+          "volumeMm3": 739.1862687969502,
+          "solidCount": 1,
+          "triangles": 2122,
+          "angleRangeDegrees": [
+            210,
+            240
+          ],
+          "sourceRRangeMm": [
+            23.5,
+            34.01
+          ]
+        },
+        {
+          "name": "sector-08",
+          "meshPath": "/meshes/research-20261123/partitions/ring-gale-final/sector-08.json",
+          "sha256": "246ae8db50ba41d178db442990e2768184fe20eadcf46310020ffdafcc8e6f8b",
+          "closed": true,
+          "volumeMm3": 753.9463544151015,
+          "solidCount": 1,
+          "triangles": 1878,
+          "angleRangeDegrees": [
+            240,
+            270
+          ],
+          "sourceRRangeMm": [
+            23.5,
+            34.01
+          ]
+        },
+        {
+          "name": "sector-09",
+          "meshPath": "/meshes/research-20261123/partitions/ring-gale-final/sector-09.json",
+          "sha256": "40a9f8f1139f641010a09e29d0d5c5194d933f1df4499e9031bac21966b91876",
+          "closed": true,
+          "volumeMm3": 580.283057099941,
+          "solidCount": 2,
+          "triangles": 1314,
+          "angleRangeDegrees": [
+            270,
+            300
+          ],
+          "sourceRRangeMm": [
+            23.5,
+            34.01
+          ]
+        },
+        {
+          "name": "sector-10",
+          "meshPath": "/meshes/research-20261123/partitions/ring-gale-final/sector-10.json",
+          "sha256": "3df2aac1d7948007ce14f472b916b4582a6afe8105972039c8c62752306bddc5",
+          "closed": true,
+          "volumeMm3": 787.1676064455223,
+          "solidCount": 1,
+          "triangles": 2792,
+          "angleRangeDegrees": [
+            300,
+            330
+          ],
+          "sourceRRangeMm": [
+            23.5,
+            34.01
+          ]
+        },
+        {
+          "name": "sector-11",
+          "meshPath": "/meshes/research-20261123/partitions/ring-gale-final/sector-11.json",
+          "sha256": "df2330805a763246dbcae35f558066d5700539d54f2f96565650514e72ddb446",
+          "closed": true,
+          "volumeMm3": 739.1862642759842,
+          "solidCount": 1,
+          "triangles": 2182,
+          "angleRangeDegrees": [
+            330,
+            360
+          ],
+          "sourceRRangeMm": [
+            23.5,
+            34.01
+          ]
+        }
+      ],
+      "useCadPartitions": false,
+      "defaultUseCadPartitions": false,
+      "cadPartitionEvidence": {
+        "centerRadiusMm": 23.5,
+        "outerSectors": 12,
+        "sourceStepSha256": "7ed0a0c70d71d494eb644c3744af5ca136ac797a507820c67483f133b7c357fe",
+        "relativePartitionVolumeDifference": -1.4490552868728912e-08,
+        "supportProbesUrl": "/meshes/research-20261123/partitions/ring-gale-final/source-support-probes.json",
+        "massFromPartitions": false
+      }
+    }
+  },
+  "sharedAssetCopies": [
+    {
+      "source": "研究与优化/2026-11-23_四小时迭代/CAD候选/collision-partitions/ring-gale-final/center.json",
+      "target": "meshes/research-20261123/partitions/ring-gale-final/center.json",
+      "sha256": "f3b44b93527e8e2bc2209834415f29342fccdccc88e7101072a93c5dddc78156"
+    },
+    {
+      "source": "研究与优化/2026-11-23_四小时迭代/CAD候选/collision-partitions/ring-gale-final/sector-00.json",
+      "target": "meshes/research-20261123/partitions/ring-gale-final/sector-00.json",
+      "sha256": "c8c97432030c6dfae3f36d037cc64aae77682f0438095046e611815991bd2dc8"
+    },
+    {
+      "source": "研究与优化/2026-11-23_四小时迭代/CAD候选/collision-partitions/ring-gale-final/sector-01.json",
+      "target": "meshes/research-20261123/partitions/ring-gale-final/sector-01.json",
+      "sha256": "b03ace31cab7d20ccfea2814ef10b5ec7bd328693949361209fe514015add3bb"
+    },
+    {
+      "source": "研究与优化/2026-11-23_四小时迭代/CAD候选/collision-partitions/ring-gale-final/sector-02.json",
+      "target": "meshes/research-20261123/partitions/ring-gale-final/sector-02.json",
+      "sha256": "9ab0a2219d73fd0e318212b77f7ea7c45d1395fbdec0d01d0cf8304f098442ae"
+    },
+    {
+      "source": "研究与优化/2026-11-23_四小时迭代/CAD候选/collision-partitions/ring-gale-final/sector-03.json",
+      "target": "meshes/research-20261123/partitions/ring-gale-final/sector-03.json",
+      "sha256": "684d83b5a8986f4ee4c4349faffe7ab24ff8e98e26f397247f361722ef62eb43"
+    },
+    {
+      "source": "研究与优化/2026-11-23_四小时迭代/CAD候选/collision-partitions/ring-gale-final/sector-04.json",
+      "target": "meshes/research-20261123/partitions/ring-gale-final/sector-04.json",
+      "sha256": "c11fb99d652989b395718ce60df30e1a0d884f61ac69e919c467f7ff20a6f354"
+    },
+    {
+      "source": "研究与优化/2026-11-23_四小时迭代/CAD候选/collision-partitions/ring-gale-final/sector-05.json",
+      "target": "meshes/research-20261123/partitions/ring-gale-final/sector-05.json",
+      "sha256": "65f7ca9c04b5b5f6caf9a44eef606721875b73c3cc18e153e4795e704d7103da"
+    },
+    {
+      "source": "研究与优化/2026-11-23_四小时迭代/CAD候选/collision-partitions/ring-gale-final/sector-06.json",
+      "target": "meshes/research-20261123/partitions/ring-gale-final/sector-06.json",
+      "sha256": "bc62d1faa4d303440a01a8816c0585b106d0d7b6a1cb02157acb5442272ea474"
+    },
+    {
+      "source": "研究与优化/2026-11-23_四小时迭代/CAD候选/collision-partitions/ring-gale-final/sector-07.json",
+      "target": "meshes/research-20261123/partitions/ring-gale-final/sector-07.json",
+      "sha256": "44c013f9796926dccba17ee5f3a3a0008ddd227f32c0b87781e4a3e378245b92"
+    },
+    {
+      "source": "研究与优化/2026-11-23_四小时迭代/CAD候选/collision-partitions/ring-gale-final/sector-08.json",
+      "target": "meshes/research-20261123/partitions/ring-gale-final/sector-08.json",
+      "sha256": "246ae8db50ba41d178db442990e2768184fe20eadcf46310020ffdafcc8e6f8b"
+    },
+    {
+      "source": "研究与优化/2026-11-23_四小时迭代/CAD候选/collision-partitions/ring-gale-final/sector-09.json",
+      "target": "meshes/research-20261123/partitions/ring-gale-final/sector-09.json",
+      "sha256": "40a9f8f1139f641010a09e29d0d5c5194d933f1df4499e9031bac21966b91876"
+    },
+    {
+      "source": "研究与优化/2026-11-23_四小时迭代/CAD候选/collision-partitions/ring-gale-final/sector-10.json",
+      "target": "meshes/research-20261123/partitions/ring-gale-final/sector-10.json",
+      "sha256": "3df2aac1d7948007ce14f472b916b4582a6afe8105972039c8c62752306bddc5"
+    },
+    {
+      "source": "研究与优化/2026-11-23_四小时迭代/CAD候选/collision-partitions/ring-gale-final/sector-11.json",
+      "target": "meshes/research-20261123/partitions/ring-gale-final/sector-11.json",
+      "sha256": "df2330805a763246dbcae35f558066d5700539d54f2f96565650514e72ddb446"
+    },
+    {
+      "source": "研究与优化/2026-11-23_四小时迭代/CAD候选/collision-partitions/ring-gale-final/source-support-probes.json",
+      "target": "meshes/research-20261123/partitions/ring-gale-final/source-support-probes.json",
+      "sha256": "3ccaf71b8bddb2ad1710dd0e75954496c317e91cda39334bd1f0bbe841789d1f"
+    }
+  ],
+  "retiredAt": "2026-11-24",
+  "retirementReason": "用户撤下B/R/T系列；无可靠对战选型结果，几何质量未获采纳。"
+}

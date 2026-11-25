@@ -1,0 +1,6 @@
+mujoco==3.17.0
+aiohttp>=3.10,<4
+numpy>=1.26,<3
+scipy>=1.15,<2
+coacd==1.0.14
+jsonschema>=4.23,<5

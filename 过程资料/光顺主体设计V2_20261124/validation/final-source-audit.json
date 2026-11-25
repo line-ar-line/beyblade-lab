@@ -1,0 +1,228 @@
+[
+  {
+    "id": "p1-smooth-low",
+    "volume": 6199.999999965567,
+    "COMz": 7.705394638947553,
+    "dims": [
+      35.0000002,
+      35.0000002,
+      17.1
+    ],
+    "faceCount": 102,
+    "skin": [
+      {
+        "type": "REVOLUTION",
+        "areaMm2": 726.1575697970002,
+        "maxAbsPrincipalCurvaturePerMm": 1.2062296124190466,
+        "minPrincipalCurvatureRadiusMm": 0.8290295559852314,
+        "samplingUV": [
+          49,
+          401
+        ]
+      }
+    ],
+    "maxNormalGap": 1.2074182697257333e-06,
+    "maxCurvatureGap": 2.566002965664893e-14,
+    "propertyCrossCheck": {
+      "volumeDifferenceMm3": -3.44289219356142e-08,
+      "comDifferenceMm": 3.019004404472045e-11,
+      "inertiaRelativeFrobeniusDifference": 2.3919444077972255e-12
+    },
+    "envelope": {
+      "analyticMinimumClearanceMm": 0.0,
+      "skinMaxRadiusMm": 15.043806150027958,
+      "skinMaxRadiusZMm": 4.4366,
+      "wholeMaxRadiusMm": 17.5,
+      "radialSlopeRange": [
+        -0.6103908380828471,
+        1.453005429723305
+      ],
+      "minMeridianCurvatureRadiusMm": 0.8290267597188647,
+      "fixedGroundPivotZMm": -9.0,
+      "bodyOnlyGeometricGroundTouchAngleDeg": 37.806529944704465,
+      "baselineGroundTouchAngleDeg": 37.806529944704465,
+      "groundTouchAngleChangeDeg": 0.0,
+      "groundTouchModel": "Minimum atan((z+9)/r) of actual outer-envelope formula, plus unchanged baseline. Fixed point at (0,0,-9); excludes tip rolling and other assembled parts."
+    },
+    "STLtriangleCount": 87028,
+    "STLvolumeErrorPct": -0.0050488366544865215,
+    "newCapCount": 0
+  },
+  {
+    "id": "p1-smooth-mid",
+    "volume": 5999.99999991395,
+    "COMz": 7.795699053679703,
+    "dims": [
+      35.0000002,
+      35.0000002,
+      17.1
+    ],
+    "faceCount": 102,
+    "skin": [
+      {
+        "type": "REVOLUTION",
+        "areaMm2": 682.1647430048619,
+        "maxAbsPrincipalCurvaturePerMm": 1.040202288023013,
+        "minPrincipalCurvatureRadiusMm": 0.9613514712610172,
+        "samplingUV": [
+          49,
+          401
+        ]
+      }
+    ],
+    "maxNormalGap": 1.2074182697257333e-06,
+    "maxCurvatureGap": 2.6326163471424024e-14,
+    "propertyCrossCheck": {
+      "volumeDifferenceMm3": -8.604911272414029e-08,
+      "comDifferenceMm": 1.8912760135851193e-11,
+      "inertiaRelativeFrobeniusDifference": 1.420450167453346e-11
+    },
+    "envelope": {
+      "analyticMinimumClearanceMm": 0.0,
+      "skinMaxRadiusMm": 14.9,
+      "skinMaxRadiusZMm": 7.4,
+      "wholeMaxRadiusMm": 17.5,
+      "radialSlopeRange": [
+        -0.43834409451167766,
+        1.270392394251062
+      ],
+      "minMeridianCurvatureRadiusMm": 0.9613299279908165,
+      "fixedGroundPivotZMm": -9.0,
+      "bodyOnlyGeometricGroundTouchAngleDeg": 37.806529944704465,
+      "baselineGroundTouchAngleDeg": 37.806529944704465,
+      "groundTouchAngleChangeDeg": 0.0,
+      "groundTouchModel": "Minimum atan((z+9)/r) of actual outer-envelope formula, plus unchanged baseline. Fixed point at (0,0,-9); excludes tip rolling and other assembled parts."
+    },
+    "STLtriangleCount": 110922,
+    "STLvolumeErrorPct": -0.0099670367546989,
+    "newCapCount": 0
+  },
+  {
+    "id": "p1-smooth-high",
+    "volume": 5800.000000059474,
+    "COMz": 7.991323664167901,
+    "dims": [
+      35.0000002,
+      35.0000002,
+      17.1
+    ],
+    "faceCount": 102,
+    "skin": [
+      {
+        "type": "REVOLUTION",
+        "areaMm2": 634.2527448274685,
+        "maxAbsPrincipalCurvaturePerMm": 1.1676506559834763,
+        "minPrincipalCurvatureRadiusMm": 0.8564205354363722,
+        "samplingUV": [
+          49,
+          401
+        ]
+      }
+    ],
+    "maxNormalGap": 1.2074182697257333e-06,
+    "maxCurvatureGap": 1.2318791881858997e-13,
+    "propertyCrossCheck": {
+      "volumeDifferenceMm3": 5.947276804363355e-08,
+      "comDifferenceMm": 3.063552448779369e-11,
+      "inertiaRelativeFrobeniusDifference": 1.503680090130595e-11
+    },
+    "envelope": {
+      "analyticMinimumClearanceMm": 0.0,
+      "skinMaxRadiusMm": 14.9,
+      "skinMaxRadiusZMm": 7.4,
+      "wholeMaxRadiusMm": 17.5,
+      "radialSlopeRange": [
+        -0.09461885201117899,
+        1.096654196649681
+      ],
+      "minMeridianCurvatureRadiusMm": 0.8562648468644829,
+      "fixedGroundPivotZMm": -9.0,
+      "bodyOnlyGeometricGroundTouchAngleDeg": 37.806529944704465,
+      "baselineGroundTouchAngleDeg": 37.806529944704465,
+      "groundTouchAngleChangeDeg": 0.0,
+      "groundTouchModel": "Minimum atan((z+9)/r) of actual outer-envelope formula, plus unchanged baseline. Fixed point at (0,0,-9); excludes tip rolling and other assembled parts."
+    },
+    "STLtriangleCount": 60058,
+    "STLvolumeErrorPct": -0.005890522883000848,
+    "newCapCount": 0
+  },
+  {
+    "id": "p1-smooth-triwave",
+    "volume": 5899.999999929959,
+    "COMz": 7.886925033536093,
+    "dims": [
+      35.0000002,
+      35.0000002,
+      17.1
+    ],
+    "faceCount": 105,
+    "skin": [
+      {
+        "type": "BSPLINE",
+        "areaMm2": 158.92800238827493,
+        "maxAbsPrincipalCurvaturePerMm": 1.131446852866197,
+        "minPrincipalCurvatureRadiusMm": 0.8838241031532202,
+        "samplingUV": [
+          49,
+          401
+        ]
+      },
+      {
+        "type": "BSPLINE",
+        "areaMm2": 164.5549862424534,
+        "maxAbsPrincipalCurvaturePerMm": 1.1310660657078926,
+        "minPrincipalCurvatureRadiusMm": 0.8841216532954128,
+        "samplingUV": [
+          49,
+          401
+        ]
+      },
+      {
+        "type": "BSPLINE",
+        "areaMm2": 164.55498624244964,
+        "maxAbsPrincipalCurvaturePerMm": 1.1310660657081486,
+        "minPrincipalCurvatureRadiusMm": 0.8841216532952126,
+        "samplingUV": [
+          49,
+          401
+        ]
+      },
+      {
+        "type": "BSPLINE",
+        "areaMm2": 158.9280023882726,
+        "maxAbsPrincipalCurvaturePerMm": 1.131446852866197,
+        "minPrincipalCurvatureRadiusMm": 0.8838241031532202,
+        "samplingUV": [
+          49,
+          401
+        ]
+      }
+    ],
+    "maxNormalGap": 1.4787793334710982e-06,
+    "maxCurvatureGap": 1.5476044965387756e-12,
+    "propertyCrossCheck": {
+      "volumeDifferenceMm3": -7.00401869835332e-08,
+      "comDifferenceMm": 5.230043657223887e-11,
+      "inertiaRelativeFrobeniusDifference": 1.1824185814405617e-11
+    },
+    "envelope": {
+      "analyticMinimumClearanceMm": 0.0,
+      "skinMaxRadiusMm": 14.907631766813974,
+      "skinMaxRadiusZMm": 4.462010000000001,
+      "wholeMaxRadiusMm": 17.5,
+      "radialSlopeRange": [
+        -0.5381766714242661,
+        1.3800836956247062
+      ],
+      "minMeridianCurvatureRadiusMm": 0.8837506444764518,
+      "fixedGroundPivotZMm": -9.0,
+      "bodyOnlyGeometricGroundTouchAngleDeg": 37.806529944704465,
+      "baselineGroundTouchAngleDeg": 37.806529944704465,
+      "groundTouchAngleChangeDeg": 0.0,
+      "groundTouchModel": "Minimum atan((z+9)/r) of actual outer-envelope formula, plus unchanged baseline. Fixed point at (0,0,-9); excludes tip rolling and other assembled parts."
+    },
+    "STLtriangleCount": 99044,
+    "STLvolumeErrorPct": -0.006690009616217019,
+    "newCapCount": 0
+  }
+]

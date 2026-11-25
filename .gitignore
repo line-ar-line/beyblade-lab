@@ -1,0 +1,59 @@
+# Installed dependencies and local build/runtime state
+node_modules
+dist/
+.vite-cache/
+.venv/
+.cad-venv/
+.physics-venv/
+__pycache__/
+*.py[cod]
+*.tsbuildinfo
+.DS_Store
+*.log
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Generated from the pinned npm dependency during install/build
+/陀螺实验室/public/vendor/
+
+# Local experiments, caches and retired research snapshots
+/陀螺实验室/experiments/libraries/
+/陀螺实验室/experiments/cache/
+/陀螺实验室/experiments/runs/
+/弃用归档/
+/研究与优化/*
+!/研究与优化/2026-11-24_P1三瓣真实曲面修复/
+!/研究与优化/2026-11-23_四小时迭代/
+/研究与优化/2026-11-23_四小时迭代/*
+!/研究与优化/2026-11-23_四小时迭代/CAD候选/
+/研究与优化/2026-11-23_四小时迭代/CAD候选/*
+!/研究与优化/2026-11-23_四小时迭代/CAD候选/collision-partitions/
+/研究与优化/2026-11-23_四小时迭代/CAD候选/collision-partitions/*
+!/研究与优化/2026-11-23_四小时迭代/CAD候选/collision-partitions/ring-gale-final/
+
+# Keep source scripts, current inputs and selected validation evidence
+**/.render_data/
+**/修正前/
+**/发布前/
+**/旧件归档/
+/过程资料/战斗陀螺_重建图纸/截面坐标/
+/过程资料/战斗陀螺_重建图纸/analysis/
+/过程资料/战斗陀螺_重建图纸/PDF/
+/过程资料/战斗陀螺_重建图纸/qa/
+/过程资料/战斗陀螺_重建图纸/PNG/
+/过程资料/战斗陀螺_重建图纸/DXF/
+/过程资料/战斗陀螺_CadQuery重建/STL/
+/过程资料/战斗陀螺_CadQuery重建/validation/
+
+# Selected current print deliveries; older ZIP snapshots stay local
+/打包归档/*
+!/打包归档/今日打印_2026-11-25_part1与盖子/
+!/打包归档/今日打印_2026-11-25_part1与盖子.zip
+!/打包归档/part1_四款光顺主体_STEP_2026-11-24.zip
+!/打包归档/主体与一体陀尖_6款_STEP_2026-11-24.zip
+!/打包归档/战斗环_A-I_烈风天翼S最终版_STEP.zip

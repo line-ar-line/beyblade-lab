@@ -1,0 +1,368 @@
+{
+  "id": "p1-smooth-triwave",
+  "name": "part1 · 三瓣流线",
+  "code": "P1-TW",
+  "color": "#8fa56c",
+  "targetVolumeMm3": 5900.0,
+  "designNote": "连续三向流线曲面，最大径向幅度1mm（峰谷差2mm），上下G2归零；体积5900mm³。",
+  "role": "body",
+  "partNumber": 1,
+  "historical": false,
+  "family": "光顺主体 V2 · 高17.1mm",
+  "step": "STEP零件库/part1/光顺曲面V2/part1_三瓣流线.step",
+  "stl": "过程资料/光顺主体设计V2_20261124/STL/p1-smooth-triwave.stl",
+  "sourceStep": "STEP零件库/part1/打印适配基准/part1_参数化基准.step",
+  "sourceSha256": "54b105a6a081b0b2507cbe92dfd8f767e2872da798adb601ccc01e7034e05332",
+  "stepSha256": "0d8044b008cc435e325e4497ceb9f18a8e1268233b2263c401bce0b5aa738aa1",
+  "protectedRegion": "Z<=0.8mm OR Z>=10mm OR R<=10.4mm; additionally all baseline geometry Z>=7.4mm identical. All original baseline material retained.",
+  "bounds": [
+    [
+      -17.5000001,
+      -17.5000001,
+      0.0
+    ],
+    [
+      17.5000001,
+      17.5000001,
+      17.1
+    ]
+  ],
+  "dimensionsMm": [
+    35.0000002,
+    35.0000002,
+    17.1
+  ],
+  "heightMm": 17.1,
+  "validStep": true,
+  "solidCount": 1,
+  "shellCount": 1,
+  "faceCount": 105,
+  "surfaceTypes": [
+    "BSPLINE",
+    "CONE",
+    "CYLINDER",
+    "PLANE"
+  ],
+  "defaultTransform": {
+    "position": [
+      0,
+      0,
+      0
+    ],
+    "rotation": [
+      0,
+      0,
+      0
+    ]
+  },
+  "interfaceChecks": [
+    {
+      "region": "bottom Z<=0.8mm",
+      "missingVolumeMm3": 0.0,
+      "addedVolumeMm3": 0.0
+    },
+    {
+      "region": "upper Z>=10mm",
+      "missingVolumeMm3": 0.0,
+      "addedVolumeMm3": 0.0
+    },
+    {
+      "region": "internal R<=10.4mm",
+      "missingVolumeMm3": 0.0,
+      "addedVolumeMm3": 0.0
+    },
+    {
+      "region": "stronger upper Z>=7.4mm",
+      "missingVolumeMm3": 0.0,
+      "addedVolumeMm3": 0.0
+    }
+  ],
+  "baselineMissingVolumeMm3": 0.0,
+  "profile": {
+    "degree": 6,
+    "meanControlR": [
+      12.0,
+      12.0,
+      12.0,
+      16.674475948482065,
+      12.7,
+      13.8,
+      14.9
+    ],
+    "amplitudeControlR": [
+      0.0,
+      0.0,
+      0.0,
+      3.2,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "meanBumpAmplitudeMm": 1.4201487339006453,
+    "lobeAmplitudeMm": 1.0,
+    "p": 3,
+    "q": 3,
+    "zBandMm": [
+      0.8,
+      7.4
+    ]
+  },
+  "envelope": {
+    "analyticMinimumClearanceMm": 0.0,
+    "skinMaxRadiusMm": 14.907631766813974,
+    "skinMaxRadiusZMm": 4.462010000000001,
+    "wholeMaxRadiusMm": 17.5,
+    "radialSlopeRange": [
+      -0.5381766714242661,
+      1.3800836956247062
+    ],
+    "minMeridianCurvatureRadiusMm": 0.8837506444764518,
+    "fixedGroundPivotZMm": -9.0,
+    "bodyOnlyGeometricGroundTouchAngleDeg": 37.806529944704465,
+    "baselineGroundTouchAngleDeg": 37.806529944704465,
+    "groundTouchAngleChangeDeg": 0.0,
+    "groundTouchModel": "Minimum atan((z+9)/r) of actual outer-envelope formula, plus unchanged baseline. Fixed point at (0,0,-9); excludes tip rolling and other assembled parts."
+  },
+  "surfaceQuality": {
+    "outerSkinFaces": [
+      {
+        "type": "BSPLINE",
+        "areaMm2": 158.92800238827493,
+        "maxAbsPrincipalCurvaturePerMm": 1.131446852866197,
+        "minPrincipalCurvatureRadiusMm": 0.8838241031532202,
+        "samplingUV": [
+          49,
+          401
+        ]
+      },
+      {
+        "type": "BSPLINE",
+        "areaMm2": 164.5549862424534,
+        "maxAbsPrincipalCurvaturePerMm": 1.1310660657078926,
+        "minPrincipalCurvatureRadiusMm": 0.8841216532954128,
+        "samplingUV": [
+          49,
+          401
+        ]
+      },
+      {
+        "type": "BSPLINE",
+        "areaMm2": 164.55498624244964,
+        "maxAbsPrincipalCurvaturePerMm": 1.1310660657081486,
+        "minPrincipalCurvatureRadiusMm": 0.8841216532952126,
+        "samplingUV": [
+          49,
+          401
+        ]
+      },
+      {
+        "type": "BSPLINE",
+        "areaMm2": 158.9280023882726,
+        "maxAbsPrincipalCurvaturePerMm": 1.131446852866197,
+        "minPrincipalCurvatureRadiusMm": 0.8838241031532202,
+        "samplingUV": [
+          49,
+          401
+        ]
+      }
+    ],
+    "allOuterSkinSharedEdges": [
+      {
+        "faceTypes": [
+          "CYLINDER",
+          "BSPLINE"
+        ],
+        "lengthMm": 18.84955592153886,
+        "normalGapDeg": 1.2074182697257333e-06,
+        "principalCurvatureGapPerMm": 5.284661597215745e-14,
+        "projectionDistanceMm": 2.0139727198685876e-13
+      },
+      {
+        "faceTypes": [
+          "CYLINDER",
+          "BSPLINE"
+        ],
+        "lengthMm": 18.84955592153885,
+        "normalGapDeg": 1.2074182697257333e-06,
+        "principalCurvatureGapPerMm": 5.281886039654182e-14,
+        "projectionDistanceMm": 1.8690828014754323e-13
+      },
+      {
+        "faceTypes": [
+          "CYLINDER",
+          "BSPLINE"
+        ],
+        "lengthMm": 18.849555921538855,
+        "normalGapDeg": 1.2074182697257333e-06,
+        "principalCurvatureGapPerMm": 5.280498260873401e-14,
+        "projectionDistanceMm": 1.9857293961532692e-13
+      },
+      {
+        "faceTypes": [
+          "CYLINDER",
+          "BSPLINE"
+        ],
+        "lengthMm": 18.849555921538844,
+        "normalGapDeg": 1.2074182697257333e-06,
+        "principalCurvatureGapPerMm": 5.2888249335580895e-14,
+        "projectionDistanceMm": 1.869193588354746e-13
+      },
+      {
+        "faceTypes": [
+          "BSPLINE",
+          "BSPLINE"
+        ],
+        "lengthMm": 8.164727128246017,
+        "normalGapDeg": 1.2074182697257333e-06,
+        "principalCurvatureGapPerMm": 1.9212409441138334e-13,
+        "projectionDistanceMm": 2.6928830977234244e-13
+      },
+      {
+        "faceTypes": [
+          "BSPLINE",
+          "BSPLINE"
+        ],
+        "lengthMm": 7.477002790397034,
+        "normalGapDeg": 1.2074182697257333e-06,
+        "principalCurvatureGapPerMm": 3.597122599785507e-14,
+        "projectionDistanceMm": 8.652132731857408e-14
+      },
+      {
+        "faceTypes": [
+          "BSPLINE",
+          "CONE"
+        ],
+        "lengthMm": 23.404865269243956,
+        "normalGapDeg": 1.2074182697257333e-06,
+        "principalCurvatureGapPerMm": 8.535442296940495e-14,
+        "projectionDistanceMm": 1.9749998756764684e-12
+      },
+      {
+        "faceTypes": [
+          "BSPLINE",
+          "BSPLINE"
+        ],
+        "lengthMm": 7.369537112160407,
+        "normalGapDeg": 1.2074182697257333e-06,
+        "principalCurvatureGapPerMm": 1.1556473045692047e-15,
+        "projectionDistanceMm": 1.0958596065809801e-14
+      },
+      {
+        "faceTypes": [
+          "BSPLINE",
+          "CONE"
+        ],
+        "lengthMm": 23.404865269243853,
+        "normalGapDeg": 1.2074182697257333e-06,
+        "principalCurvatureGapPerMm": 8.377733393343789e-13,
+        "projectionDistanceMm": 1.962373688845995e-12
+      },
+      {
+        "faceTypes": [
+          "BSPLINE",
+          "BSPLINE"
+        ],
+        "lengthMm": 7.477002790396764,
+        "normalGapDeg": 1.4787793334710982e-06,
+        "principalCurvatureGapPerMm": 3.730349362740526e-14,
+        "projectionDistanceMm": 1.7066856106716848e-13
+      },
+      {
+        "faceTypes": [
+          "BSPLINE",
+          "CONE"
+        ],
+        "lengthMm": 23.404865269243754,
+        "normalGapDeg": 1.2074182697257333e-06,
+        "principalCurvatureGapPerMm": 1.5476044965387756e-12,
+        "projectionDistanceMm": 1.9539028960078285e-12
+      },
+      {
+        "faceTypes": [
+          "BSPLINE",
+          "CONE"
+        ],
+        "lengthMm": 23.404865269243853,
+        "normalGapDeg": 1.2074182697257333e-06,
+        "principalCurvatureGapPerMm": 8.39050065355575e-13,
+        "projectionDistanceMm": 1.965993916337068e-12
+      }
+    ],
+    "periodicSeams": [],
+    "minNewSkinCurvatureRadiusMm": 0.8838241031532202,
+    "noHorizontalOuterCaps": true,
+    "minWholeBodyFaceAreaMm2": 0.044194083007044596,
+    "minWholeBodyEdgeLengthMm": 0.2370534033120002,
+    "continuity": "True smooth meridian revolution or positive rational Bezier patches. All new joins geometric G2; no global parameter-C2 claim across separate patches."
+  },
+  "analyticalProperties": {
+    "volumeMm3": 5899.999999999999,
+    "centerOfMassMm": [
+      2.2560493947575026e-10,
+      5.632701085217424e-13,
+      7.88692503348524
+    ],
+    "inertiaTensorMm5": [
+      [
+        490456.7254335969,
+        48.42426451571373,
+        2.3319304597422492e-08
+      ],
+      [
+        48.42426451571373,
+        484207.2108343127,
+        -1.5472104929767103e-09
+      ],
+      [
+        2.3319304597422492e-08,
+        -1.5472104929767103e-09,
+        822977.7115582994
+      ]
+    ],
+    "addedVolumeMm3": 434.6454707445213,
+    "addedMaterialCenterZMm": 4.189188620152854,
+    "method": "Gauss-Legendre 128-point exact-polynomial radial integrals plus independently integrated original baseline; no symmetry correction to original body."
+  },
+  "propertyCrossCheck": {
+    "volumeDifferenceMm3": -7.00401869835332e-08,
+    "comDifferenceMm": 5.230043657223887e-11,
+    "inertiaRelativeFrobeniusDifference": 1.1824185814405617e-11
+  },
+  "volumeMm3": 5899.999999929959,
+  "centerOfMassMm": [
+    2.366610037159425e-10,
+    5.769664821307145e-12,
+    7.886925033536093
+  ],
+  "inertiaTensorMm5": [
+    [
+      490456.7254282957,
+      48.424264074365055,
+      9.210506358487873e-07
+    ],
+    [
+      48.424264074365055,
+      484207.2108278981,
+      2.5210987239648258e-08
+    ],
+    [
+      9.210506358487873e-07,
+      2.5210987239648258e-08,
+      822977.7115488204
+    ]
+  ],
+  "propertyIntegration": {
+    "method": "angular-sector-adaptive",
+    "sectors": 8,
+    "relativeTolerance": 1e-09
+  },
+  "stlWatertight": true,
+  "stlWindingConsistent": true,
+  "stlTriangles": 99044,
+  "stlClosedShells": 1,
+  "stlVolumeMm3": 5899.6052893626065,
+  "meshToleranceMm": 0.012,
+  "meshAngularToleranceRad": 0.04,
+  "stlSha256": "3e345ae7270783c7b7cf45b186aee0a8aec041ae1c491825380582504d445df9",
+  "centerOffsetMm": 2.367313238926939e-10
+}

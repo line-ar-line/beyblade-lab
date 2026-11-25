@@ -1,0 +1,127 @@
+{
+  "method": "Actual current display mesh, welded only for adjacency; horizontal/vertical adjacent edge endpoints at same XY radius and Z define circular boundary chords. Sagitta r*(1-cos(deltaAngle/2)).",
+  "parts": {
+    "p1-trilobe": {
+      "sha256": "db30d2cf25b23ffce7a664080d45d3d50ea361a66351df013ccd233258530d86",
+      "triangles": 23464,
+      "upperTrianglesZGe7_4": 8612,
+      "arcs": [
+        {
+          "radiusMm": 6.75,
+          "ZMm": 17.1,
+          "edgeCount": 210,
+          "coveredAngleDegrees": 360.0000000000003,
+          "maxAngleDegrees": 1.714292089902011,
+          "maxChordLengthMm": 0.20195274573161023,
+          "maxSagittaMm": 0.0007553183987423218
+        },
+        {
+          "radiusMm": 5.5,
+          "ZMm": 17.1,
+          "edgeCount": 210,
+          "coveredAngleDegrees": 359.99999999999983,
+          "maxAngleDegrees": 1.7142948443654917,
+          "maxChordLengthMm": 0.1645543534945709,
+          "maxSagittaMm": 0.0006154465989108293
+        },
+        {
+          "radiusMm": 17.5,
+          "ZMm": 13,
+          "edgeCount": 88,
+          "coveredAngleDegrees": 148.42403180023655,
+          "maxAngleDegrees": 1.6866394998041836,
+          "maxChordLengthMm": 0.5151361195557443,
+          "maxSagittaMm": 0.001895568531366243
+        },
+        {
+          "radiusMm": 15.5,
+          "ZMm": 13,
+          "edgeCount": 76,
+          "coveredAngleDegrees": 127.31168699570458,
+          "maxAngleDegrees": 1.6751557558114931,
+          "maxChordLengthMm": 0.4531571026804616,
+          "maxSagittaMm": 0.001656147830744359
+        },
+        {
+          "radiusMm": 11.5,
+          "ZMm": 13,
+          "edgeCount": 112,
+          "coveredAngleDegrees": 186.48955304301413,
+          "maxAngleDegrees": 1.6650882125103794,
+          "maxChordLengthMm": 0.33419286340933124,
+          "maxSagittaMm": 0.0012140300590179898
+        },
+        {
+          "radiusMm": 13.5,
+          "ZMm": 13,
+          "edgeCount": 84,
+          "coveredAngleDegrees": 139.37225705882685,
+          "maxAngleDegrees": 1.6591970548712895,
+          "maxChordLengthMm": 0.39092543609440406,
+          "maxSagittaMm": 0.0014150991352572806
+        }
+      ]
+    },
+    "p1-smooth-low": {
+      "sha256": "d9e0f9eace655ab89bbdf5bdd5196f3ce59506c4b75b10d659fb75fa837008ee",
+      "triangles": 87028,
+      "upperTrianglesZGe7_4": 13753,
+      "arcs": [
+        {
+          "radiusMm": 6.75,
+          "ZMm": 17.1,
+          "edgeCount": 315,
+          "coveredAngleDegrees": 360.00000000000017,
+          "maxAngleDegrees": 1.1428652582978183,
+          "maxChordLengthMm": 0.13463840916293127,
+          "maxSagittaMm": 0.00033570281495243215
+        },
+        {
+          "radiusMm": 5.5,
+          "ZMm": 17.1,
+          "edgeCount": 315,
+          "coveredAngleDegrees": 360.0000000000002,
+          "maxAngleDegrees": 1.1428704229553575,
+          "maxChordLengthMm": 0.10970586617593178,
+          "maxSagittaMm": 0.0002735380992219816
+        },
+        {
+          "radiusMm": 17.5,
+          "ZMm": 13,
+          "edgeCount": 132,
+          "coveredAngleDegrees": 148.42403180023643,
+          "maxAngleDegrees": 1.1244267786307278,
+          "maxChordLengthMm": 0.34343110472910965,
+          "maxSagittaMm": 0.000842484020090184
+        },
+        {
+          "radiusMm": 15.5,
+          "ZMm": 13,
+          "edgeCount": 112,
+          "coveredAngleDegrees": 127.31168699570439,
+          "maxAngleDegrees": 1.1367140568530403,
+          "maxChordLengthMm": 0.307505702483828,
+          "maxSagittaMm": 0.0007625974458033702
+        },
+        {
+          "radiusMm": 11.5,
+          "ZMm": 13,
+          "edgeCount": 164,
+          "coveredAngleDegrees": 186.48955304301464,
+          "maxAngleDegrees": 1.1371378536945473,
+          "maxChordLengthMm": 0.2282344494566539,
+          "maxSagittaMm": 0.0005662200689068864
+        },
+        {
+          "radiusMm": 13.5,
+          "ZMm": 13,
+          "edgeCount": 124,
+          "coveredAngleDegrees": 139.37225705882685,
+          "maxAngleDegrees": 1.123971787056788,
+          "maxChordLengthMm": 0.26482536680031554,
+          "maxSagittaMm": 0.0006493903864106532
+        }
+      ]
+    }
+  }
+}

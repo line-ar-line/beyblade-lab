@@ -1,0 +1,407 @@
+{
+  "wallSeconds": 25.291802040999755,
+  "supportVertices": 29418,
+  "state": {
+    "time": 4.99997187158284,
+    "bodies": [
+      {
+        "position": [
+          0.0020128960123220532,
+          -0.008656558133353557,
+          0.009046530496543545
+        ],
+        "quaternion": [
+          -0.06467995616866883,
+          0.0016162454351934194,
+          -0.013523177805752296,
+          0.9978131161108008
+        ],
+        "linearVelocity": [
+          0.0028706428530799744,
+          0.0005504870178597993,
+          -0.0008864498634655346
+        ],
+        "angularVelocity": [
+          -1.401287106671574,
+          9.44967205339616,
+          503.93874464883754
+        ],
+        "omega": 503.4917792275017,
+        "rpm": 4807.99232821141,
+        "totalRpm": 4813.125112517059,
+        "airPowerW": -0.12259683312261128,
+        "tilt": 1.5607187642977294,
+        "toppled": false,
+        "contactState": "tip",
+        "groundClearanceMm": 0.01967452714901098,
+        "geometricAirborne": false,
+        "outOfBounds": false,
+        "stopped": false,
+        "active": true,
+        "collisions": 0
+      }
+    ],
+    "collisions": 0,
+    "energy": 1.538771432155694,
+    "events": [],
+    "result": null,
+    "arena": {
+      "surface": "flat",
+      "radius": 0.33,
+      "wallHeight": 0.12,
+      "bowlDepth": 0.025,
+      "friction": 0.2,
+      "collisionFriction": 0.18,
+      "torsionalFriction": 3e-05,
+      "rollingFriction": 1e-05,
+      "restitution": 0.6,
+      "spinDrag": 0.04,
+      "airDrag": {
+        "axialLinear": 0.04,
+        "transverseLinear": 0.04,
+        "axialQuadratic": 0.0,
+        "transverseQuadratic": 0.0
+      }
+    },
+    "stats": {
+      "engine": "MuJoCo 3.17.0",
+      "native": true,
+      "steps": 161533,
+      "dt": 3.462748978917255e-05,
+      "computeMs": 25290.414832998067,
+      "realTimeFactor": 0.19770224824699387,
+      "contacts": 2,
+      "dofs": 6,
+      "simulationPrecision": {
+        "preset": "study",
+        "baseTimestep": 8.333333333333333e-05,
+        "maxAngleStepDegrees": 1.0,
+        "minContactScaleMm": 1.2
+      }
+    },
+    "assemblies": [
+      {
+        "name": "T01 mechanism microbounce check",
+        "massKg": 0.034431827097207386,
+        "centerOfMass": [
+          9.194322562615701e-11,
+          4.134663622223804e-12,
+          0.013579478909773117
+        ],
+        "inertiaTensor": [
+          [
+            7.156055041681363e-06,
+            6.004134253202473e-11,
+            2.826344192535977e-14
+          ],
+          [
+            6.004134253202473e-11,
+            7.150846237819475e-06,
+            -1.9619370412530535e-16
+          ],
+          [
+            2.826344192535977e-14,
+            -1.9619370412530535e-16,
+            1.2064455413299345e-05
+          ]
+        ],
+        "collisionGeoms": 19,
+        "collisionGeometry": [
+          {
+            "partId": "B02-mid-rim",
+            "role": "body",
+            "method": "convex",
+            "pieces": 1,
+            "sourceHash": "9a81473e914540261e9cc59eda9e27b5e8d9a7061ed6bdd1909e09e080aa0071",
+            "maxHullVertices": 160
+          },
+          {
+            "partId": "R01-low-recoil",
+            "role": "ring",
+            "method": "convex",
+            "pieces": 1,
+            "sourceHash": "d3c8b57d40da3b65429cdf5b905a630579e34613c811b2c9a2f423fb06e4468e",
+            "maxHullVertices": 160
+          },
+          {
+            "partId": "p3-baseline",
+            "role": "cap",
+            "method": "convex",
+            "pieces": 1,
+            "sourceHash": "a016427764495c0c2a91ed88d520d1322c710d5eeb0acb115141aa030ca06c03",
+            "maxHullVertices": 160
+          },
+          {
+            "partId": "T01-rounded-flat",
+            "role": "tip",
+            "component": "foot",
+            "cadVolumeMm3": 63.90252110610171,
+            "method": "radial-layers",
+            "pieces": 14,
+            "vertices": 1792,
+            "geometryHash": "9df702c4f933f62ec0fc58f1ea8d4ffe8176c89f8b568a6048f81b7e84ecc4f0",
+            "profileHash": "0058ed4e16e930f9db89cf04f01a4b6370a19fc6fc7ac614604b109a4f9350cb",
+            "ringSides": 64,
+            "sourceZRangeMm": [
+              -3.0,
+              0.65
+            ],
+            "sourceProfileChordErrorMm": 0.0018,
+            "maximumInscribedPolygonRadialErrorMm": 0.004396584851120722,
+            "cadSupportValidation": {
+              "tiltDegrees": [
+                0,
+                15
+              ],
+              "tiltStepDegrees": 0.25,
+              "azimuthSamplesRadians": [
+                0,
+                0.04908738521234052,
+                0.09817477042468103,
+                0.14726215563702155
+              ],
+              "comparedTo": "Analytic exact piecewise meridian, independently verified against original CAD at .5deg",
+              "sampleCount": 244,
+              "maximumAbsoluteErrorMm": 0.002070361974003898,
+              "signedErrorRangeMm": [
+                0.0,
+                0.002070361974003898
+              ],
+              "toleranceMm": 0.01
+            },
+            "massPropertiesFromContactLayers": false,
+            "note": "Separate horizontal convex frusta preserve repeated-height ledges. Original CAD properties supply mass, COM and full inertia."
+          },
+          {
+            "partId": "p5-baseline",
+            "role": "lock",
+            "method": "convex",
+            "pieces": 1,
+            "sourceHash": "df456367d2bd6076c4569005a75b273b52c03ca9880c1b18c0f7bb03b02cc46b",
+            "maxHullVertices": 160
+          }
+        ],
+        "components": [
+          {
+            "partId": "B02-mid-rim",
+            "role": "body",
+            "cadVolumeMm3": 6099.988880482741,
+            "densityGPerCm3": 1.24,
+            "uniformCadMassG": 7.563986211798599,
+            "massG": 7.563986211798599,
+            "massSource": "cad-uniform-density",
+            "sourceCenterOfMassMm": [
+              4.3116806739212235e-07,
+              2.204312445335263e-11,
+              7.7889192309725
+            ],
+            "assemblyCenterOfMass": [
+              4.3116806739212236e-10,
+              2.2043124453352628e-14,
+              0.0077889192309725
+            ],
+            "assemblyCentralInertiaTensor": [
+              [
+                6.357760819830523e-07,
+                6.004610958150187e-11,
+                9.256451264719022e-15
+              ],
+              [
+                6.004610958150187e-11,
+                6.280267101146674e-07,
+                2.0219593552947812e-18
+              ],
+              [
+                9.256451264719022e-15,
+                2.0219593552947812e-18,
+                1.0734909909884378e-06
+              ]
+            ],
+            "inertiaAssumption": "CAD central tensor scaled uniformly to the selected mass; printed infill distribution is not measured."
+          },
+          {
+            "partId": "R01-low-recoil",
+            "role": "ring",
+            "cadVolumeMm3": 14500.625812699574,
+            "densityGPerCm3": 1.24,
+            "uniformCadMassG": 17.98077600774747,
+            "massG": 17.98077600774747,
+            "massSource": "cad-uniform-density",
+            "sourceCenterOfMassMm": [
+              -5.370294359668074e-09,
+              7.909435263643628e-09,
+              3.27721455690775
+            ],
+            "assemblyCenterOfMass": [
+              -5.370294359668074e-12,
+              7.909435263643629e-12,
+              0.015077214556907751
+            ],
+            "assemblyCentralInertiaTensor": [
+              [
+                4.885815680103723e-06,
+                -4.767567162403795e-15,
+                -9.262117936310301e-18
+              ],
+              [
+                -4.767567162403795e-15,
+                4.885815663206977e-06,
+                1.3759791115830457e-17
+              ],
+              [
+                -9.262117936310301e-18,
+                1.3759791115830457e-17,
+                9.686803242872933e-06
+              ]
+            ],
+            "inertiaAssumption": "CAD central tensor scaled uniformly to the selected mass; printed infill distribution is not measured."
+          },
+          {
+            "partId": "p3-baseline",
+            "role": "cap",
+            "cadVolumeMm3": 1794.0361041057413,
+            "densityGPerCm3": 1.24,
+            "uniformCadMassG": 2.224604769091119,
+            "massG": 2.224604769091119,
+            "massSource": "cad-uniform-density",
+            "sourceCenterOfMassMm": [
+              8.055161671252027e-12,
+              1.5338695638519616e-11,
+              3.3256522995086946
+            ],
+            "assemblyCenterOfMass": [
+              -1.5338695638519616e-14,
+              -8.055568946196397e-15,
+              0.020574347700491307
+            ],
+            "assemblyCentralInertiaTensor": [
+              [
+                6.010681630185916e-08,
+                5.390526336666675e-19,
+                -1.6081005291183191e-19
+              ],
+              [
+                5.390526336666675e-19,
+                5.96638655584278e-08,
+                -8.464783901125376e-20
+              ],
+              [
+                -1.6081005291183191e-19,
+                -8.464783901125376e-20,
+                9.356195431046355e-08
+              ]
+            ],
+            "inertiaAssumption": "CAD central tensor scaled uniformly to the selected mass; printed infill distribution is not measured."
+          },
+          {
+            "partId": "T01-rounded-flat",
+            "role": "tip",
+            "cadVolumeMm3": 1553.8888121025846,
+            "densityGPerCm3": 1.24,
+            "uniformCadMassG": 1.9268221270072048,
+            "massG": 1.9268221270072048,
+            "massSource": "cad-uniform-density",
+            "sourceCenterOfMassMm": [
+              -3.736486042578211e-11,
+              2.6527232864883587e-14,
+              5.608980239618083
+            ],
+            "assemblyCenterOfMass": [
+              -3.736486042578211e-14,
+              2.6527232864883586e-17,
+              -0.00039101976038191747
+            ],
+            "assemblyCentralInertiaTensor": [
+              [
+                4.473921735722846e-08,
+                7.923073480225105e-22,
+                -9.60902444456418e-23
+              ],
+              [
+                7.923073480225105e-22,
+                4.772276556268683e-08,
+                3.118521068527486e-23
+              ],
+              [
+                -9.60902444456418e-23,
+                3.118521068527486e-23,
+                6.362652450308041e-08
+              ]
+            ],
+            "inertiaAssumption": "CAD central tensor scaled uniformly to the selected mass; printed infill distribution is not measured."
+          },
+          {
+            "partId": "p5-baseline",
+            "role": "lock",
+            "cadVolumeMm3": 3819.062888357254,
+            "densityGPerCm3": 1.24,
+            "uniformCadMassG": 4.735637981562995,
+            "massG": 4.735637981562995,
+            "massSource": "cad-uniform-density",
+            "sourceCenterOfMassMm": [
+              2.3061491480680617e-10,
+              -5.54396986432429e-13,
+              2.1400510609752215
+            ],
+            "assemblyCenterOfMass": [
+              2.3061491480680617e-13,
+              -5.543969864324291e-16,
+              0.01954005106097522
+            ],
+            "assemblyCentralInertiaTensor": [
+              [
+                5.824948894078518e-07,
+                -2.2173454035558266e-20,
+                -5.97188402390504e-18
+              ],
+              [
+                -2.2173454035558266e-20,
+                5.824948768490655e-07,
+                6.609659342973682e-21
+              ],
+              [
+                -5.97188402390504e-18,
+                6.609659342973682e-21,
+                1.1469727006244291e-06
+              ]
+            ],
+            "inertiaAssumption": "CAD central tensor scaled uniformly to the selected mass; printed infill distribution is not measured."
+          }
+        ]
+      }
+    ],
+    "diagnostics": [
+      "圆边平头 使用独立分层的真实复合接触脚；中心球、外环/肩部均参与接地，水平跃变没有跨层凸填充，质量仍来自原 CAD。",
+      "碰撞近似策略和孔隙探针结果记录在 collisionGeometry；凸分解不改变 CAD 质量/惯量，陀尖另行按真实接触段分体。"
+    ],
+    "mechanism": {
+      "sampling": "every-native-step",
+      "flightClearanceThresholdMm": 0.5,
+      "clearanceMethod": "Original source mesh extreme vertices. Exact flat support, bounded parabolic curvature with exact fallback at the .5mm threshold/arena edge; tessellation/contact margin errors remain. Missing disk overlap counts as flight.",
+      "bodies": [
+        {
+          "groundContactSeconds": 0.47723502612970153,
+          "tipContactSeconds": 0.47723502612970153,
+          "upperGroundContactSeconds": 0.0,
+          "wallContactSeconds": 0.0,
+          "topContactSeconds": 0.0,
+          "noGroundContactSeconds": 4.5227368454531485,
+          "geometricFlightSeconds": 0.0,
+          "nearSurfaceUnloadedSeconds": 4.5227368454531485,
+          "contactWhileCadClearanceHighSeconds": 0.0,
+          "groundNormalImpulseNs": 1.6831720322807993,
+          "groundTangentialImpulseNs": 0.2660716837548831,
+          "wallNormalImpulseNs": 0.0,
+          "wallTangentialImpulseNs": 0.0,
+          "topNormalImpulseNs": 0.0,
+          "topTangentialImpulseNs": 0.0,
+          "airDissipatedEnergyJ": 0.7702464678336838,
+          "peakGroundClearanceLowerBoundMm": 0.03998021168995225,
+          "peakGroundClearanceUpperBoundMm": 0.03998021168995225,
+          "maxTiltDegrees": 1.6051741108141058
+        }
+      ],
+      "firstImpact": null
+    }
+  }
+}

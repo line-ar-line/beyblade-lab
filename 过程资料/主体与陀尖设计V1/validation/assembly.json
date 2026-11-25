@@ -1,0 +1,127 @@
+{
+  "units": "mm",
+  "baselineBodyTipInterferenceMm3": 0.9023310005536486,
+  "note": "The original nominal snap-arm interference is retained exactly; these designs add no interference. No physical printing has been performed.",
+  "bodyTransform": [
+    0,
+    0,
+    0
+  ],
+  "tipTransform": [
+    0,
+    0,
+    -6
+  ],
+  "ringTransform": [
+    0,
+    0,
+    11.8
+  ],
+  "checks": [
+    {
+      "bodyId": "p1-trilobe",
+      "tipId": "p4-baseline",
+      "intersectionMm3": 0.9023310005536486,
+      "additionalInterferenceMm3": 0
+    },
+    {
+      "bodyId": "p1-trilobe",
+      "tipId": "p4-tip-flat",
+      "intersectionMm3": 0.9023310005536486,
+      "additionalInterferenceMm3": 0
+    },
+    {
+      "bodyId": "p1-trilobe",
+      "tipId": "p4-tip-small-ball",
+      "intersectionMm3": 0.9023310005536486,
+      "additionalInterferenceMm3": 0
+    },
+    {
+      "bodyId": "p1-trilobe",
+      "tipId": "p4-tip-wide-ball",
+      "intersectionMm3": 0.9023310005536486,
+      "additionalInterferenceMm3": 0
+    },
+    {
+      "bodyId": "p1-trilobe",
+      "ringId": "p2-baseline",
+      "intersectionMm3": 0.0
+    },
+    {
+      "bodyId": "p1-hex-shell",
+      "tipId": "p4-baseline",
+      "intersectionMm3": 0.9023310005536486,
+      "additionalInterferenceMm3": 0
+    },
+    {
+      "bodyId": "p1-hex-shell",
+      "tipId": "p4-tip-flat",
+      "intersectionMm3": 0.9023310005536486,
+      "additionalInterferenceMm3": 0
+    },
+    {
+      "bodyId": "p1-hex-shell",
+      "tipId": "p4-tip-small-ball",
+      "intersectionMm3": 0.9023310005536486,
+      "additionalInterferenceMm3": 0
+    },
+    {
+      "bodyId": "p1-hex-shell",
+      "tipId": "p4-tip-wide-ball",
+      "intersectionMm3": 0.9023310005536486,
+      "additionalInterferenceMm3": 0
+    },
+    {
+      "bodyId": "p1-hex-shell",
+      "ringId": "p2-baseline",
+      "intersectionMm3": 0.0
+    },
+    {
+      "bodyId": "p1-spiral-shell",
+      "tipId": "p4-baseline",
+      "intersectionMm3": 0.9023310005536486,
+      "additionalInterferenceMm3": 0
+    },
+    {
+      "bodyId": "p1-spiral-shell",
+      "tipId": "p4-tip-flat",
+      "intersectionMm3": 0.9023310005536486,
+      "additionalInterferenceMm3": 0
+    },
+    {
+      "bodyId": "p1-spiral-shell",
+      "tipId": "p4-tip-small-ball",
+      "intersectionMm3": 0.9023310005536486,
+      "additionalInterferenceMm3": 0
+    },
+    {
+      "bodyId": "p1-spiral-shell",
+      "tipId": "p4-tip-wide-ball",
+      "intersectionMm3": 0.9023310005536486,
+      "additionalInterferenceMm3": 0
+    },
+    {
+      "bodyId": "p1-spiral-shell",
+      "ringId": "p2-baseline",
+      "intersectionMm3": 0.0
+    },
+    {
+      "bodyId": "p1-baseline",
+      "tipId": "p4-tip-flat",
+      "intersectionMm3": 0.9023310005536486,
+      "additionalInterferenceMm3": 0
+    },
+    {
+      "bodyId": "p1-baseline",
+      "tipId": "p4-tip-small-ball",
+      "intersectionMm3": 0.9023310005536486,
+      "additionalInterferenceMm3": 0
+    },
+    {
+      "bodyId": "p1-baseline",
+      "tipId": "p4-tip-wide-ball",
+      "intersectionMm3": 0.9023310005536486,
+      "additionalInterferenceMm3": 0
+    }
+  ]
+}

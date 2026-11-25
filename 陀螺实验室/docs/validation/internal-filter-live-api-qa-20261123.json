@@ -1,0 +1,221 @@
+{
+  "kind": "live-loopback-protocol-qa-not-design-comparison",
+  "observedAt": "2026-11-23T09:06:05.009351+08:00",
+  "inputConfigSha256": "490a5f52955515a2cfc62fccf489936639adbb5d10bea034a120a36b6e1f62de",
+  "health": {
+    "ok": true,
+    "native": true,
+    "engine": "MuJoCo",
+    "version": "3.17.0",
+    "protocol": "spin-lab-native-v1",
+    "host": "127.0.0.1",
+    "port": 5187,
+    "uptimeSeconds": 522.6344178330619,
+    "capabilities": {
+      "collisionMethods": [
+        "convex",
+        "coacd",
+        "cad-loft"
+      ],
+      "precisionPresets": [
+        "preview",
+        "study"
+      ],
+      "integrators": [
+        "implicitfast",
+        "RK4"
+      ],
+      "multiCCD": [
+        false,
+        true
+      ],
+      "nativeCCD": [
+        true,
+        false
+      ],
+      "diagnosticsLevels": [
+        "none",
+        "contacts",
+        "full"
+      ],
+      "requiresCadProfileFor": [
+        "cad-loft"
+      ],
+      "massOverridesByPartId": true,
+      "assemblyAirDragOverrides": true,
+      "internalRingContactFilter": true
+    }
+  },
+  "enabledReady": {
+    "time": 0.0,
+    "actualFilter": {
+      "requested": true,
+      "enabled": true,
+      "active": true,
+      "policyHash": "57a44126e02d54d879abb5197cb9559a4f001ea07640cdaa475af665c141ec5e",
+      "implementationHash": "ace9188b9cb25a1886fbf0f0f45282a4e7012b7be96122a91bfa11b201af3dfc",
+      "unionDescriptorHash": "e5c133bfd874c168ccb1687a46aaf1b1b3fe4f0bb53bbd49216b09d413306d79",
+      "probeDistanceM": 1e-06,
+      "callbackCalls": 0,
+      "classified": 0,
+      "culled": 0,
+      "rebuilds": 0,
+      "closed": false,
+      "invalid": false,
+      "error": null,
+      "nativeCallsSerialized": true
+    },
+    "precision": {
+      "preset": "study",
+      "baseTimestep": 8.333333333333333e-05,
+      "maxAngleStepDegrees": 1.0,
+      "minContactScaleMm": 1.2,
+      "integrator": "RK4",
+      "multiCCD": false,
+      "nativeCCD": true
+    }
+  },
+  "disabledReady": {
+    "time": 0.0,
+    "actualFilter": {
+      "requested": false,
+      "enabled": false,
+      "active": false,
+      "policyHash": "57a44126e02d54d879abb5197cb9559a4f001ea07640cdaa475af665c141ec5e",
+      "implementationHash": "ace9188b9cb25a1886fbf0f0f45282a4e7012b7be96122a91bfa11b201af3dfc",
+      "probeDistanceM": 1e-06,
+      "callbackCalls": 0,
+      "classified": 0,
+      "culled": 0,
+      "rebuilds": 0,
+      "closed": false,
+      "invalid": false,
+      "error": null,
+      "nativeCallsSerialized": true
+    },
+    "precision": {
+      "preset": "study",
+      "baseTimestep": 8.333333333333333e-05,
+      "maxAngleStepDegrees": 1.0,
+      "minContactScaleMm": 1.2,
+      "integrator": "RK4",
+      "multiCCD": false,
+      "nativeCCD": true
+    }
+  },
+  "enabledAfterStep": {
+    "time": 0.004972652507134837,
+    "actualFilter": {
+      "requested": true,
+      "enabled": true,
+      "active": true,
+      "policyHash": "57a44126e02d54d879abb5197cb9559a4f001ea07640cdaa475af665c141ec5e",
+      "implementationHash": "ace9188b9cb25a1886fbf0f0f45282a4e7012b7be96122a91bfa11b201af3dfc",
+      "unionDescriptorHash": "e5c133bfd874c168ccb1687a46aaf1b1b3fe4f0bb53bbd49216b09d413306d79",
+      "probeDistanceM": 1e-06,
+      "callbackCalls": 716,
+      "classified": 0,
+      "culled": 0,
+      "rebuilds": 0,
+      "closed": false,
+      "invalid": false,
+      "error": null,
+      "nativeCallsSerialized": true
+    },
+    "precision": {
+      "preset": "study",
+      "baseTimestep": 8.333333333333333e-05,
+      "maxAngleStepDegrees": 1.0,
+      "minContactScaleMm": 1.2,
+      "integrator": "RK4",
+      "multiCCD": false,
+      "nativeCCD": true
+    }
+  },
+  "disabledAfterStep": {
+    "time": 0.004972652507134837,
+    "actualFilter": {
+      "requested": false,
+      "enabled": false,
+      "active": false,
+      "policyHash": "57a44126e02d54d879abb5197cb9559a4f001ea07640cdaa475af665c141ec5e",
+      "implementationHash": "ace9188b9cb25a1886fbf0f0f45282a4e7012b7be96122a91bfa11b201af3dfc",
+      "probeDistanceM": 1e-06,
+      "callbackCalls": 0,
+      "classified": 0,
+      "culled": 0,
+      "rebuilds": 0,
+      "closed": false,
+      "invalid": false,
+      "error": null,
+      "nativeCallsSerialized": true
+    },
+    "precision": {
+      "preset": "study",
+      "baseTimestep": 8.333333333333333e-05,
+      "maxAngleStepDegrees": 1.0,
+      "minContactScaleMm": 1.2,
+      "integrator": "RK4",
+      "multiCCD": false,
+      "nativeCCD": true
+    }
+  },
+  "enabledSessionResetOff": {
+    "time": 0.0,
+    "actualFilter": {
+      "requested": false,
+      "enabled": false,
+      "active": false,
+      "policyHash": "57a44126e02d54d879abb5197cb9559a4f001ea07640cdaa475af665c141ec5e",
+      "implementationHash": "ace9188b9cb25a1886fbf0f0f45282a4e7012b7be96122a91bfa11b201af3dfc",
+      "probeDistanceM": 1e-06,
+      "callbackCalls": 0,
+      "classified": 0,
+      "culled": 0,
+      "rebuilds": 0,
+      "closed": false,
+      "invalid": false,
+      "error": null,
+      "nativeCallsSerialized": true
+    },
+    "precision": {
+      "preset": "study",
+      "baseTimestep": 8.333333333333333e-05,
+      "maxAngleStepDegrees": 1.0,
+      "minContactScaleMm": 1.2,
+      "integrator": "RK4",
+      "multiCCD": false,
+      "nativeCCD": true
+    }
+  },
+  "reEnabledAfterOtherSocketClose": {
+    "time": 0.0,
+    "actualFilter": {
+      "requested": true,
+      "enabled": true,
+      "active": true,
+      "policyHash": "57a44126e02d54d879abb5197cb9559a4f001ea07640cdaa475af665c141ec5e",
+      "implementationHash": "ace9188b9cb25a1886fbf0f0f45282a4e7012b7be96122a91bfa11b201af3dfc",
+      "unionDescriptorHash": "e5c133bfd874c168ccb1687a46aaf1b1b3fe4f0bb53bbd49216b09d413306d79",
+      "probeDistanceM": 1e-06,
+      "callbackCalls": 0,
+      "classified": 0,
+      "culled": 0,
+      "rebuilds": 0,
+      "closed": false,
+      "invalid": false,
+      "error": null,
+      "nativeCallsSerialized": true
+    },
+    "precision": {
+      "preset": "study",
+      "baseTimestep": 8.333333333333333e-05,
+      "maxAngleStepDegrees": 1.0,
+      "minContactScaleMm": 1.2,
+      "integrator": "RK4",
+      "multiCCD": false,
+      "nativeCCD": true
+    }
+  },
+  "passed": true
+}

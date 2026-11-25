@@ -1,0 +1,26 @@
+[
+  {
+    "id": "E",
+    "STL_readback_watertight": true,
+    "STL_readback_volume_mm3": 13879.340895609816,
+    "STEP_sha256": "95cf7785c1bab21aa8488051faa49e3a9878db20c189e8efb4d858c6fee037d3",
+    "STL_sha256": "e5377d1cfc61b241bb67d6bc3513c60dbbcea6259d75467c83cae0dac52bd52f",
+    "organized_STEP_path": "/Users/linearline/工学创新实践/战斗环_STEP/立体设计V2/E_龙脊三翼.step"
+  },
+  {
+    "id": "F",
+    "STL_readback_watertight": true,
+    "STL_readback_volume_mm3": 13192.744114813415,
+    "STEP_sha256": "cd23ec1fb97e56facdfa4d7379b8dc6400f6d7cee8886917efc505ac56fe9e73",
+    "STL_sha256": "f7bc9504ffdbdd8951e78c47bbfba025aa8b4c28c7ae8ed680f9569d4ba61a29",
+    "organized_STEP_path": "/Users/linearline/工学创新实践/战斗环_STEP/立体设计V2/F_涡轮六翼.step"
+  },
+  {
+    "id": "G",
+    "STL_readback_watertight": true,
+    "STL_readback_volume_mm3": 14319.900748029773,
+    "STEP_sha256": "9e62b79a5643f271671c50b8852a03e8e895293da5301b99d794363b8d89ac65",
+    "STL_sha256": "44f999acd7ca2ffbe7ae3086784ae41bb077dd8df806e0687fa6e7e83a910090",
+    "organized_STEP_path": "/Users/linearline/工学创新实践/战斗环_STEP/立体设计V2/G_双层四爪.step"
+  }
+]

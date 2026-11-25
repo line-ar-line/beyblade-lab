@@ -1,0 +1,14 @@
+{
+  "dataKind": "synthetic",
+  "purpose": "Analytic Riccati solution plus fixed-seed Gaussian RPM noise. Not physical measurements.",
+  "truth": {
+    "c_rad_s2": 0.6,
+    "a_s_inverse": 0.01,
+    "b_rad_inverse": 2.5e-05,
+    "initialOmega_rad_s": 628.0,
+    "noiseSigma_rpm": 8.0,
+    "seed": 20261123
+  },
+  "mass_g": 38,
+  "Izz_kg_m2": 1.4e-05
+}

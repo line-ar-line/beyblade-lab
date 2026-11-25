@@ -1,0 +1,103 @@
+{
+  "allPassed": true,
+  "library": "/Users/linearline/工学创新实践/战斗陀螺项目/陀螺实验室/experiments/libraries/cad-loft-v4-canonical/public",
+  "rows": [
+    {
+      "id": "R01-low-recoil",
+      "massG": 34.41747892630095,
+      "centerOfMassM": [
+        9.198163396314952e-11,
+        4.136387339915861e-12,
+        0.013588495045738906
+      ],
+      "centralInertiaKgM2": [
+        [
+          7.149317117724389e-06,
+          6.004134253209848e-11,
+          2.8292023503938685e-14
+        ],
+        [
+          6.004134253209848e-11,
+          7.144108313880329e-06,
+          -1.9491011677611486e-16
+        ],
+        [
+          2.8292023503938685e-14,
+          -1.9491011677611486e-16,
+          1.2064417370734302e-05
+        ]
+      ],
+      "massComInertiaBitwiseEqualToConvex": true,
+      "centerGeometryHash": "a0c27716b97751586e63303082035f4660077b22d0b09e1c5b647102fa220115",
+      "centerCacheKey": "ddeb8408fcd001970c80ebea3223a171eceda14c73518675cc4471abf04e48bb",
+      "ringGeometryHash": "4de70b289e087f5d4e65ebe850c0191ddcb9311f882055586b2f8fa2c9aba7e8",
+      "parts": 128,
+      "canonicalCenterPartId": "R01-low-recoil"
+    },
+    {
+      "id": "R02-rim-inertia",
+      "massG": 34.417294032349865,
+      "centerOfMassM": [
+        9.483879639011432e-11,
+        4.949627461136058e-13,
+        0.013501711518273219
+      ],
+      "centralInertiaKgM2": [
+        [
+          7.29838719417281e-06,
+          6.004554390435481e-11,
+          2.7872522195373137e-14
+        ],
+        [
+          6.004554390435481e-11,
+          7.293178386334053e-06,
+          -1.5149554779832068e-17
+        ],
+        [
+          2.7872522195373137e-14,
+          -1.5149554779832068e-17,
+          1.2384646893040635e-05
+        ]
+      ],
+      "massComInertiaBitwiseEqualToConvex": true,
+      "centerGeometryHash": "a0c27716b97751586e63303082035f4660077b22d0b09e1c5b647102fa220115",
+      "centerCacheKey": "ddeb8408fcd001970c80ebea3223a171eceda14c73518675cc4471abf04e48bb",
+      "ringGeometryHash": "3e31b6fa2407e72802b326c73d62d7cd91a4ccd5d444dddba5caecbe390e6fa4",
+      "parts": 128,
+      "canonicalCenterPartId": "R01-low-recoil"
+    },
+    {
+      "id": "R03-bidirectional",
+      "massG": 34.41657521977608,
+      "centerOfMassM": [
+        9.562367816009037e-11,
+        2.7128060639679558e-12,
+        0.013591244205928131
+      ],
+      "centralInertiaKgM2": [
+        [
+          7.149911847783731e-06,
+          6.004297127916554e-11,
+          2.812623294527961e-14
+        ],
+        [
+          6.004297127916554e-11,
+          7.1447030481157255e-06,
+          -1.2764400007985674e-16
+        ],
+        [
+          2.812623294527961e-14,
+          -1.2764400007985674e-16,
+          1.206482058825922e-05
+        ]
+      ],
+      "massComInertiaBitwiseEqualToConvex": true,
+      "centerGeometryHash": "a0c27716b97751586e63303082035f4660077b22d0b09e1c5b647102fa220115",
+      "centerCacheKey": "ddeb8408fcd001970c80ebea3223a171eceda14c73518675cc4471abf04e48bb",
+      "ringGeometryHash": "961484a7325bf56a405484b0ccfb30874cf93829d61ba2e03937b61788fc4067",
+      "parts": 128,
+      "canonicalCenterPartId": "R01-low-recoil"
+    }
+  ],
+  "note": "Mass, center and full central inertia use each own CAD source; only the exactly CAD-equivalent center collision array is shared."
+}

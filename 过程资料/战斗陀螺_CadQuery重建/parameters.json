@@ -1,0 +1,40 @@
+{
+  "units": "mm",
+  "part_01": {
+    "height": 17.1, "bottom_radius": 11.6, "base_radius": 12,
+    "lobe_radius": 17.5, "valley_lower_radius": 15, "valley_upper_radius": 13.5,
+    "lobe_width": 12.5, "outer_corner_radius": 1,
+    "pocket_radius": 11.5, "pocket_lobe_radius": 15.5, "pocket_lobe_width": 8.5,
+    "sleeve_radius": 6.75, "bottom_bore_radius": 9.15,
+    "lower_bore_radius": 8.75, "middle_bore_radius": 7.4, "upper_bore_radius": 5.5,
+    "lower_slot_width": 5, "lower_slot_end_x": 10, "upper_slot_width": 5,
+    "cam_min_z": 4, "cam_max_z": 8.5, "cam_angular_step_deg": 1,
+    "stop_corner_radius": 0.4
+  },
+  "part_02": {
+    "outer_radius": 27.5, "height": 7.6, "outer_chamfer": 1,
+    "bore_radius": 7.25, "bore_chamfer": 0.6,
+    "top_floor_z": 5.6, "top_floor_radius": 21, "top_open_radius": 23,
+    "pocket_depth": 2, "pocket_chamfer": 0.4,
+    "pocket": {"inner_radius": 14, "outer_radius": 18, "width": 13, "corner_radius": 1, "preserve_missing_corner": true},
+    "lug_outer_radius": 8.9, "lug_width": 4, "lug_top_z": 7
+  },
+  "part_03": {
+    "base_rz": [[0,0],[10.1,0],[10.5,0.4],[10.5,1.6],[10.1,2],[9.5,2],[9.5,4.7],[9.1,5.1],[4.1,5.1],[4.1,10.2],[0,10.2]],
+    "shaft_radius": 4.1, "ear_radius": 5.25, "ear_width": 4,
+    "ear_z": [8.2,10.2], "ear_chamfer": 0.2,
+    "bottom_slots": {"inner_radius": 7.5, "outer_radius": 9.25, "width": 4.5, "depth": 1.6, "corner_radius": 0.4}
+  },
+  "part_04": {
+    "base_rz": [[1,0],[3,0],[6,3],[6,4],[9.8,4],[10,4.2],[10,5.8],[9.8,6],[8.75,6],[8.75,7],[5,7],[5,10.4],[4.4,11],[0,11],[0,8],[1,8]],
+    "arm": {"inner_x": 7.292591094970703, "outer_x": 8.49258804321289, "tip_x": 9.292591094970703, "top_outer_x": 8.137889862060547, "width": 5.2, "hook_z": 11, "top_z": 13}
+  },
+  "part_05": {
+    "outer_radius": 20, "height": 5, "bottom_chamfer": 0.4,
+    "outer_slope_z": 2, "top_radius": 17,
+    "cavity_radius": 10.6, "cavity_z": 3.4, "cavity_top_radius": 12.2,
+    "key_radius": 7.1, "key_lobe_radius": 9, "key_lobe_width": 4, "key_floor_z": 1.4,
+    "window_width": 4.5, "window_outer_radius": 13.25, "window_slope_z": 1
+  },
+  "part_06": {"mirror_of": "part_05", "mirror_plane": "XZ", "overrides": {}}
+}

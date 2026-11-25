@@ -1,0 +1,7 @@
+# Optional: regenerate CAD and verify the mesh publisher.
+# The local website uses the prebuilt model library and does not need these.
+cadquery==2.8.0
+numpy>=2,<3
+scipy>=1.15,<2
+trimesh>=4,<6
+pillow>=10,<14

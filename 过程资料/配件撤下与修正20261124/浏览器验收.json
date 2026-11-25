@@ -1,0 +1,12 @@
+{
+  "passed": true,
+  "activeParts": 31,
+  "browserErrors": [],
+  "withdrawnPartsAbsentFromOptions": true,
+  "withdrawnSTEPNotServed": true,
+  "savedConfigMigrated": true,
+  "otherAssemblyAndSettingsPreserved": true,
+  "unsupportedPrecisionMigrated": true,
+  "currentPropertyRows": 31,
+  "note": "Used an isolated browser context; user browser storage was not changed."
+}

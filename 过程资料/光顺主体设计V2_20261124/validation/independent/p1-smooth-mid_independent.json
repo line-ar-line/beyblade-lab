@@ -1,0 +1,356 @@
+{
+  "id": "p1-smooth-mid",
+  "path": "/Users/linearline/工学创新实践/战斗陀螺项目/STEP零件库/part1/光顺曲面V2/part1_中腹鼓形.step",
+  "sha256": "1bae8be0bbf1f0e13616cfdfadd41356275a2af1a0f5d885488f9a38518fce78",
+  "byteCount": 490899,
+  "allGatesPass": true,
+  "gates": {
+    "valid_one_solid_one_closed_shell": true,
+    "height_and_bottom_unchanged": true,
+    "protected_three_and_upper_7_4_regions_unchanged": true,
+    "contains_all_baseline_material": true,
+    "no_tiny_faces_or_edges": true,
+    "no_horizontal_external_caps_in_modified_band": true,
+    "skin_interiors_C2_or_better_and_regular": true,
+    "new_skin_min_curvature_radius_at_least_0_6_mm": true,
+    "end_position_under_1eMinus5_mm": true,
+    "end_normals_under_0_05_deg": true,
+    "end_second_radial_derivative_under_1eMinus4_per_mm": true,
+    "all_shared_seams_G1_including_planes": true,
+    "all_shared_seams_G2_in_common_tangent_frame": true,
+    "closed_U_seams_G2": true,
+    "individual_volume_target_within_0_05_mm3": true,
+    "all_mass_integration_sectors_valid_positive": true,
+    "direct_volume_and_saved_skin_quadrature_agree_0_01_mm3": true,
+    "direct_COM_and_saved_skin_quadrature_agree_1eMinus5_mm": true,
+    "radial_COM_under_0_005_mm": true,
+    "file_stable_during_audit": true
+  },
+  "faceCount": 102,
+  "shellClosedFlags": [
+    true
+  ],
+  "bboxMm": {
+    "x": 35.0000002,
+    "y": 35.0000002,
+    "z": 17.1,
+    "zmin": 0.0,
+    "zmax": 17.1
+  },
+  "massProperties": {
+    "volumeMm3": 5999.999999913949,
+    "uniformDensityCOMMm": [
+      2.3582091065423084e-10,
+      6.931107539860596e-13,
+      7.795699053679704
+    ],
+    "radialCOMOffsetMm": 2.358219292269233e-10,
+    "method": "Sum of 8 actual saved-B-rep 45deg wedge intersections; adaptive OCC volume integration at 1e-10.",
+    "allSectorsValidPositive": true,
+    "sectors": [
+      {
+        "sectorIndex": 0,
+        "startAngleDeg": 0,
+        "volumeMm3": 737.4364785710039,
+        "COMMm": [
+          10.514950884661557,
+          4.122401357393878,
+          7.839393459022838
+        ],
+        "isValid": true,
+        "integrationRelativeErrorEstimate": 3.000434403156826e-12
+      },
+      {
+        "sectorIndex": 1,
+        "startAngleDeg": 45,
+        "volumeMm3": 761.5736802892005,
+        "COMMm": [
+          4.055368167523642,
+          10.4484214209252,
+          7.74511708434719
+        ],
+        "isValid": true,
+        "integrationRelativeErrorEstimate": 3.0879858123680126e-12
+      },
+      {
+        "sectorIndex": 2,
+        "startAngleDeg": 90,
+        "volumeMm3": 763.5533626465642,
+        "COMMm": [
+          -4.052766941816504,
+          10.431759796620428,
+          7.761750148960582
+        ],
+        "isValid": true,
+        "integrationRelativeErrorEstimate": 2.9328110126912674e-12
+      },
+      {
+        "sectorIndex": 3,
+        "startAngleDeg": 135,
+        "volumeMm3": 737.436478450586,
+        "COMMm": [
+          -10.514950884960642,
+          4.122401357589602,
+          7.839393459135674
+        ],
+        "isValid": true,
+        "integrationRelativeErrorEstimate": 2.9685138422016502e-12
+      },
+      {
+        "sectorIndex": 4,
+        "startAngleDeg": 180,
+        "volumeMm3": 737.4364784936663,
+        "COMMm": [
+          -10.514950884799397,
+          -4.122401357573598,
+          7.839393459013104
+        ],
+        "isValid": true,
+        "integrationRelativeErrorEstimate": 3.0004095665512736e-12
+      },
+      {
+        "sectorIndex": 5,
+        "startAngleDeg": 225,
+        "volumeMm3": 761.5736802891998,
+        "COMMm": [
+          -4.055368167523543,
+          -10.448421420925003,
+          7.745117084347069
+        ],
+        "isValid": true,
+        "integrationRelativeErrorEstimate": 3.0879733450770682e-12
+      },
+      {
+        "sectorIndex": 6,
+        "startAngleDeg": 270,
+        "volumeMm3": 763.5533626463872,
+        "COMMm": [
+          4.052766941816489,
+          -10.43175979661976,
+          7.761750148959953
+        ],
+        "isValid": true,
+        "integrationRelativeErrorEstimate": 2.932799591916979e-12
+      },
+      {
+        "sectorIndex": 7,
+        "startAngleDeg": 315,
+        "volumeMm3": 737.4364785273407,
+        "COMMm": [
+          10.514950884820905,
+          -4.122401357410904,
+          7.839393459147186
+        ],
+        "isValid": true,
+        "integrationRelativeErrorEstimate": 4.810429008876822e-14
+      }
+    ]
+  },
+  "baselineMissingVolumeMm3": 0.0,
+  "globalSinglePassMassPropertiesForDiagnosis": {
+    "volumeMm3": 6000.000001675148,
+    "uniformDensityCOMMm": [
+      -1.1569324423461396e-05,
+      4.4303498487081066e-11,
+      7.795699053290497
+    ],
+    "radialCOMOffsetMm": 1.1569324423546223e-05,
+    "integrationRelativeErrorEstimate": 1.5260500109770233e-13,
+    "cqDefaultVolumeMm3ForReference": 6000.000179702446
+  },
+  "volumeTargetMm3": 6000.0,
+  "savedSkinMassQuadrature": {
+    "volumeMm3": 6000.000000353924,
+    "uniformDensityCOMMm": [
+      -3.541123754856781e-10,
+      3.888280384525175e-11,
+      7.795699053738253
+    ],
+    "addedShellVolumeMm3": 534.6454707446032,
+    "addedShellFirstMomentsMm4": [
+      1.682248298064509e-11,
+      9.518842607679719e-13,
+      2062.14848443604
+    ],
+    "gaussPointsPerPatchAndVSegment": [
+      32,
+      32
+    ],
+    "vBreakAtOriginalConeStartZMm": 4.5,
+    "maxAbsZDerivativeU": 0.0,
+    "minAbsZDerivativeV": 6.599999999999,
+    "method": "Integrates actual saved-STEP radial shell in physical theta,z using D1 Jacobian. Does not evaluate generator equations."
+  },
+  "massCrosscheckAbsVolumeDifferenceMm3": 4.399753379402682e-07,
+  "massCrosscheckMaxAbsCOMDifferenceMm": 5.89933286139909e-10,
+  "newSkinMinPrincipalCurvatureRadiusMm": 0.9613299181304593,
+  "newSkinMaxAbsPrincipalCurvaturePerMm": 1.0402256094814402,
+  "newSkinPreferredRadius0_8Mm": true,
+  "newSkinPreferredRadius1Mm": false,
+  "curvatureScope": "New external skin only, Z0.8..7.4; unchanged original interface fillets are excluded.",
+  "protectedRegions": [
+    {
+      "zone": "bottom_Z_le_0.8",
+      "baselineMinusCandidateMm3": 0.0,
+      "candidateMinusBaselineMm3": 0.0
+    },
+    {
+      "zone": "top_Z_ge_10",
+      "baselineMinusCandidateMm3": 0.0,
+      "candidateMinusBaselineMm3": 0.0
+    },
+    {
+      "zone": "center_R_le_10.4",
+      "baselineMinusCandidateMm3": 0.0,
+      "candidateMinusBaselineMm3": 0.0
+    },
+    {
+      "zone": "stronger_upper_Z_ge_7.4",
+      "baselineMinusCandidateMm3": 0.0,
+      "candidateMinusBaselineMm3": 0.0
+    }
+  ],
+  "tinyFaces": [],
+  "horizontalExternalCaps": [],
+  "minFaceAreaMm2": 0.044194083007044596,
+  "minEdgeLengthMm": 0.2370534033120002,
+  "outerSkin": [
+    {
+      "faceIndex": 5,
+      "kind": "REVOLUTION",
+      "areaMm2": 682.1647430048619,
+      "zRangeMm": [
+        0.7999999000000001,
+        7.400000100000001
+      ],
+      "xyReachMm": 14.9000001,
+      "representation": {
+        "type": "surface_of_revolution",
+        "basisType": "GeomAbs_CurveType.GeomAbs_BSplineCurve",
+        "basisContinuity": "GeomAbs_Shape.GeomAbs_CN",
+        "basisDegree": 7,
+        "basisPoles": 8,
+        "basisKnots": 2,
+        "minInternalKnotContinuity": 99,
+        "positiveWeights": true,
+        "weightsRange": [
+          1.0,
+          1.0
+        ]
+      },
+      "parameterRangeUV": [
+        [
+          0.0,
+          6.283185307179586
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "minJacobian": 79.19999999998801,
+      "radiusRangeMm": [
+        11.999999999999998,
+        14.900000000000048
+      ],
+      "radialSlopeRange": [
+        -0.4383398984569911,
+        1.270378718227273
+      ],
+      "radialSecondDerivativeRangePerMm": [
+        -1.1103818885305412,
+        1.2803852248305325
+      ],
+      "principalCurvatureRangePerMm": [
+        -1.003445860474501,
+        1.040202288023013
+      ],
+      "maxAbsAngularDriftPerMm": 1.3445865769723998e-17,
+      "maxRadialExtremaPerMeridian": 2,
+      "maxInflectionsPerMeridian": 2,
+      "curvatureExtremumSearch": {
+        "gridMaxAbsPrincipalCurvaturePerMm": 1.040202288023013,
+        "refinedMaxAbsPrincipalCurvaturePerMm": 1.0402256094814402,
+        "minPrincipalCurvatureRadiusMm": 0.9613299181304593,
+        "peakParameterUV": [
+          0.0,
+          0.06219344921234791
+        ],
+        "peakZMm": 1.2104767648014345,
+        "peakRadiusMm": 12.044265726416468,
+        "localSearchCount": 3,
+        "allLocalSearchesConverged": true
+      },
+      "periodicUSelfSeam": {
+        "maxPositionErrorMm": 3.6494474614591125e-15,
+        "maxOneSidedNormalJumpDeg": 1.7075472925031877e-06,
+        "maxOneSidedSecondFormJumpPerMm": 5.655428987814093e-09,
+        "oneSidedUOffset": 6.283185307179586e-09
+      }
+    }
+  ],
+  "endBoundaryConditions": [
+    {
+      "faceIndex": 5,
+      "expectedZMm": 0.8,
+      "maxPositionErrorMm": 1.7763568394002505e-15,
+      "maxRadialSlopeError": 0.0,
+      "maxAbsSecondRadialDerivativePerMm": 0.0,
+      "maxNormalErrorDeg": 8.537736462515939e-07
+    },
+    {
+      "faceIndex": 5,
+      "expectedZMm": 7.4,
+      "maxPositionErrorMm": 4.973799150320701e-14,
+      "maxRadialSlopeError": 3.1308289294429414e-14,
+      "maxAbsSecondRadialDerivativePerMm": 1.3728200101124618e-14,
+      "maxNormalErrorDeg": 1.4787793334710982e-06
+    }
+  ],
+  "sharedSeamsIncludingPlanes": [
+    {
+      "faceIndices": [
+        3,
+        5
+      ],
+      "faceKinds": [
+        "CYLINDER",
+        "REVOLUTION"
+      ],
+      "lengthMm": 75.39822368615503,
+      "zRangeMm": [
+        0.8,
+        0.8
+      ],
+      "maxNormalJumpDeg": 1.2074182697257333e-06,
+      "minNormalJumpDeg": 0.0,
+      "maxPrincipalCurvatureJumpPerMm": 2.5673907444456745e-16,
+      "maxSecondFundamentalFormJumpPerMm": 2.5850533945086503e-16,
+      "maxProjectionDistanceMm": 2.6645352591003757e-15
+    },
+    {
+      "faceIndices": [
+        5,
+        12
+      ],
+      "faceKinds": [
+        "REVOLUTION",
+        "CONE"
+      ],
+      "lengthMm": 93.61946107697584,
+      "zRangeMm": [
+        7.4,
+        7.4
+      ],
+      "maxNormalJumpDeg": 1.2074182697257333e-06,
+      "minNormalJumpDeg": 0.0,
+      "maxPrincipalCurvatureJumpPerMm": 2.6326163471424024e-14,
+      "maxSecondFundamentalFormJumpPerMm": 2.6319224577520117e-14,
+      "maxProjectionDistanceMm": 1.8397663554057152e-12
+    }
+  ],
+  "sharedSeamTypeCounts": {
+    "CYLINDER/REVOLUTION": 1,
+    "CONE/REVOLUTION": 1
+  }
+}

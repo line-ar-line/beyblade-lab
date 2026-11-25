@@ -1,0 +1,117 @@
+[
+  {
+    "planeZMm": 11.8,
+    "triangles": 180,
+    "areaMm2": 56.637788027583994,
+    "uniqueVertices": 188,
+    "minSerializedNormalAngleDeg": 27.015758581288015,
+    "maxSerializedNormalAngleDeg": 88.41918127267567,
+    "meanSerializedNormalAngleDeg": 56.96156181842951,
+    "verticesOffByOver1deg": 188,
+    "trianglesWithAnyCornerOffByOver1deg": 180,
+    "areaWithAnyCornerNormalOffByOver1degMm2": 56.637788027583994,
+    "worstPointMm": [
+      13.63589,
+      6.25,
+      11.8
+    ],
+    "worstNormal": [
+      0.14208,
+      0.989471,
+      0.027587
+    ],
+    "actualTriangleNormalAngleToPlaneDeg": 0.0
+  },
+  {
+    "planeZMm": 12.0,
+    "triangles": 406,
+    "areaMm2": 410.7020538100338,
+    "uniqueVertices": 406,
+    "minSerializedNormalAngleDeg": 1.7220798896535199,
+    "maxSerializedNormalAngleDeg": 78.04367940341206,
+    "meanSerializedNormalAngleDeg": 33.35013558706722,
+    "verticesOffByOver1deg": 406,
+    "trianglesWithAnyCornerOffByOver1deg": 406,
+    "areaWithAnyCornerNormalOffByOver1degMm2": 410.7020538100338,
+    "worstPointMm": [
+      4.25,
+      -14.905955,
+      12.0
+    ],
+    "worstNormal": [
+      -0.973367,
+      0.098181,
+      0.207166
+    ],
+    "actualTriangleNormalAngleToPlaneDeg": 0.0
+  },
+  {
+    "planeZMm": 13.0,
+    "triangles": 712,
+    "areaMm2": 223.8896776694761,
+    "uniqueVertices": 712,
+    "minSerializedNormalAngleDeg": 11.64234621914499,
+    "maxSerializedNormalAngleDeg": 89.99598929736361,
+    "meanSerializedNormalAngleDeg": 59.223149527025946,
+    "verticesOffByOver1deg": 712,
+    "trianglesWithAnyCornerOffByOver1deg": 712,
+    "areaWithAnyCornerNormalOffByOver1degMm2": 223.8896776694761,
+    "worstPointMm": [
+      -15.672176,
+      -6.249559,
+      13.0
+    ],
+    "worstNormal": [
+      -0.025394,
+      -0.999678,
+      7e-05
+    ],
+    "actualTriangleNormalAngleToPlaneDeg": 0.0
+  },
+  {
+    "planeZMm": 16.1,
+    "triangles": 280,
+    "areaMm2": 20.93351969735801,
+    "uniqueVertices": 284,
+    "minSerializedNormalAngleDeg": 22.082929010484154,
+    "maxSerializedNormalAngleDeg": 88.57295833668148,
+    "meanSerializedNormalAngleDeg": 40.598876234698416,
+    "verticesOffByOver1deg": 284,
+    "trianglesWithAnyCornerOffByOver1deg": 280,
+    "areaWithAnyCornerNormalOffByOver1degMm2": 20.93351969735801,
+    "worstPointMm": [
+      -2.5,
+      4.89898,
+      16.1
+    ],
+    "worstNormal": [
+      0.987829,
+      -0.153537,
+      0.024904
+    ],
+    "actualTriangleNormalAngleToPlaneDeg": 0.0
+  },
+  {
+    "planeZMm": 17.1,
+    "triangles": 420,
+    "areaMm2": 48.09845387556403,
+    "uniqueVertices": 420,
+    "minSerializedNormalAngleDeg": 26.369035479437287,
+    "maxSerializedNormalAngleDeg": 83.90179146286923,
+    "meanSerializedNormalAngleDeg": 62.62906631026247,
+    "verticesOffByOver1deg": 420,
+    "trianglesWithAnyCornerOffByOver1deg": 420,
+    "areaWithAnyCornerNormalOffByOver1degMm2": 48.09845387556403,
+    "worstPointMm": [
+      -1.855315,
+      5.177626,
+      17.1
+    ],
+    "worstNormal": [
+      0.33542,
+      -0.93606,
+      0.106233
+    ],
+    "actualTriangleNormalAngleToPlaneDeg": 0.0
+  }
+]

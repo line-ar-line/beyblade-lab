@@ -1,0 +1,247 @@
+{
+  "id": "p1-smooth-mid",
+  "name": "part1 · 中腹鼓形",
+  "code": "P1-MC",
+  "color": "#7199b6",
+  "targetVolumeMm3": 6000.0,
+  "designNote": "鼓形腹部向较低位置展开，连续收回原圆锥；体积6000mm³。",
+  "role": "body",
+  "partNumber": 1,
+  "historical": false,
+  "family": "光顺主体 V2 · 高17.1mm",
+  "step": "STEP零件库/part1/光顺曲面V2/part1_中腹鼓形.step",
+  "stl": "过程资料/光顺主体设计V2_20261124/STL/p1-smooth-mid.stl",
+  "sourceStep": "STEP零件库/part1/打印适配基准/part1_参数化基准.step",
+  "sourceSha256": "54b105a6a081b0b2507cbe92dfd8f767e2872da798adb601ccc01e7034e05332",
+  "stepSha256": "1bae8be0bbf1f0e13616cfdfadd41356275a2af1a0f5d885488f9a38518fce78",
+  "protectedRegion": "Z<=0.8mm OR Z>=10mm OR R<=10.4mm; additionally all baseline geometry Z>=7.4mm identical. All original baseline material retained.",
+  "bounds": [
+    [
+      -17.5000001,
+      -17.5000001,
+      0.0
+    ],
+    [
+      17.5000001,
+      17.5000001,
+      17.1
+    ]
+  ],
+  "dimensionsMm": [
+    35.0000002,
+    35.0000002,
+    17.1
+  ],
+  "heightMm": 17.1,
+  "validStep": true,
+  "solidCount": 1,
+  "shellCount": 1,
+  "faceCount": 102,
+  "surfaceTypes": [
+    "BSPLINE",
+    "CONE",
+    "CYLINDER",
+    "PLANE",
+    "REVOLUTION"
+  ],
+  "defaultTransform": {
+    "position": [
+      0,
+      0,
+      0
+    ],
+    "rotation": [
+      0,
+      0,
+      0
+    ]
+  },
+  "interfaceChecks": [
+    {
+      "region": "bottom Z<=0.8mm",
+      "missingVolumeMm3": 0.0,
+      "addedVolumeMm3": 0.0
+    },
+    {
+      "region": "upper Z>=10mm",
+      "missingVolumeMm3": 0.0,
+      "addedVolumeMm3": 0.0
+    },
+    {
+      "region": "internal R<=10.4mm",
+      "missingVolumeMm3": 0.0,
+      "addedVolumeMm3": 0.0
+    },
+    {
+      "region": "stronger upper Z>=7.4mm",
+      "missingVolumeMm3": 0.0,
+      "addedVolumeMm3": 0.0
+    }
+  ],
+  "baselineMissingVolumeMm3": 0.0,
+  "profile": {
+    "degree": 7,
+    "meanControlR": [
+      12.0,
+      12.0,
+      12.0,
+      18.769312303465217,
+      12.374285714285714,
+      13.014285714285716,
+      13.957142857142857,
+      14.9
+    ],
+    "amplitudeControlR": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "meanBumpAmplitudeMm": 1.9666985603111247,
+    "lobeAmplitudeMm": 0.0,
+    "p": 3,
+    "q": 4,
+    "zBandMm": [
+      0.8,
+      7.4
+    ]
+  },
+  "envelope": {
+    "analyticMinimumClearanceMm": 0.0,
+    "skinMaxRadiusMm": 14.9,
+    "skinMaxRadiusZMm": 7.4,
+    "wholeMaxRadiusMm": 17.5,
+    "radialSlopeRange": [
+      -0.43834409451167766,
+      1.270392394251062
+    ],
+    "minMeridianCurvatureRadiusMm": 0.9613299279908165,
+    "fixedGroundPivotZMm": -9.0,
+    "bodyOnlyGeometricGroundTouchAngleDeg": 37.806529944704465,
+    "baselineGroundTouchAngleDeg": 37.806529944704465,
+    "groundTouchAngleChangeDeg": 0.0,
+    "groundTouchModel": "Minimum atan((z+9)/r) of actual outer-envelope formula, plus unchanged baseline. Fixed point at (0,0,-9); excludes tip rolling and other assembled parts."
+  },
+  "surfaceQuality": {
+    "outerSkinFaces": [
+      {
+        "type": "REVOLUTION",
+        "areaMm2": 682.1647430048619,
+        "maxAbsPrincipalCurvaturePerMm": 1.040202288023013,
+        "minPrincipalCurvatureRadiusMm": 0.9613514712610172,
+        "samplingUV": [
+          49,
+          401
+        ]
+      }
+    ],
+    "allOuterSkinSharedEdges": [
+      {
+        "faceTypes": [
+          "CYLINDER",
+          "REVOLUTION"
+        ],
+        "lengthMm": 75.39822368615503,
+        "normalGapDeg": 1.2074182697257333e-06,
+        "principalCurvatureGapPerMm": 2.532247969539463e-16,
+        "projectionDistanceMm": 2.9391523179536475e-15
+      },
+      {
+        "faceTypes": [
+          "REVOLUTION",
+          "CONE"
+        ],
+        "lengthMm": 93.61946107697584,
+        "normalGapDeg": 1.2074182697257333e-06,
+        "principalCurvatureGapPerMm": 2.6326163471424024e-14,
+        "projectionDistanceMm": 1.8397646402721154e-12
+      }
+    ],
+    "periodicSeams": [
+      {
+        "positionGapMm": 3.649447461459124e-15,
+        "normalGapDeg": 1.7075472925031877e-06,
+        "principalCurvatureGapPerMm": 0.0
+      }
+    ],
+    "minNewSkinCurvatureRadiusMm": 0.9613514712610172,
+    "noHorizontalOuterCaps": true,
+    "minWholeBodyFaceAreaMm2": 0.044194083007044596,
+    "minWholeBodyEdgeLengthMm": 0.2370534033120002,
+    "continuity": "True smooth meridian revolution or positive rational Bezier patches. All new joins geometric G2; no global parameter-C2 claim across separate patches."
+  },
+  "analyticalProperties": {
+    "volumeMm3": 5999.999999999999,
+    "centerOfMassMm": [
+      2.2184485715115442e-10,
+      5.538822733797134e-13,
+      7.795699053692443
+    ],
+    "inertiaTensorMm5": [
+      [
+        501450.0350270281,
+        48.42426451571373,
+        -9.810878213621883e-08
+      ],
+      [
+        48.42426451571373,
+        495200.52042774396,
+        -1.85038121145027e-09
+      ],
+      [
+        -9.810878213621883e-08,
+        -1.85038121145027e-09,
+        839417.7976046042
+      ]
+    ],
+    "addedVolumeMm3": 534.6454707445212,
+    "addedMaterialCenterZMm": 3.8570390983842606,
+    "method": "Gauss-Legendre 128-point exact-polynomial radial integrals plus independently integrated original baseline; no symmetry correction to original body."
+  },
+  "propertyCrossCheck": {
+    "volumeDifferenceMm3": -8.604911272414029e-08,
+    "comDifferenceMm": 1.8912760135851193e-11,
+    "inertiaRelativeFrobeniusDifference": 1.420450167453346e-11
+  },
+  "volumeMm3": 5999.99999991395,
+  "centerOfMassMm": [
+    2.358221233138332e-10,
+    6.957634468662685e-13,
+    7.795699053679703
+  ],
+  "inertiaTensorMm5": [
+    [
+      501450.03502014553,
+      48.42426417152819,
+      -2.0923301483308502e-07
+    ],
+    [
+      48.42426417152819,
+      495200.5204228204,
+      -5.211169394542743e-09
+    ],
+    [
+      -2.0923301483308502e-07,
+      -5.211169394542743e-09,
+      839417.7975915462
+    ]
+  ],
+  "propertyIntegration": {
+    "method": "angular-sector-adaptive",
+    "sectors": 8,
+    "relativeTolerance": 1e-09
+  },
+  "stlWatertight": true,
+  "stlWindingConsistent": true,
+  "stlTriangles": 110922,
+  "stlClosedShells": 1,
+  "stlVolumeMm3": 5999.401977708677,
+  "meshToleranceMm": 0.012,
+  "meshAngularToleranceRad": 0.04,
+  "stlSha256": "82734363bd3cb9b210b3fc26d934b66681dade5fa6ead231db7fc2201b9dc99d",
+  "centerOffsetMm": 2.3582314969277027e-10
+}

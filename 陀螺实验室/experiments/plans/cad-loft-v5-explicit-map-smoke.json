@@ -1,0 +1,166 @@
+{
+  "version": 1,
+  "name": "cad-loft-v5-explicit-map-smoke",
+  "purpose": "Exhaustive explicit per-assembly collision-map and frozen-asset protocol smoke test only; not a broad-opponent performance screen or ranking.",
+  "assemblies": {
+    "reference": {
+      "density": 1.24,
+      "transforms": {},
+      "massOverridesG": {},
+      "selections": {
+        "body": "B02-mid-rim",
+        "ring": "R01-low-recoil",
+        "cap": "p3-baseline",
+        "tip": "T04-point-ball",
+        "lock": "p5-baseline"
+      },
+      "name": "Reference R01/B02/T04"
+    },
+    "original-gale": {
+      "density": 1.24,
+      "transforms": {},
+      "massOverridesG": {},
+      "selections": {
+        "body": "B02-mid-rim",
+        "ring": "ring-gale-final",
+        "cap": "p3-baseline",
+        "tip": "T04-point-ball",
+        "lock": "p5-baseline"
+      },
+      "name": "Original Gale / B02 / T04 mapping smoke"
+    }
+  },
+  "pairings": [
+    {
+      "a": "reference",
+      "b": "original-gale",
+      "pool": "pilot"
+    }
+  ],
+  "seeds": [
+    1103
+  ],
+  "swapSides": [
+    false,
+    true
+  ],
+  "spinDirections": [
+    [
+      1,
+      1
+    ]
+  ],
+  "resourceModes": [
+    "same-spin-energy"
+  ],
+  "resourceReference": "reference",
+  "collisionModels": [
+    {
+      "collisionByAssembly": {
+        "reference": {
+          "method": "cad-loft",
+          "quality": "study",
+          "maxPieces": 128,
+          "roles": [
+            "ring"
+          ]
+        },
+        "original-gale": {
+          "method": "coacd",
+          "quality": "study",
+          "maxPieces": 64,
+          "roles": [
+            "ring"
+          ]
+        }
+      }
+    },
+    {
+      "collisionByAssembly": {
+        "reference": {
+          "method": "cad-loft",
+          "quality": "study",
+          "maxPieces": 128,
+          "roles": [
+            "ring"
+          ]
+        },
+        "original-gale": {
+          "method": "coacd",
+          "quality": "study",
+          "maxPieces": 128,
+          "roles": [
+            "ring"
+          ]
+        }
+      }
+    }
+  ],
+  "simulationPrecision": {
+    "preset": "study",
+    "baseTimestep": 8.333333333333333e-05,
+    "maxAngleStepDegrees": 1,
+    "minContactScaleMm": 1.2
+  },
+  "launchDefaults": {
+    "rpm": 6000,
+    "speed": 0.45,
+    "tilt": 8,
+    "tiltAzimuth": 0,
+    "nutation": 0.5
+  },
+  "launchDistanceM": 0.105,
+  "arena": {
+    "surface": "flat",
+    "radius": 0.33,
+    "wallHeight": 0.12,
+    "bowlDepth": 0.025,
+    "friction": 0.2,
+    "collisionFriction": 0.18,
+    "torsionalFriction": 3e-05,
+    "rollingFriction": 1e-05,
+    "restitution": 0.6,
+    "spinDrag": 0.04
+  },
+  "fairness": {
+    "assemblyHeightMm": 32.9,
+    "tipHeightMm": 16,
+    "heightToleranceMm": 0.1
+  },
+  "rules": {
+    "timeoutSeconds": 0.25,
+    "sampleIntervalSeconds": 0.008333333333333333,
+    "spinStopRpm": 30,
+    "spinStopHoldSeconds": 1,
+    "spinMetric": "total",
+    "toppleEnabled": false,
+    "toppleHoldSeconds": 0.5
+  },
+  "diagnosticsLevel": "none",
+  "launchJitter": {
+    "rpm": [
+      5500,
+      6500
+    ],
+    "speed": [
+      0.2,
+      0.6
+    ],
+    "tilt": [
+      3,
+      10
+    ],
+    "tiltAzimuth": [
+      -180,
+      180
+    ],
+    "nutation": [
+      -0.8,
+      0.8
+    ],
+    "heightMm": [
+      0,
+      1
+    ]
+  }
+}
