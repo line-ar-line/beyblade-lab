@@ -45,7 +45,7 @@ def main():
     parser.add_argument('--limit',type=int,default=0,help='Base launch scenarios, before multiplying by precision levels')
     parser.add_argument('--retry-errors',action='store_true')
     args=parser.parse_args()
-    plan=json.loads(args.plan.read_text())
+    plan=json.loads(args.plan.read_text(encoding='utf-8'))
     experiment=Experiment(plan,args.public_root,args.plan.resolve().parent)
     scenarios=list(experiment.scenarios())
     if args.limit:scenarios=scenarios[:args.limit]
@@ -63,10 +63,10 @@ def main():
     output=args.output;output.mkdir(parents=True,exist_ok=True)
     target=output/'run.json'
     if target.exists():
-        if json.loads(target.read_text()).get('runHash')!=manifest['runHash']:
+        if json.loads(target.read_text(encoding='utf-8')).get('runHash')!=manifest['runHash']:
             raise ValueError('收敛目录的源代码、CAD资产、计划或精度不同；请使用新目录。')
     else:
-        target.write_text(json.dumps(manifest,ensure_ascii=False,indent=2))
+        target.write_text(json.dumps(manifest,ensure_ascii=False,indent=2),encoding='utf-8')
         with zipfile.ZipFile(output/'source_snapshot.zip','w',zipfile.ZIP_DEFLATED) as archive:
             for path in sorted((APP_ROOT/'backend').rglob('*.py')):archive.write(path,str(path.relative_to(APP_ROOT)))
             for path in [APP_ROOT/'requirements-native.txt',APP_ROOT/'experiments/plan.schema.json']:archive.write(path,str(path.relative_to(APP_ROOT)))
@@ -74,7 +74,7 @@ def main():
             for logical,raw in sorted(asset_files.items()):archive.writestr(logical,raw)
     records=read_completed(output/'results.jsonl')
     started=time.perf_counter()
-    with (output/'results.jsonl').open('a') as stream:
+    with (output/'results.jsonl').open('a',encoding='utf-8') as stream:
         for scenario in scenarios:
             for level,precision in enumerate(precisions):
                 current=deepcopy(scenario)
@@ -87,10 +87,10 @@ def main():
                 records[row['matchId']]=row
                 stream.write(canonical(row)+'\n');stream.flush();os.fsync(stream.fileno())
                 report=compare_levels(records.values(),args.levels)
-                (output/'summary.json').write_text(json.dumps(report,ensure_ascii=False,indent=2))
+                (output/'summary.json').write_text(json.dumps(report,ensure_ascii=False,indent=2),encoding='utf-8')
                 print(json.dumps({'baseMatchId':scenario['matchId'],'level':level,'status':row['status'],'outcome':row['outcome'],'wallSeconds':row['wallSeconds'],'elapsedWallSeconds':time.perf_counter()-started},ensure_ascii=False),flush=True)
     report=compare_levels(records.values(),args.levels)
-    (output/'summary.json').write_text(json.dumps(report,ensure_ascii=False,indent=2))
+    (output/'summary.json').write_text(json.dumps(report,ensure_ascii=False,indent=2),encoding='utf-8')
     print(json.dumps(report,ensure_ascii=False,indent=2))
 
 

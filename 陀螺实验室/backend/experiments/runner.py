@@ -47,7 +47,7 @@ def code_hash():
 def validate_plan(plan):
     """Fail before native setup on misspelled fields, bad types and ranges."""
     canonical(plan)  # Reject NaN/Infinity accepted by Python's permissive decoder.
-    schema=json.loads((APP_ROOT/'experiments/plan.schema.json').read_text())
+    schema=json.loads((APP_ROOT/'experiments/plan.schema.json').read_text(encoding='utf-8'))
     errors=sorted(Draft202012Validator(schema).iter_errors(plan),key=lambda error:str(list(error.absolute_path)))
     if errors:
         error=errors[0]
@@ -347,7 +347,7 @@ def main():
     parser.add_argument('--limit',type=int,default=0)
     parser.add_argument('--retry-errors',action='store_true')
     args=parser.parse_args()
-    plan=json.loads(args.plan.read_text())
+    plan=json.loads(args.plan.read_text(encoding='utf-8'))
     experiment=Experiment(plan,args.public_root,args.plan.resolve().parent)
     scenarios=list(experiment.scenarios())
     if len({item['matchId'] for item in scenarios})!=len(scenarios):
@@ -365,11 +365,11 @@ def main():
     manifest_path=output/'run.json'
     run={'planHash':plan_hash,'engineCodeHash':physics_hash,'engineVersion':mujoco.__version__,'assets':assets,'plan':plan,'effectiveRules':experiment.rules,'energyValidationRule':'sampled-total-energy-growth-v1'}
     if manifest_path.exists():
-        previous=json.loads(manifest_path.read_text())
+        previous=json.loads(manifest_path.read_text(encoding='utf-8'))
         if previous['planHash']!=plan_hash or previous['engineCodeHash']!=physics_hash or previous.get('assets',{}).get('assetHash')!=assets['assetHash']:
             raise ValueError('输出目录的计划/引擎代码/CAD资产不同，请使用新目录，避免混合不可复现记录。')
     else:
-        manifest_path.write_text(json.dumps(run,ensure_ascii=False,indent=2))
+        manifest_path.write_text(json.dumps(run,ensure_ascii=False,indent=2),encoding='utf-8')
         with zipfile.ZipFile(output/'source_snapshot.zip','w',zipfile.ZIP_DEFLATED) as archive:
             for path in sorted((APP_ROOT/'backend').rglob('*.py')):archive.write(path,str(path.relative_to(APP_ROOT)))
             archive.write(APP_ROOT/'requirements-native.txt','requirements-native.txt')
@@ -383,7 +383,7 @@ def main():
             archive.writestr('asset-manifest.json',json.dumps(assets,ensure_ascii=False,indent=2))
     log=output/'results.jsonl'
     records=read_completed(log)
-    with log.open('a') as stream:
+    with log.open('a',encoding='utf-8') as stream:
         for position,scenario in enumerate(scenarios,1):
             existing=records.get(scenario['matchId'])
             if existing and not (args.retry_errors and existing['status']=='error'):
@@ -395,5 +395,5 @@ def main():
             os.fsync(stream.fileno())
             records[row['matchId']]=row
             print(json.dumps({'progress':position,'total':len(scenarios),'matchId':row['matchId'],'status':row['status'],'outcome':row['outcome'],'wallSeconds':row['wallSeconds']},ensure_ascii=False),flush=True)
-            (output/'summary.json').write_text(json.dumps(summary(records.values()),ensure_ascii=False,indent=2))
+            (output/'summary.json').write_text(json.dumps(summary(records.values()),ensure_ascii=False,indent=2),encoding='utf-8')
     print(json.dumps(summary(records.values()),ensure_ascii=False,indent=2))

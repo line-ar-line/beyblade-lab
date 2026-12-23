@@ -1,6 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { assemblyMetrics, deleteCustomPart, meshMassProperties, physicalTop } from '../src/lib/library.ts';
+import { readFileSync } from 'node:fs';
+import { AS3047_PAIR } from '../src/types.ts';
+import { assemblyMetrics, createConfig, installPart, deleteCustomPart, meshMassProperties, physicalTop } from '../src/lib/library.ts';
 
 const close = (actual, expected, epsilon=1e-9) => assert.ok(Math.abs(actual-expected)<=epsilon, `${actual} ≠ ${expected}`);
 const closeVector = (actual, expected, epsilon=1e-9) => expected.forEach((value,index)=>close(actual[index],value,epsilon));
@@ -131,4 +133,37 @@ test('physicalTop projects the fully tilted 3D ring envelope and encloses it in 
   close(Math.min(...xs),-5);close(Math.max(...xs),15);
   close(Math.min(...ys),-9);close(Math.max(...ys),1);
   for(const p of top.hull)assert.ok(Math.hypot(...p)<=top.radius+1e-12,'the broad-phase radius must contain every projected vertex');
+});
+
+
+test('each official ring accepts the same removable pair, independently of print density and visibility', () => {
+  const parts = JSON.parse(readFileSync(new URL('../public/catalog.json', import.meta.url))).parts;
+  const pair = parts.find(p => p.id === AS3047_PAIR);
+  const shells = parts.filter(p => p.originalRingId);
+  const rings = parts.filter(p => p.role === 'ring');
+  const originals = rings.filter(p => !p.originalRingId);
+  assert.ok(originals.some(p => p.id === 'ring-j'));
+  assert.equal(shells.length, originals.length);
+  assert.deepEqual(new Set(shells.map(p => p.originalRingId)), new Set(originals.map(p => p.id)));
+  const pairMass = 2 * Math.PI * (23.5 ** 2 - 15 ** 2) * .00785;
+  for (const shell of shells) {
+    const original = rings.find(p => p.id === shell.originalRingId);
+    const top = createConfig(parts, 'test', original.id);
+    assert.equal(top.selections.weight, '');
+    installPart(top, pair, parts);
+    assert.equal(top.selections.ring, shell.id);
+    top.density = 1.1;
+    top.visible.weight = false;
+    const loaded = assemblyMetrics(top, parts);
+    top.selections.weight = '';
+    const empty = assemblyMetrics(top, parts);
+    close(loaded.massG - empty.massG, pairMass);
+    close(loaded.inertia - empty.inertia, pairMass * (15 ** 2 + 23.5 ** 2) / 2 * 1e-9, 1e-14);
+    close(loaded.heightMm, empty.heightMm);
+    installPart(top, pair, parts);
+    top.massOverridesG = { [pair.id]: 15.8 };
+    close(assemblyMetrics(top, parts).massG - empty.massG, 15.8);
+    installPart(top, original, parts);
+    assert.equal(top.selections.weight, '');
+  }
 });

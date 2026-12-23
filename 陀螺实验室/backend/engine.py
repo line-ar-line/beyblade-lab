@@ -50,10 +50,13 @@ def contact_solref(restitution: float) -> list[float]:
 
 
 class NativeBattle:
-    def __init__(self, specs: list[RigidSpec], launches: list[dict], arena: dict, *, gravity: list[float] | None = None, floor: bool = True, walls: bool = True, adjudicate: bool = True, precision: dict | SimulationPrecision | None = None, diagnostics_level: str = 'none', internal_ring_contact_filter: dict | None = None):
+    def __init__(self, specs: list[RigidSpec], launches: list[dict], arena: dict, *, gravity: list[float] | None = None, floor: bool = True, walls: bool = True, adjudicate: bool = True, precision: dict | SimulationPrecision | None = None, diagnostics_level: str = 'none', internal_ring_contact_filter: dict | None = None, energy_audit: bool = False, unbounded_plane: bool = False):
         self._advance_lock = threading.RLock()
         self._closed = False
         self._internal_ring_filter = None
+        self._energy_audit_collector = None
+        self._energy_audit_schedule = None
+        self._launches = [dict(launch) for launch in launches]
         filter_requested = parse_request(internal_ring_contact_filter)
         if not 1 <= len(specs) <= 4:
             raise ValueError('本机对战支持 1–4 枚陀螺。')
@@ -63,6 +66,7 @@ class NativeBattle:
                 spec.support_vertices,spec.support_adjacency=support_envelope(spec.support_vertices)
         self._support_indices=[None]*len(specs)
         self._support_radii=[float(np.linalg.norm(spec.support_vertices,axis=1).max()) for spec in specs]
+        self._com_radii=[float(np.linalg.norm(spec.com)) for spec in specs]
         self.precision=precision if isinstance(precision,SimulationPrecision) else SimulationPrecision.parse(precision)
         if diagnostics_level not in ('none','contacts','full'):
             raise ValueError('diagnosticsLevel 必须为 none、contacts 或 full。')
@@ -137,7 +141,13 @@ class NativeBattle:
         ground_dimension = '6' if self.arena['rollingFriction'] > 0 else '4' if self.arena['torsionalFriction'] > 0 else '3' if self.arena['friction'] > 0 else '1'
         ground_contact = {'contype':'1', 'conaffinity':'4', 'priority':'2', 'condim':ground_dimension, 'friction':numbers([self.arena['friction'],self.arena['torsionalFriction'],self.arena['rollingFriction']]), 'solref':numbers(contact_solref(0))}
         if floor:
-            if surface == 'bowl' and self.effective_depth > 0:
+            if unbounded_plane:
+                if surface != 'flat' or walls or adjudicate:
+                    raise ValueError('自转测试须使用无围壁的水平面，并关闭出场判定。')
+                # Plane–sphere and plane–cylinder use analytic contacts. The
+                # finite arena disk below is needed for over-the-wall exits.
+                ET.SubElement(world, 'geom', name='spin_floor', type='plane', size='0 0 .01', **ground_contact)
+            elif surface == 'bowl' and self.effective_depth > 0:
                 ET.SubElement(asset, 'hfield', name='bowl', nrow='129', ncol='129', size=numbers([self.arena['radius'], self.arena['radius'], self.effective_depth, .02]))
                 ET.SubElement(world, 'geom', name='bowl_floor', type='hfield', hfield='bowl', **ground_contact)
             else:
@@ -170,6 +180,9 @@ class NativeBattle:
                 ET.SubElement(body, 'geom', **attributes)
                 if geom.get('clip'):
                     self._clips.append((index, geom_index, geom['clip'], np.asarray(geom['pos']), float(geom['size'][0])))
+        if energy_audit:
+            sensor = ET.SubElement(xml, 'sensor')
+            ET.SubElement(sensor, 'user', name='energy_audit_power', dim='1', needstage='acc')
         with compile_guard():
             self.model = mujoco.MjModel.from_xml_string(ET.tostring(xml, encoding='unicode'))
         self.data = mujoco.MjData(self.model)
@@ -189,6 +202,11 @@ class NativeBattle:
             xx, yy = np.meshgrid(axis, axis)
             self.model.hfield_data[:] = np.minimum(xx * xx + yy * yy, 1).reshape(-1)
         self.body_ids = [mujoco.mj_name2id(self.model, mujoco.mjtObj.mjOBJ_BODY, f'top_{i}') for i in range(len(specs))]
+        self._dof_addresses = [int(self.model.jnt_dofadr[self.model.body_jntadr[body]]) for body in self.body_ids]
+        self._qpos_addresses = [int(self.model.jnt_qposadr[self.model.body_jntadr[body]]) for body in self.body_ids]
+        # Three-dimensional native algebra avoids NumPy's general axis/broadcast
+        # dispatch in the per-batch loop without changing its arithmetic.
+        self._cross_scratch = np.empty(3)
         self._body_to_top = {body: index for index, body in enumerate(self.body_ids)}
         self._clip_ids = [(self.body_ids[index], mujoco.mj_name2id(self.model, mujoco.mjtObj.mjOBJ_GEOM, f'top_{index}_geom_{geom_index}'), clip, center, radius) for index, geom_index, clip, center, radius in self._clips]
         self._backup_ids = {self.body_ids[index]: [mujoco.mj_name2id(self.model, mujoco.mjtObj.mjOBJ_GEOM, f'top_{index}_geom_{geom_index}') for geom_index, geom in enumerate(spec.geoms) if geom.get('analyticBackup')] for index, spec in enumerate(specs)}
@@ -289,8 +307,7 @@ class NativeBattle:
                 self.model.geom_conaffinity[backup] = 10 if enabled else 11
 
     def _update_air_damping(self):
-        for index,body in enumerate(self.body_ids):
-            dof=self.model.jnt_dofadr[self.model.body_jntadr[body]]
+        for index,dof in enumerate(self._dof_addresses):
             self.model.dof_damping[dof+3:dof+6]=self.air_drags[index].damping(self.data.qvel[dof+3:dof+6],self.specs[index].inertia)
 
     def advance(self, seconds: float) -> dict:
@@ -315,18 +332,18 @@ class NativeBattle:
         while self._budget > 1e-12:
             fastest=0.
             translation=0.
-            for index,body in enumerate(self.body_ids):
-                dof=self.model.jnt_dofadr[self.model.body_jntadr[body]]
+            for index,dof in enumerate(self._dof_addresses):
                 local_omega=self.data.qvel[dof+3:dof+6]
                 fastest=max(fastest,float(np.linalg.norm(local_omega)))
                 # Conservative bound for COM speed from origin velocity and
                 # offset rotation; no stale rendered transforms are involved.
-                translation=max(translation,float(np.linalg.norm(self.data.qvel[dof:dof+3])+np.linalg.norm(np.cross(local_omega,self.specs[index].com))))
+                mujoco.mju_cross(self._cross_scratch,local_omega,self.specs[index].com)
+                translation=max(translation,float(np.linalg.norm(self.data.qvel[dof:dof+3])+np.linalg.norm(self._cross_scratch)))
             dt=min(self.precision.base_timestep,self.precision.max_angle/max(fastest,1.),self.precision.contact_scale_mm*.0005/max(translation,1e-9))
             count = min(8, int((self._budget + 1e-12) / dt))
             if self.precision.preset=='study':
                 count=min(count,1)
-            if self.adjudicate and any(np.linalg.norm(self._world_com(index)[:2]) > self.arena['radius'] - .02 for index in range(len(self.specs))):
+            if self.adjudicate and self._near_rim():
                 count = min(count, 1)
             if count == 0:
                 break
@@ -339,7 +356,14 @@ class NativeBattle:
             kinetic_before=self._kinetic_components() if self.diagnostics_level!='none' and self._first_impact is None and len(self.specs)>1 else None
             if self._internal_ring_filter is not None:
                 self._internal_ring_filter.ensure_owned()
-            mujoco.mj_step(self.model, self.data, nstep=count)
+            if self._energy_audit_collector is not None:
+                self._energy_audit_collector.begin_batch(dt, count)
+            if self._energy_audit_schedule is not None:
+                self._energy_audit_schedule.run_batch(self, dt, count)
+            else:
+                mujoco.mj_step(self.model, self.data, nstep=count)
+            if self._energy_audit_collector is not None:
+                self._energy_audit_collector.end_batch(self)
             if self._internal_ring_filter is not None:
                 # An unrelated library can replace a process-global callback
                 # without our lock. Never publish that native batch as valid.
@@ -360,6 +384,18 @@ class NativeBattle:
         self.last_advanced = float(self.data.time) - before
         return self.snapshot()
 
+    def _near_rim(self) -> bool:
+        limit = self.arena['radius'] - .02
+        for index,address in enumerate(self._qpos_addresses):
+            origin = self.data.qpos[address:address+3]
+            # The rotated COM offset cannot exceed its rotation-invariant
+            # length. Central bodies need no quaternion transform here.
+            if math.hypot(origin[0],origin[1])+self._com_radii[index] <= limit:
+                continue
+            if np.linalg.norm(self._world_com(index)[:2]) > limit:
+                return True
+        return False
+
     def _world_com(self, index: int) -> np.ndarray:
         body = self.body_ids[index]
         joint = self.model.body_jntadr[body]
@@ -374,8 +410,8 @@ class NativeBattle:
         limit = self.arena['radius'] + WALL_THICKNESS + RING_OUT_TOLERANCE
         losers = []
         for index, spec in enumerate(self.specs):
-            distance = float(np.linalg.norm(self._world_com(index)[:2]))
             if not self._ring_out_walls:
+                distance = float(np.linalg.norm(self._world_com(index)[:2]))
                 if distance > limit:
                     losers.append(index)
                 continue
@@ -385,6 +421,7 @@ class NativeBattle:
             if np.linalg.norm(origin[:2]) + self._support_radii[index] < self.arena['radius']:
                 self._ring_out_over_wall[index] = False
                 continue
+            distance = float(np.linalg.norm(self._world_com(index)[:2]))
             rotation = np.empty(9)
             mujoco.mju_quat2Mat(rotation, self.data.qpos[address + 3:address + 7])
             world = spec.support_vertices @ rotation.reshape(3, 3).T + origin
@@ -537,7 +574,9 @@ class NativeBattle:
             world_omega=np.empty(3);offset=np.empty(3)
             mujoco.mju_rotVecQuat(world_omega,omega,self.data.qpos[address+3:address+7])
             mujoco.mju_rotVecQuat(offset,self.specs[index].com,self.data.qpos[address+3:address+7])
-            velocity=self.data.qvel[dof:dof+3]+np.cross(world_omega,offset)
+            cross=np.empty(3)
+            mujoco.mju_cross(cross,world_omega,offset)
+            velocity=self.data.qvel[dof:dof+3]+cross
             result.append({'rotationEnergyJ':float(.5*omega@self.specs[index].inertia@omega),'translationEnergyJ':float(.5*self.specs[index].mass*np.dot(velocity,velocity))})
         return result
 

@@ -35,6 +35,8 @@ V2_FAMILY = f"{PROCESS}/光顺主体设计V2_20261124"
 AD_FAMILY = f"{PROCESS}/战斗陀螺_part2战斗环方案"
 EG_FAMILY = f"{PROCESS}/战斗环_立体设计V2"
 HI_FAMILY = f"{PROCESS}/战斗环_概念设计V3"
+J_FAMILY = f"{PROCESS}/战斗环_J三翼抬升"
+WASHER_FAMILY = f"{PROCESS}/初版圆环上嵌钢片"
 GALE1_FAMILY = f"{PROCESS}/战斗环_烈风天翼S"
 GALE2_FAMILY = f"{PROCESS}/战斗环_烈风天翼S_翘翼修订V2"
 GALE3_FAMILY = f"{PROCESS}/战斗环_烈风天翼S_双轮评估V3"
@@ -42,6 +44,23 @@ GALE3_FAMILY = f"{PROCESS}/战斗环_烈风天翼S_双轮评估V3"
 BASE_P1 = "STEP零件库/part1/打印适配基准/part1_参数化基准.step"
 BASE_P2 = "STEP零件库/part2_战斗环/打印适配基准/part2_参数化基准.step"
 BASE_P4 = "STEP零件库/part4/打印适配基准/part4_参数化基准.step"
+RING_LIBRARY = "STEP零件库/part2_战斗环"
+WASHER_INPUTS = (
+    f"{WASHER_FAMILY}/build.py", BASE_P1, BASE_P2,
+    "STEP零件库/part5/打印适配基准/part5_参数化基准.step",
+    "STEP零件库/part6/打印适配基准/part6_参数化基准.step",
+    f"{RING_LIBRARY}/A-D_基础轮廓/A_三翼突击.step",
+    f"{RING_LIBRARY}/A-D_基础轮廓/B_四锤破阵.step",
+    f"{RING_LIBRARY}/A-D_基础轮廓/C_六齿旋锋.step",
+    f"{RING_LIBRARY}/A-D_基础轮廓/D_双翼重击.step",
+    f"{RING_LIBRARY}/E-G_立体翼面/E_龙脊三翼.step",
+    f"{RING_LIBRARY}/E-G_立体翼面/F_涡轮六翼.step",
+    f"{RING_LIBRARY}/E-G_立体翼面/G_双层四爪.step",
+    f"{RING_LIBRARY}/H-I_整体结构/H_双螺旋交织环.step",
+    f"{RING_LIBRARY}/H-I_整体结构/I_三向折面装甲环.step",
+    f"{RING_LIBRARY}/J_定向抬升/J_三翼抬升环.step",
+    f"{RING_LIBRARY}/烈风天翼S/烈风天翼S_V3_最终版.step",
+)
 RING_SEED = f"{BASE_FAMILY}/STEP/part_02_rebuilt.step"
 GALE1_SCRIPT = f"{GALE1_FAMILY}/scripts/build_gale.py"
 GALE1_STEP = f"{GALE1_FAMILY}/STEP/part2_gale_wing_s.step"
@@ -102,6 +121,14 @@ FAMILIES = {
         (RING_SEED,), ("--ids", "H,I"), (HI_FAMILY,),
         ("cadquery", "numpy", "trimesh", "scipy"),
     ),
+    "ring-j": Family(
+        "J 三翼抬升环原版", f"{J_FAMILY}/design.py",
+        (BASE_P2, f"{WASHER_FAMILY}/build.py"), modules=("cadquery", "numpy", "PIL"),
+    ),
+    "as3047": Family(
+        "12 款双片槽战斗环与一组 SKF AS3047 双片配重",
+        f"{WASHER_FAMILY}/as3047.py", WASHER_INPUTS, modules=("cadquery", "numpy", "PIL"),
+    ),
     "gale-v1": Family(
         "烈风天翼 S · V1（1 件）", GALE1_SCRIPT,
         (RING_SEED,), output_folders=(GALE1_FAMILY,),
@@ -128,7 +155,7 @@ FAMILIES = {
 
 
 def list_families() -> None:
-    print("可重新建模的家族（总计覆盖当前 35 件；每次只运行选定家族）：")
+    print("可重新建模的家族（每次运行一个家族）")
     for name, family in FAMILIES.items():
         print(f"  {name:<19} {family.label}")
     print("\n运行示例：python 建模工具.py --family smooth-v2")

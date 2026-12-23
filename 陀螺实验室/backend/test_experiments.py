@@ -26,7 +26,7 @@ class SampleExperiment(Experiment):
 
 
 def fixture():
-    plan=json.loads((Path(__file__).resolve().parents[1]/'experiments/plans/user-baseline-pilot.json').read_text())
+    plan=json.loads((Path(__file__).resolve().parents[1]/'experiments/plans/user-baseline-pilot.json').read_text(encoding='utf-8'))
     items=list(plan['assemblies'].values())
     plan['assemblies']={'a':items[0],'b':items[1]}
     plan['pairings']=[{'a':'a','b':'b','pool':'pilot'}]

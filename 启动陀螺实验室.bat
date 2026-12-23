@@ -7,15 +7,15 @@ where py >nul 2>&1
 if not errorlevel 1 (
   py -3.12 -c "import sys; raise SystemExit(sys.version_info.__lt__((3,12)))" >nul 2>&1
   if not errorlevel 1 goto run_py312
-  py -3 -c "import sys; raise SystemExit(sys.version_info.__lt__((3,12)))" >nul 2>&1
+  py -3 -c "import sys; raise SystemExit(sys.version_info.__lt__((3,9)))" >nul 2>&1
   if not errorlevel 1 goto run_py
 )
 where python >nul 2>&1
 if not errorlevel 1 (
-  python -c "import sys; raise SystemExit(sys.version_info.__lt__((3,12)))" >nul 2>&1
+  python -c "import sys; raise SystemExit(sys.version_info.__lt__((3,9)))" >nul 2>&1
   if not errorlevel 1 goto run_python
 )
-echo 请先安装 Python 3.12 或以上，并启用 Python Launcher 或加入 PATH。
+echo 请先安装 Python 3.9 或以上，并启用 Python Launcher 或加入 PATH。
 pause
 exit /b 1
 

@@ -159,7 +159,7 @@ def main():
     parser.add_argument('--minimum-outer-radius-mm',type=float)
     parser.add_argument('--output',type=Path,required=True)
     args=parser.parse_args()
-    mesh=json.loads(args.mesh.read_text())
+    mesh=json.loads(args.mesh.read_text(encoding='utf-8'))
     vertices=np.asarray(mesh['positions'],dtype=float).reshape(-1,3)
     faces=np.asarray(mesh['indices'],dtype=np.int32).reshape(-1,3)
     pieces,report=decompose(vertices,faces,CollisionOptions.parse({'method':'coacd','quality':args.quality}))
@@ -168,7 +168,7 @@ def main():
     if args.surface_samples:
         result['exposedSurface']=exposed_surface_audit(vertices,faces,pieces,samples=args.surface_samples,seed=args.seed+1,minimum_outer_radius_mm=args.minimum_outer_radius_mm)
     args.output.parent.mkdir(parents=True,exist_ok=True)
-    args.output.write_text(json.dumps(result,ensure_ascii=False,indent=2))
+    args.output.write_text(json.dumps(result,ensure_ascii=False,indent=2),encoding='utf-8')
     print(json.dumps(result,ensure_ascii=False,indent=2))
 
 

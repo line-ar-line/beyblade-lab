@@ -60,9 +60,9 @@ def prepare(public_root,profiles_root,output_root,identifiers,canonical_center=N
     if canonical:
         shared=output_root/'meshes/cad-loft-v4/shared';shared.mkdir(parents=True)
         (shared/'center-r24.json').write_bytes(canonical[3]);(shared/'center-cad-equivalence.json').write_bytes(equivalence_raw)
-    (output_root/'catalog.json').write_text(json.dumps(catalog,ensure_ascii=False,separators=(',',':')))
+    (output_root/'catalog.json').write_text(json.dumps(catalog,ensure_ascii=False,separators=(',',':')),encoding='utf-8')
     result={'publicRoot':str(output_root),'rings':identifiers,'catalogParts':len(parts),'canonicalCenterPartId':canonical_center,'sourceCatalogSha256':sha((public_root/'catalog.json').read_bytes()),'catalogSha256':sha((output_root/'catalog.json').read_bytes()),'note':'Isolated copy; original public catalog and original STEP/meshes are untouched. Only descriptors with independently accepted same-STEP exterior error are registered. An optional common collision center requires exact same-version CAD equivalence; all masses and inertias still use each own source CAD.'}
-    (output_root/'loft-library.json').write_text(json.dumps(result,ensure_ascii=False,indent=2))
+    (output_root/'loft-library.json').write_text(json.dumps(result,ensure_ascii=False,indent=2),encoding='utf-8')
     return result
 
 

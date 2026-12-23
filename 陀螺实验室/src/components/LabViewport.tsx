@@ -12,6 +12,7 @@ const LabViewport = forwardRef<ViewportHandle, LabViewportProps>(function LabVie
     fit: () => scene.current?.fit(),
     setView: view => scene.current?.setView(view),
     screenshot: () => scene.current?.screenshot(),
+    analyzeEnergy: (query, options) => scene.current ? scene.current.analyzeEnergy(query, options) : Promise.reject(new Error('三维视口尚未就绪。')),
   }), []);
   useLayoutEffect(() => {
     if (!host.current) return;

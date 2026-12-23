@@ -5,11 +5,11 @@ import vm from 'node:vm';
 import ts from 'typescript';
 import { restoreAirDrag } from '../src/lib/air-drag.ts';
 import { hasCadLoftProfile, restoreContactFidelity, restoreInternalRingContactFilter } from '../src/lib/contact-fidelity.ts';
-import { ROLES } from '../src/types.ts';
+import { AS3047_PAIR, ROLES } from '../src/types.ts';
 
 const source = readFileSync(new URL('../src/App.tsx', import.meta.url), 'utf8');
 const ast = ts.createSourceFile('App.tsx', source, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
-const topNames = new Set(['finite', 'clamp', 'clone', 'STORAGE_VERSION', 'DEFAULT_ARENA', 'isWithdrawnPart', 'hasWithdrawnSelections', 'migrateWithdrawnContactSettings', 'restoreConfig', 'normalizeContactParameters', 'restoreArena', 'restoreLaunches', 'storedArena']);
+const topNames = new Set(['finite', 'clamp', 'clone', 'STORAGE_VERSION', 'DEFAULT_ARENA', 'isWithdrawnPart', 'hasWithdrawnSelections', 'ringReplacement', 'ringMigrationNotice', 'migrateWithdrawnContactSettings', 'restoreConfig', 'normalizeContactParameters', 'restoreArena', 'restoreLaunches', 'storedArena']);
 const pick = (nodes, names) => nodes.filter(node => ts.isFunctionDeclaration(node) ? names.has(node.name?.text) :
   ts.isVariableStatement(node) && node.declarationList.declarations.some(decl => names.has(decl.name.getText(ast))));
 const app = ast.statements.find(node => ts.isFunctionDeclaration(node) && node.name?.text === 'App');
@@ -18,16 +18,16 @@ const executable = ts.transpileModule(declarations + '\nglobalThis.handlers = { 
   compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.None },
 }).outputText;
 const arena = { radius: .33, bowlDepth: .025, wallHeight: .12, surface: 'bowl', friction: .1, collisionFriction: .18, torsionalFriction: .00003, rollingFriction: .00001, restitution: .6, spinDrag: .035 };
-const parts = ROLES.map(({ id }) => ({ id: `${id}-test`, role: id, defaultTransform: { position: [0, 0, 0], rotation: [0, 0, 0] } }));
-const config = { name: '测试装配', selections: Object.fromEntries(parts.map(part => [part.role, part.id])),
-  transforms: Object.fromEntries(parts.map(part => [part.role, structuredClone(part.defaultTransform)])),
-  visible: Object.fromEntries(parts.map(part => [part.role, true])), density: 1.24 };
+const parts = ROLES.filter(role => role.id !== 'weight').map(({ id }) => ({ id: `${id}-test`, role: id, defaultTransform: { position: [0, 0, 0], rotation: [0, 0, 0] } }));
+const config = { name: '测试装配', selections: { ...Object.fromEntries(parts.map(part => [part.role, part.id])), weight: '' },
+  transforms: { ...Object.fromEntries(parts.map(part => [part.role, structuredClone(part.defaultTransform)])), weight: structuredClone(parts.find(part => part.role === 'ring').defaultTransform) },
+  visible: Object.fromEntries(ROLES.map(({ id }) => [id, true])), density: 1.24 };
 const launches = [0, 1].map(index => ({ rpm: 5000, direction: index ? -1 : 1, speed: .2, angle: 0, x: 0, y: 0, tilt: 2, tiltAzimuth: 0, nutation: 0, heightMm: 0 }));
 
 function harness(contactFidelity = 'verified', filterInternalRingFaces = false) {
   let blob;
   const updates = {}, errors = [];
-  const context = { Error, structuredClone, Blob, ROLES, restoreAirDrag, hasCadLoftProfile, restoreContactFidelity, restoreInternalRingContactFilter,
+  const context = { Error, structuredClone, Blob, AS3047_PAIR, ROLES, restoreAirDrag, hasCadLoftProfile, restoreContactFidelity, restoreInternalRingContactFilter,
     configs: [structuredClone(config), structuredClone(config)], parts, arena: structuredClone(arena), launches: structuredClone(launches), experiment: 'spin', contactFidelity, filterInternalRingFaces,
     setConfigs: value => { updates.configs = value; }, setArena: value => { updates.arena = value; },
     setLaunches: value => { updates.launches = value; }, setExperiment: value => { updates.experiment = value; },
@@ -146,4 +146,29 @@ test('contact migration ignores inactive B and unrelated slot replacements and p
   const supported = parts.map(part => part.role === 'ring' ? { ...part, nativeOuterLoftProfile: descriptor } : part);
   assert.equal(h.migrateWithdrawnContactSettings(saved, restored, supported, 'battle', 'verified', true).migrated, false);
   assert.equal(h.migrateWithdrawnContactSettings(saved, restored, parts, 'battle', 'fast', false).migrated, false);
+});
+
+
+test('old five-slot configs and the former AS3047 assembly restore without duplicating the insert', () => {
+  const h = harness();
+  const catalog = JSON.parse(readFileSync(new URL('../public/catalog.json', import.meta.url))).parts;
+  const old = structuredClone(config);
+  old.selections = { body: 'p1-baseline', ring: 'p2-as3047', cap: 'p3-baseline', tip: 'p4-tip-small-ball', lock: 'p5-baseline' };
+  delete old.transforms.weight;
+  delete old.visible.weight;
+  old.transforms.ring.position = [0, 0, 11.8];
+  const loaded = h.restoreConfig(old, config, catalog, true);
+  assert.equal(loaded.selections.ring, 'p2-as3047-grooved');
+  assert.equal(loaded.selections.weight, AS3047_PAIR);
+  assert.deepEqual(loaded.transforms.weight, old.transforms.ring);
+  const restored = h.restoreConfig(JSON.parse(JSON.stringify(loaded)), config, catalog, true);
+  assert.deepEqual(restored.selections, loaded.selections);
+  old.selections.ring = 'p2-as3047-grooved';
+  assert.equal(h.restoreConfig(old, loaded, catalog, true).selections.weight, '');
+  old.selections.ring = 'p2-baseline';
+  old.selections.weight = AS3047_PAIR;
+  assert.throws(() => h.restoreConfig(old, config, catalog, true), /双片槽/);
+  old.selections.ring = 'p2-w4';
+  delete old.selections.weight;
+  assert.equal(h.restoreConfig(old, loaded, catalog, true).selections.ring, 'p2-baseline');
 });

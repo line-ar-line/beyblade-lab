@@ -1,4 +1,5 @@
-export type Role = 'body' | 'ring' | 'cap' | 'tip' | 'lock';
+export type Role = 'body' | 'ring' | 'cap' | 'tip' | 'lock' | 'weight';
+export const AS3047_PAIR = 'skf-as3047-pair';
 export type Vec3 = [number, number, number];
 export type Vec2 = [number, number];
 export interface Transform { position: Vec3; rotation: Vec3 }
@@ -17,9 +18,15 @@ export interface PartDefinition {
   radiusMm: number; hull: Vec2[]; color: string; defaultTransform: Transform;
   previewUrl?: string; custom?: boolean; inertiaTensorMm5?: number[][];
   bounds?: [Vec3, Vec3]; geometryEstimated?: boolean; geometryNote?: string;
+  originalRingId?: string;
+  densityGcm3?: number;
   tipContact?: TipContact;
 }
-export interface MeshData { positions: number[]; indices: number[]; normals?: number[] }
+export interface MeshData {
+  positions: number[]; indices: number[]; normals?: number[];
+  layers?: { vertexStart: number; vertexCount: number; indexStart: number; indexCount: number }[];
+  colorBands?: { start: number; count: number; color: string }[];
+}
 export interface Catalog { parts: PartDefinition[]; assemblyNote: string; units: string }
 export interface AssemblyConfig {
   name: string; selections: Record<Role, string>; transforms: Record<Role, Transform>;
@@ -57,6 +64,7 @@ export interface BattleResult {
   reason: 'ring-out'; time: number; loserIndices: number[]; message: string;
 }
 export interface BattleSnapshot {
+  energyAudit?: import('./lib/energy-audit').EnergyAuditAvailability;
   time: number; bodies: BattleBody[]; collisions: number; energy: number;
   events: {time: number; text: string}[];
   stats?: { engine: string; dt: number; steps: number; computeMs?: number; rtf?: number; ringOutRule?: string;
@@ -80,6 +88,7 @@ export const ROLES: { id: Role; label: string; subtitle: string; color: string }
   {id:'cap',label:'锁轴 / 顶盖',subtitle:'part3',color:'#8fa9c9'},
   {id:'lock',label:'上侧配合件',subtitle:'part5 / part6',color:'#b7c6d6'},
   {id:'ring',label:'战斗环',subtitle:'part2',color:'#f2a85a'},
+  {id:'weight',label:'配重钢片',subtitle:'SKF AS3047',color:'#c2cdd9'},
   {id:'body',label:'中心主体',subtitle:'part1',color:'#83aaa7'},
   {id:'tip',label:'底座 / 一体陀尖',subtitle:'part4',color:'#8798bb'},
 ];

@@ -32,8 +32,13 @@ APP = Path(__file__).resolve().parents[1]
 PROJECT = APP.parent
 LIBRARY = PROJECT / "STEP零件库"
 PROCESS = PROJECT / "过程资料"
+AS3047 = PROCESS / "初版圆环上嵌钢片/AS3047"
+AS3047_PARTS = json.loads((AS3047 / "parts.json").read_text(encoding="utf-8"))
+RING_VARIANTS = [f"ring-{c}" for c in "abcdefghij"] + ["ring-gale-final"]
+ORIGINAL_RINGS = {"p2-baseline", *RING_VARIANTS}
+ACTIVE_RINGS = ORIGINAL_RINGS | {spec["id"] for spec in AS3047_PARTS.values() if "originalId" in spec}
 PUBLIC = APP / "public"
-LIBRARY_POLICY = json.loads((APP / "library-policy.json").read_text())
+LIBRARY_POLICY = json.loads((APP / "library-policy.json").read_text(encoding="utf-8"))
 RETIRED_ID = re.compile(LIBRARY_POLICY["retiredIdPattern"])
 RESEARCH_REGISTRY = PROCESS / "研究候选发布20261123/registration.json"
 TESSELLATION_MM = 0.035
@@ -47,7 +52,7 @@ ROLES = {1: "body", 2: "ring", 3: "cap", 4: "tip", 5: "lock", 6: "lock"}
 PART_NAMES = {1: "中心主体", 2: "初版圆形战斗环", 3: "锁轴 / 顶盖", 4: "底座 / 卡臂（无陀尖）",
               5: "上侧配合件", 6: "上侧配合件 · 镜像方向"}
 COLORS = {"body": "#83aaa7", "ring": "#f2a85a", "cap": "#8fa9c9",
-          "tip": "#8798bb", "lock": "#b7c6d6"}
+          "tip": "#8798bb", "lock": "#b7c6d6", "weight": "#c2cdd9"}
 TRANSFORMS = {
     "body": {"position": [0, 0, 0], "rotation": [0, 0, 0]},
     "ring": {"position": [0, 0, 11.8], "rotation": [0, 0, 0]},
@@ -55,6 +60,7 @@ TRANSFORMS = {
     "cap": {"position": [0, 0, 23.9], "rotation": [180, 0, 90]},
     "tip": {"position": [0, 0, -6], "rotation": [0, 0, 0]},
 }
+TRANSFORMS["weight"] = TRANSFORMS["ring"]
 ASSEMBLY_NOTE = (
     "同轴几何推导预览，毫米/角度制。part5、part6二选一；part3默认翻转180°并转90°，"
     "为插入对齐姿态，锁定角尚待确认。底锥卡臂与主体约0.902 mm³局部干涉，可调整姿态；"
@@ -72,11 +78,11 @@ def write_json(path: Path, value: object) -> None:
 
 
 def research_registry() -> dict:
-    return json.loads(RESEARCH_REGISTRY.read_text()) if RESEARCH_REGISTRY.exists() else {}
+    return json.loads(RESEARCH_REGISTRY.read_text(encoding="utf-8")) if RESEARCH_REGISTRY.exists() else {}
 
 
 def registered_research(path: Path) -> dict | None:
-    return research_registry().get("partsByStep", {}).get(str(path.relative_to(PROJECT)))
+    return research_registry().get("partsByStep", {}).get(path.relative_to(PROJECT).as_posix())
 
 
 def copy_registered_assets(entries: list[dict]) -> None:
@@ -92,16 +98,35 @@ def copy_registered_assets(entries: list[dict]) -> None:
         assert digest(destination) == entry["sha256"]
 
 
+def as3047_definition(path: Path) -> tuple[dict, Path, None]:
+    spec = AS3047_PARTS[path.name]
+    ident = spec["id"]
+    if "originalId" in spec:
+        base, _, _ = definition(LIBRARY / spec["originalPath"])
+        assert base["role"] == "ring" and base["id"] == spec["originalId"]
+        label = {"p2-baseline": "初版圆环", "ring-gale-final": "烈风天翼 S"}.get(base["id"], base["name"])
+        row = {"id": ident, "code": base["code"] + " · AS3047", "name": label + " · 双片槽",
+               "family": "SKF AS3047 × 2", "originalRingId": base["id"],
+               "role": "ring", "partNumber": 2, "historical": False}
+    else:
+        row = {"id": ident, "code": "AS3047 × 2", "name": "SKF AS3047 钢片 × 2",
+               "role": "weight", "partNumber": 2, "family": "战斗环配重 · 30 × 47 × 1 mm",
+               "historical": False, "densityGcm3": 7.85}
+    return row, AS3047 / f"{ident}.webp", None
+
+
 def definition(path: Path) -> tuple[dict, Path, tuple | None]:
     registered = registered_research(path)
     if registered is not None:
         return registered["definition"].copy(), PROJECT / registered["thumbnailSource"], None
     name = path.stem
+    if path.parent.name == "AS3047双片槽":
+        return as3047_definition(path)
     if path.parent.name in ["一体陀尖", "外形方案", "光顺曲面V2"]:
         category = "tips" if path.parent.name == "一体陀尖" else "bodies"
         design = PROCESS / ("光顺主体设计V2_20261124" if path.parent.name == "光顺曲面V2" else "主体与陀尖设计V1")
-        manifest = json.loads((design / f"validation/{category}.json").read_text())
-        source = str(path.relative_to(PROJECT))
+        manifest = json.loads((design / f"validation/{category}.json").read_text(encoding="utf-8"))
+        source = path.relative_to(PROJECT).as_posix()
         item = next(row for row in manifest["parts"] if row["step"] == source)
         row = {key: item[key] for key in ["id", "name", "code", "role", "partNumber", "historical", "family"]}
         if "tipContact" in item:
@@ -123,6 +148,10 @@ def definition(path: Path) -> tuple[dict, Path, tuple | None]:
                "family": "CadQuery 独立重建（历史）" if historical else "打印适配基准"}
         thumbnail = PROJECT / f"建模资源/基准缩略图/part_{number:02d}.webp"
         return row, thumbnail, None
+    if name == "J_三翼抬升环":
+        return {"id": "ring-j", "name": "J · 三翼抬升环（俯视顺时针）",
+                "code": "J", "role": "ring", "partNumber": 2, "historical": False,
+                "family": "定向抬升"}, PROCESS / "战斗环_J三翼抬升/ring-j.webp", None
     if name[0] in "ABCDEFGHI" and name[1] == "_":
         letter = name[0]
         folder = ("战斗陀螺_part2战斗环方案" if letter <= "D" else
@@ -192,12 +221,28 @@ PROPERTY_METHOD = (
 )
 
 
+def checked_solids(shape: cq.Shape, row: dict) -> list[cq.Solid]:
+    solids = shape.Solids()
+    assert shape.isValid(), row["id"]
+    if row["role"] != "weight":
+        assert len(solids) == 1, row["id"]
+        return solids
+    solids.sort(key=lambda solid: solid.BoundingBox().zmin)
+    assert len(solids) == 2, row["id"]
+    for index, washer in enumerate(solids):
+        assert abs(washer.BoundingBox().zmin - (3.6 + index)) < 1.e-6
+        assert np.allclose(exact_bounds(washer), [47, 47, 1], rtol=0, atol=1.e-6)
+        assert abs(washer.Volume() - math.pi / 4 * (47**2 - 30**2)) < 1.e-5
+        assert math.hypot(washer.Center().x, washer.Center().y) < 1.e-6
+    return solids
+
+
 def refresh_properties(selected: set[str] | None, audit_dir: Path) -> None:
     """Refresh CAD integrals while keeping all serialized geometry unchanged."""
     catalog_path = PUBLIC / "catalog.json"
     validation_path = PUBLIC / "assembly-validation.json"
-    catalog = json.loads(catalog_path.read_text())
-    validation = json.loads(validation_path.read_text())
+    catalog = json.loads(catalog_path.read_text(encoding="utf-8"))
+    validation = json.loads(validation_path.read_text(encoding="utf-8"))
     sources = {row["id"]: PROJECT / row["source"] for row in validation["parts"]}
     ids = {row["id"] for row in catalog["parts"]}
     if selected is not None:
@@ -207,7 +252,7 @@ def refresh_properties(selected: set[str] | None, audit_dir: Path) -> None:
     (audit_dir / "assembly-validation-before-properties-only.json").write_bytes(validation_path.read_bytes())
     assets = [path for folder in ["models", "meshes", "thumbs"]
               for path in (PUBLIC / folder).rglob("*") if path.is_file()]
-    before_hashes = {str(path.relative_to(PUBLIC)): digest(path) for path in assets}
+    before_hashes = {path.relative_to(PUBLIC).as_posix(): digest(path) for path in assets}
     before_sources = {ident: digest(path) for ident, path in sources.items()}
     fields = ["volumeMm3", "centerOfMass", "inertiaZMm5", "inertiaTensorMm5"]
     changes = []
@@ -215,7 +260,7 @@ def refresh_properties(selected: set[str] | None, audit_dir: Path) -> None:
         if selected is not None and row["id"] not in selected:
             continue
         shape = cq.importers.importStep(str(sources[row["id"]])).val()
-        assert shape.isValid() and len(shape.Solids()) == 1, row["id"]
+        checked_solids(shape, row)
         old = {field: row[field] for field in fields}
         volume, centre, tensor = central_properties(shape, row.get("propertyIntegration"))
         new = {"volumeMm3": volume, "centerOfMass": centre,
@@ -235,7 +280,7 @@ def refresh_properties(selected: set[str] | None, audit_dir: Path) -> None:
     validation["geometryMethods"]["volumeCOMInertia"] = PROPERTY_METHOD
     write_json(catalog_path, catalog)
     write_json(validation_path, validation)
-    after_hashes = {str(path.relative_to(PUBLIC)): digest(path) for path in assets}
+    after_hashes = {path.relative_to(PUBLIC).as_posix(): digest(path) for path in assets}
     assert before_hashes == after_hashes, "Properties-only export changed a geometry/thumbnail asset"
     assert before_sources == {ident: digest(path) for ident, path in sources.items()}, "Source STEP changed"
     report = {"method": PROPERTY_METHOD, "parts": changes,
@@ -379,6 +424,24 @@ def thumbnail(source: Path, destination: Path, crop: tuple | None) -> None:
         image.save(destination, format="WEBP", quality=88, method=6)
 
 
+def washer_mesh(solids: list[cq.Solid]):
+    # Keep the STEP layers separately addressable during exploded inspection.
+    data = {"positions": [], "normals": [], "indices": [], "layers": []}
+    volume = 0.
+    for solid in solids:
+        mesh, vertices, check = mesh_data(solid)
+        start = len(data["positions"]) // 3
+        data["layers"].append({"vertexStart": start, "vertexCount": len(vertices),
+                               "indexStart": len(data["indices"]), "indexCount": len(mesh["indices"])})
+        data["positions"].extend(mesh["positions"])
+        data["normals"].extend(mesh["normals"])
+        data["indices"].extend(i + start for i in mesh["indices"])
+        volume += check["tessellatedVolumeMm3"]
+    vertices = np.asarray(data["positions"]).reshape(-1, 3)
+    return data, vertices, {"vertices": len(vertices), "triangles": len(data["indices"]) // 3,
+                            "triangulationSource": "OCCT per washer", "tessellatedVolumeMm3": volume}
+
+
 def placed(shape: cq.Shape, transform: dict) -> cq.Shape:
     result = shape
     # CQ operations reproduce the assembly convention explicitly in XYZ order.
@@ -480,29 +543,33 @@ def main() -> None:
     previous_validation = None
     if selected:
         assert (PUBLIC / "catalog.json").exists(), "Incremental export requires an existing catalog"
-        rows = [row for row in json.loads((PUBLIC / "catalog.json").read_text())["parts"]
-                if row["id"] not in selected and not RETIRED_ID.match(row["id"])]
-        previous_validation = json.loads((PUBLIC / "assembly-validation.json").read_text())
+        rows = [row for row in json.loads((PUBLIC / "catalog.json").read_text(encoding="utf-8"))["parts"]
+                if row["id"] not in selected and not RETIRED_ID.match(row["id"])
+                and (row["role"] != "ring" or row["id"] in ACTIVE_RINGS)]
+        previous_validation = json.loads((PUBLIC / "assembly-validation.json").read_text(encoding="utf-8"))
         retained_ids = {row["id"] for row in rows}
         checks = [row for row in previous_validation["parts"]
                   if row["id"] in retained_ids]
     seen = set()
     for source in sources:
-        if RETIRED_ID.match(source.stem):
+        if RETIRED_ID.match(source.stem) or source.parent.name == "上嵌钢片":
             continue
         row, image, crop = definition(source)
         ident = row["id"]
-        if RETIRED_ID.match(ident):
+        if RETIRED_ID.match(ident) or (row["role"] == "ring" and ident not in ACTIVE_RINGS):
             continue
         assert ident not in seen
         seen.add(ident)
         if selected is not None and ident not in selected:
             continue
         shape = cq.importers.importStep(str(source)).val()
-        assert shape.isValid() and len(shape.Solids()) == 1, source
+        solids = checked_solids(shape, row)
+        solid_count = len(solids)
         volume, centre, tensor = central_properties(shape, row.get("propertyIntegration"))
         registered = registered_research(source)
-        if registered is not None:
+        if row["role"] == "weight":
+            data, vertices, mesh_check = washer_mesh(solids)
+        elif registered is not None:
             data, vertices, mesh_check = mesh_data(shape, PROJECT / registered["verifiedStl"])
             mesh_check.update({"triangulationSource": "registered research CAD STL",
                                "linearDeflectionMm": registered["meshToleranceMm"],
@@ -512,7 +579,7 @@ def main() -> None:
             data, vertices, mesh_check = mesh_data(shape, preserve_creases=ident in CREASE_PRESERVING_BODY_IDS)
         variant_stl = PROCESS / f"主体与陀尖设计V1/STL/{ident}.stl"
         if source.parent.name == "光顺曲面V2":
-            variant = next(item for item in json.loads((PROCESS / "光顺主体设计V2_20261124/validation/bodies.json").read_text())["parts"]
+            variant = next(item for item in json.loads((PROCESS / "光顺主体设计V2_20261124/validation/bodies.json").read_text(encoding="utf-8"))["parts"]
                            if item["id"] == ident)
             variant_stl = PROJECT / variant["stl"]
         if variant_stl.exists():
@@ -535,8 +602,8 @@ def main() -> None:
         assert digest(model) == digest(source)
         write_json(mesh, data)
         thumbnail(image, thumb, crop)
-        row.update({"meshUrl": "/" + str(mesh.relative_to(PUBLIC)), "stepUrl": "/" + str(model.relative_to(PUBLIC)),
-                    "previewUrl": "/" + str(thumb.relative_to(PUBLIC)), "dimensions": exact_bounds(shape),
+        row.update({"meshUrl": "/" + mesh.relative_to(PUBLIC).as_posix(), "stepUrl": "/" + model.relative_to(PUBLIC).as_posix(),
+                    "previewUrl": "/" + thumb.relative_to(PUBLIC).as_posix(), "dimensions": exact_bounds(shape),
                     "meshSha256": digest(mesh), "stepSha256": digest(model), "previewSha256": digest(thumb),
                     "bounds": [np.round(vertices.min(axis=0), 6).tolist(), np.round(vertices.max(axis=0), 6).tolist()],
                     "volumeMm3": volume, "centerOfMass": centre, "inertiaZMm5": tensor[2][2],
@@ -545,9 +612,9 @@ def main() -> None:
                     "defaultTransform": TRANSFORMS[row["role"]]})
         assert 3 <= len(hull) <= 48
         assert abs(mesh_check["tessellatedVolumeMm3"] - volume) / volume < .02
-        checks.append({"id": ident, "source": str(source.relative_to(PROJECT)),
+        checks.append({"id": ident, "source": source.relative_to(PROJECT).as_posix(),
                        "sourceSha256": digest(source), "copySha256": digest(model),
-                       "validSingleSolid": True, "hullVerticesBeforeReduction": original_hull_count,
+                       "validSingleSolid": solid_count == 1, "solidCount": solid_count, "hullVerticesBeforeReduction": original_hull_count,
                        "hullVertices": len(hull), **mesh_check})
         rows.append(row)
         shapes[ident] = shape
@@ -561,18 +628,36 @@ def main() -> None:
             row["name"] = "part4 · " + PART_NAMES[4] + (" · CadQuery独立重建" if row["historical"] else "")
         row.update(research_registry().get("partMetadataOverrides", {}).get(row["id"], {}))
     copy_registered_assets(research_registry().get("sharedAssetCopies", []))
-    preferred = [f"p{i}-baseline" for i in range(1, 7)] + ["p1-trilobe", "p1-hex-shell", "p1-spiral-shell", "p1-smooth-low", "p1-smooth-mid", "p1-smooth-high", "p1-smooth-triwave", "p4-tip-flat", "p4-tip-small-ball", "p4-tip-wide-ball"] + [f"ring-{c}" for c in "abcdefghi"] + ["ring-gale-final"]
+    preferred = [f"p{i}-baseline" for i in range(1, 7)] + ["p1-trilobe", "p1-hex-shell", "p1-spiral-shell", "p1-smooth-low", "p1-smooth-mid", "p1-smooth-high", "p1-smooth-triwave", "p4-tip-flat", "p4-tip-small-ball", "p4-tip-wide-ball"] + RING_VARIANTS
+    # Adjacent original and slotted variants make shape comparisons unambiguous.
+    for row in rows:
+        if "originalRingId" in row:
+            preferred.insert(preferred.index(row["originalRingId"]) + 1, row["id"])
+    preferred.append("skf-as3047-pair")
     rows.sort(key=lambda row: (preferred.index(row["id"]) if row["id"] in preferred else 99, row["id"]))
     if selected:
         validation = previous_validation
+        validation["allRingVariantsChecks"] = [check for check in validation["allRingVariantsChecks"]
+                                               if check["partId"] in ACTIVE_RINGS]
+        selected_rings = [row for row in rows if row["id"] in selected and row["role"] == "ring"]
+        if selected_rings:
+            sources_by_id = {item["id"]: PROJECT / item["source"] for item in checks}
+            mates = [placed(cq.importers.importStep(str(sources_by_id[ident])).val(), TRANSFORMS[role])
+                     for ident, role in (("p1-baseline", "body"), ("p5-baseline", "lock"))]
+            ring_checks = [item for item in validation["allRingVariantsChecks"] if item["partId"] not in selected]
+            for row in selected_rings:
+                ring = placed(shapes[row["id"]], row["defaultTransform"])
+                ring_checks.append({"partId": row["id"], "bodyIntersectionMm3": intersection_volume(ring, mates[0]),
+                                    "lock5IntersectionMm3": intersection_volume(ring, mates[1])})
+            validation["allRingVariantsChecks"] = ring_checks
         print(f"Preserving {len(rows) - len(selected)} existing library parts; exporting only {len(selected)} selected parts.", flush=True)
     else:
         print("Checking default assembly pair intersections and all ring replacements…", flush=True)
         validation = assembly_checks(shapes, rows)
     variants = PROCESS / "主体与陀尖设计V1/validation/assembly.json"
     if variants.exists():
-        validation["bodyTipVariantChecks"] = json.loads(variants.read_text())
-        validation["bodyTipVariantChecks"]["validationSource"] = str(variants.relative_to(PROJECT))
+        validation["bodyTipVariantChecks"] = json.loads(variants.read_text(encoding="utf-8"))
+        validation["bodyTipVariantChecks"]["validationSource"] = variants.relative_to(PROJECT).as_posix()
     fallback_ids = [row["id"] for row in checks if row.get("triangulationSource") == "verified finer CAD STL"]
     if fallback_ids:
         validation["geometryMethods"]["mesh"]["finerValidatedVariantFallback"] = {
@@ -583,8 +668,9 @@ def main() -> None:
         validation["geometryMethods"]["mesh"]["registeredResearchSources"] = {
             "partIds": [row["id"] for row in research_meshes],
             "linearDeflectionMm": 0.018, "angularDeflectionRad": 0.07,
-            "registry": str(RESEARCH_REGISTRY.relative_to(PROJECT)),
+            "registry": RESEARCH_REGISTRY.relative_to(PROJECT).as_posix(),
             "method": "Independently re-read watertight CAD STL from research candidate STEP, with original exact B-rep adaptive mass properties."}
+    validation["defaultTransformsByRole"] = TRANSFORMS
     validation["parts"] = checks
     write_json(PUBLIC / "assembly-validation.json", validation)
     write_json(PUBLIC / "catalog.json", {"units": "mm", "assemblyNote": ASSEMBLY_NOTE,

@@ -2,14 +2,17 @@ import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { assemblyMetrics, loadMesh } from '../lib/library';
 import { NativePhysicsClient } from '../lib/native-client';
-import { ROLES } from '../types';
+import { NativePosePlayback } from './pose-playback';
+import type { DisplayPose } from './pose-playback';
+import { AS3047_PAIR, ROLES } from '../types';
 import type { AssemblyConfig, BattleSnapshot, PartDefinition, Role } from '../types';
 import type { LabViewportProps, ViewportHandle } from '../viewport-types';
+import type { EnergyAuditOptions, EnergyAuditQuery } from '../lib/energy-audit';
 
 const DEG = Math.PI / 180;
-const EXPLOSION: Record<Role, number> = { cap: 42, lock: 23, ring: 5, body: -14, tip: -35 };
+const EXPLOSION: Record<Role, number> = { cap: 42, lock: 23, weight: 11, ring: 5, body: -14, tip: -35 };
 const VIEWS = { iso: [1, -1.45, 1.12], top: [0, -.001, 1], front: [0, -1, 0], bottom: [0, -.001, -1] } as const;
-type Piece = { mesh: THREE.Mesh<THREE.BufferGeometry, THREE.MeshStandardMaterial>; edges: THREE.LineSegments; role: Role; part: PartDefinition; team: number };
+type Piece = { mesh: THREE.Mesh<THREE.BufferGeometry, THREE.MeshStandardMaterial>; edges: THREE.LineSegments; role: Role; part: PartDefinition; team: number; layer: number };
 
 /** Real CAD geometry and a single imperative animation loop, independent of React renders. */
 export class LabScene implements ViewportHandle {
@@ -31,9 +34,13 @@ export class LabScene implements ViewportHandle {
   private simulationKey = '';
   private arenaKey = '';
   private latestNative?: BattleSnapshot;
+  private readonly playback = new NativePosePlayback();
+  private needsRender = true;
   private readonly native = new NativePhysicsClient((snapshot, running) => {
     this.latestNative = snapshot;
     const now = performance.now();
+    this.playback.push(snapshot, running, now);
+    this.needsRender = true;
     if (!running || snapshot.time === 0 || now - this.lastTelemetry > 250) {
       this.lastTelemetry = now; this.props?.onSnapshot(snapshot);
     }
@@ -45,11 +52,14 @@ export class LabScene implements ViewportHandle {
   private lastFrame = 0;
   private lastTelemetry = 0;
   private previewAngle = 0;
+  private trialPose?: DisplayPose;
   private pointerStart = new THREE.Vector2();
   private fitPending = true;
 
   constructor(private readonly host: HTMLDivElement, private readonly loading: (busy: boolean) => void) {
-    this.renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+    // Screenshots explicitly render immediately before capture; retaining the
+    // drawing buffer on every frame would add a permanent GPU copy cost.
+    this.renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
     this.renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     this.renderer.setClearColor('#111e2b');
     this.renderer.outputColorSpace = THREE.SRGBColorSpace;
@@ -63,6 +73,7 @@ export class LabScene implements ViewportHandle {
     this.controls = new OrbitControls(this.camera, this.renderer.domElement);
     this.controls.enableDamping = true;
     this.controls.dampingFactor = .12;
+    this.controls.addEventListener('change', this.controlsChanged);
     this.controls.minDistance = 8;
     this.controls.maxDistance = 5000;
     this.controls.target.set(0, 0, 10);
@@ -87,13 +98,16 @@ export class LabScene implements ViewportHandle {
   }
 
   update(props: LabViewportProps) {
+    this.needsRender = true;
     const previousMode = this.props?.mode;
+    if (props.trialPose && !this.props?.trialPose) this.camera.position.set(120, -180, 89);
     this.props = props;
     this.grid.visible = props.showGrid && props.mode !== 'battle';
-    this.axes.visible = props.showGrid && props.mode !== 'battle';
+    this.axes.visible = this.grid.visible && !props.trialPose;
+    if (!props.trialPose) this.grid.position.set(0, 0, -7);
     this.arena.visible = props.mode === 'battle';
     const configs = props.mode === 'battle' ? props.configs.slice(0, props.battle.experiment === 'spin' ? 1 : 2) : [props.configs[props.activeConfig]];
-    const key = JSON.stringify([props.mode, props.mode === 'library' ? props.selectedPartId : configs.map(c => c.selections), props.mode === 'battle' ? props.battle.arenaPart?.id : null]);
+    const key = JSON.stringify([props.mode, props.mode === 'library' ? [props.selectedPartId, props.previewWeight] : configs.map(c => c.selections), props.mode === 'battle' ? props.battle.arenaPart?.id : null]);
     if (key !== this.contentKey) {
       this.contentKey = key;
       this.fitPending = previousMode !== props.mode || props.mode === 'library' || this.pieces.length === 0;
@@ -105,6 +119,7 @@ export class LabScene implements ViewportHandle {
     if (props.mode === 'battle' && simKey !== this.simulationKey) {
       this.simulationKey = simKey;
       this.latestNative = undefined;
+      this.playback.clear();
       const arenaKey = JSON.stringify([props.battle.arena.surface, props.battle.arena.radius, props.battle.arena.bowlDepth, props.battle.arena.wallHeight]);
       const refitArena = arenaKey !== this.arenaKey;
       this.arenaKey = arenaKey;
@@ -118,22 +133,37 @@ export class LabScene implements ViewportHandle {
     this.updateMaterials();
   }
 
-  private async geometry(part: PartDefinition) {
-    let pending = this.geometryCache.get(part.id);
+  private async geometry(part: PartDefinition, layer = 0) {
+    const key = layer ? part.id + '#upper' : part.id;
+    let pending = this.geometryCache.get(key);
     if (!pending) {
       pending = loadMesh(part).then(data => {
         const geometry = new THREE.BufferGeometry();
-        geometry.setAttribute('position', new THREE.Float32BufferAttribute(data.positions, 3));
-        geometry.setIndex(data.indices);
-        if (data.normals) geometry.setAttribute('normal', new THREE.Float32BufferAttribute(data.normals, 3));
+        const slice = data.layers?.[layer];
+        const coordinates = (values: number[]) => slice
+          ? values.slice(slice.vertexStart * 3, (slice.vertexStart + slice.vertexCount) * 3)
+          : values;
+        geometry.setAttribute('position', new THREE.Float32BufferAttribute(coordinates(data.positions), 3));
+        geometry.setIndex(slice
+          ? data.indices.slice(slice.indexStart, slice.indexStart + slice.indexCount).map(index => index - slice.vertexStart)
+          : data.indices);
+        if (data.colorBands) {
+          const colors = new Float32Array(data.positions.length);
+          for (const { start, count, color } of data.colorBands) {
+            const linear = new THREE.Color(color);
+            for (let i = start; i < start + count; i++) linear.toArray(colors, i * 3);
+          }
+          geometry.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+        }
+        if (data.normals) geometry.setAttribute('normal', new THREE.Float32BufferAttribute(coordinates(data.normals), 3));
         else geometry.computeVertexNormals();
         geometry.computeBoundingBox();
         geometry.computeBoundingSphere();
         if (this.disposed) geometry.dispose();
         return geometry;
       });
-      this.geometryCache.set(part.id, pending);
-      pending.catch(() => this.geometryCache.delete(part.id));
+      this.geometryCache.set(key, pending);
+      pending.catch(() => this.geometryCache.delete(key));
     }
     return pending;
   }
@@ -143,18 +173,24 @@ export class LabScene implements ViewportHandle {
     const revision = ++this.revision;
     this.loading(true);
     try {
-      const jobs: { part: PartDefinition; role: Role; team: number }[] = [];
+      const jobs: Pick<Piece, 'part' | 'role' | 'team' | 'layer'>[] = [];
+      const addPart = (part: PartDefinition | undefined, team: number) => {
+        if (!part) return;
+        jobs.push({ part, role: part.role, team, layer: 0 });
+        if (part.role === 'weight') jobs.push({ part, role: part.role, team, layer: 1 });
+      };
       if (props.mode === 'library') {
         const part = props.parts.find(p => p.id === props.selectedPartId);
-        if (part) jobs.push({ part, role: part.role, team: 0 });
+        addPart(part, 0);
+        if (part?.originalRingId && props.previewWeight) addPart(props.parts.find(p => p.id === AS3047_PAIR), 0);
       } else {
         const configs = props.mode === 'battle' ? props.configs.slice(0, props.battle.experiment === 'spin' ? 1 : 2) : [props.configs[props.activeConfig]];
         configs.forEach((config, team) => ROLES.forEach(({ id: role }) => {
           const part = props.parts.find(p => p.id === config.selections[role]);
-          if (part) jobs.push({ part, role, team });
+          addPart(part, team);
         }));
       }
-      const geometries = await Promise.all(jobs.map(job => this.geometry(job.part)));
+      const geometries = await Promise.all(jobs.map(job => this.geometry(job.part, job.layer)));
       const arenaGeometry = props.mode === 'battle' && props.battle.arenaPart ? await this.geometry(props.battle.arenaPart) : null;
       if (this.disposed || revision !== this.revision) return;
       this.clearContent();
@@ -163,12 +199,14 @@ export class LabScene implements ViewportHandle {
       this.tops.forEach(top => this.content.add(top));
       this.pieces = jobs.map((job, index) => {
         const material = new THREE.MeshStandardMaterial({ color: job.part.color, metalness: .34, roughness: .42, side: THREE.DoubleSide });
+        material.vertexColors = geometries[index].hasAttribute('color');
         const mesh = new THREE.Mesh(geometries[index], material);
         mesh.userData.role = job.role;
-        let edgeGeometry = this.edgeCache.get(job.part.id);
+        const edgeKey = job.layer ? job.part.id + '#upper' : job.part.id;
+        let edgeGeometry = this.edgeCache.get(edgeKey);
         if (!edgeGeometry) {
           edgeGeometry = new THREE.EdgesGeometry(geometries[index], 30);
-          this.edgeCache.set(job.part.id, edgeGeometry);
+          this.edgeCache.set(edgeKey, edgeGeometry);
         }
         const edges = new THREE.LineSegments(edgeGeometry, new THREE.LineBasicMaterial({ color: 0x12212e, transparent: true, opacity: .28 }));
         mesh.add(edges);
@@ -182,6 +220,7 @@ export class LabScene implements ViewportHandle {
       }
       this.applyTransforms();
       this.updateMaterials();
+      this.needsRender = true;
       if (props.mode === 'battle') this.applyBattle();
       if (this.fitPending) this.fit();
     } catch (error) {
@@ -195,18 +234,23 @@ export class LabScene implements ViewportHandle {
     this.tops.forEach(top => { top.quaternion.identity(); top.position.set(0, 0, 0); top.visible = true; });
     for (const piece of this.pieces) {
       const config: AssemblyConfig = props.configs[props.mode === 'battle' ? piece.team : props.activeConfig];
-      const transform = config.transforms[piece.role] || piece.part.defaultTransform;
+      const transform = config.transforms[piece.role === 'weight' ? 'ring' : piece.role] || piece.part.defaultTransform;
       if (props.mode === 'library') {
-        piece.mesh.position.set(0, 0, 0); piece.mesh.rotation.set(0, 0, 0); piece.mesh.visible = true;
+        const separation = props.selectedPartId === AS3047_PAIR ? 5 * piece.layer : 0;
+        piece.mesh.position.set(0, 0, separation);
+        piece.mesh.rotation.set(0, 0, 0);
+        piece.mesh.visible = true;
       } else {
         piece.mesh.position.fromArray(transform.position);
         piece.mesh.rotation.set(transform.rotation[0] * DEG, transform.rotation[1] * DEG, transform.rotation[2] * DEG, 'XYZ');
-        if (props.mode === 'assembly') piece.mesh.position.z += EXPLOSION[piece.role] * props.explode;
+        if (props.mode === 'assembly') piece.mesh.position.z += (EXPLOSION[piece.role] + 5 * piece.layer) * props.explode;
         piece.mesh.visible = props.mode === 'battle' || config.visible[piece.role];
       }
     }
     if (props.mode === 'battle') {
       this.applyBattle();
+    } else if (props.trialPose) {
+      this.applyTrial(props.trialPose.current);
     }
   }
 
@@ -215,7 +259,7 @@ export class LabScene implements ViewportHandle {
     for (const piece of this.pieces) {
       const material = piece.mesh.material;
       const selected = props.mode === 'assembly' && props.highlightRole === piece.role;
-      material.color.set(piece.part.color);
+      material.color.set(material.vertexColors ? '#ffffff' : piece.part.color);
       if (props.mode === 'battle' && piece.role === 'ring') material.color.set(piece.team === 0 ? '#eda85d' : '#6ec8c7');
       material.emissive.set(selected ? '#b96a24' : '#000000');
       material.emissiveIntensity = selected ? .15 : 0;
@@ -285,15 +329,27 @@ export class LabScene implements ViewportHandle {
     });
   }
 
-  private applyBattle() {
+  private applyBattle(now = performance.now()) {
     if (!this.props) return;
     this.tops.forEach((top, i) => {
-      const body = this.latestNative?.bodies[i];
-      top.visible = !!body?.position && !!body?.quaternion;
-      if (!body?.position || !body.quaternion) return;
-      top.position.fromArray(body.position).multiplyScalar(1000);
-      top.quaternion.fromArray(body.quaternion);
+      const pose = this.playback.pose(i, now, this.props!.battle.running);
+      top.visible = !!pose;
+      if (!pose) return;
+      top.position.fromArray(pose.position).multiplyScalar(1000);
+      top.quaternion.fromArray(pose.quaternion);
     });
+  }
+
+  private applyTrial(pose: DisplayPose) {
+    const top = this.tops[0];
+    if (!top) return;
+    // Follow the shaft horizontally. Keep actual height, orientation and ground motion.
+    const [x, y, z] = pose.position;
+    this.grid.position.set(-x * 1000, -y * 1000, 0);
+    top.position.set(0, 0, z * 1000);
+    top.quaternion.fromArray(pose.quaternion).normalize();
+    this.trialPose = pose;
+    this.needsRender = true;
   }
 
   private animate = (now: number) => {
@@ -302,13 +358,19 @@ export class LabScene implements ViewportHandle {
     this.lastFrame = now;
     const props = this.props;
     if (props?.mode === 'battle') {
-      this.applyBattle();
+      this.applyBattle(now);
+    } else if (props?.trialPose && this.trialPose !== props.trialPose.current) {
+      this.applyTrial(props.trialPose.current);
     } else if (props && props.spinRpm > 0) {
       this.previewAngle = (this.previewAngle + dt * props.spinRpm * Math.PI / 30) % (Math.PI * 2);
       this.tops.forEach(top => { top.rotation.z = this.previewAngle; });
     }
-    this.controls.update();
-    this.renderer.render(this.scene, this.camera);
+    const cameraChanged = this.controls.update();
+    const animated = props?.mode === 'battle' ? props.battle.running : !!props && props.spinRpm > 0;
+    if (!document.hidden && (animated || cameraChanged || this.needsRender)) {
+      this.renderer.render(this.scene, this.camera);
+      this.needsRender = false;
+    }
     this.frame = requestAnimationFrame(this.animate);
   };
 
@@ -319,12 +381,14 @@ export class LabScene implements ViewportHandle {
     const size = bounds.getSize(new THREE.Vector3());
     const radius = Math.max(size.length() / 2, 15);
     const fov = this.camera.fov * DEG;
-    const distance = radius / Math.sin(Math.min(fov, 2 * Math.atan(Math.tan(fov / 2) * this.camera.aspect)) / 2) * 1.05;
+    const padding = this.props?.trialPose ? .87 : 1.05;
+    const distance = radius / Math.sin(Math.min(fov, 2 * Math.atan(Math.tan(fov / 2) * this.camera.aspect)) / 2) * padding;
     const direction = this.camera.position.clone().sub(this.controls.target).normalize();
     this.controls.target.copy(center);
     this.camera.position.copy(center).addScaledVector(direction, distance);
     this.camera.near = Math.max(.05, distance / 1000); this.camera.far = Math.max(10000, distance * 10);
     this.camera.updateProjectionMatrix(); this.controls.update();
+    this.needsRender = true;
   };
 
   setView = (view: keyof typeof VIEWS) => {
@@ -332,6 +396,7 @@ export class LabScene implements ViewportHandle {
     const direction = new THREE.Vector3(...VIEWS[view]).normalize();
     this.camera.position.copy(this.controls.target).addScaledVector(direction, distance);
     this.camera.up.set(0, 0, 1); this.controls.update();
+    this.needsRender = true;
   };
 
   screenshot = () => {
@@ -346,11 +411,15 @@ export class LabScene implements ViewportHandle {
     }, 'image/png');
   };
 
+  analyzeEnergy = (query: EnergyAuditQuery, options?: EnergyAuditOptions) => this.native.analyzeEnergy(query, options);
+
   private resize = () => {
+    this.needsRender = true;
     const width = Math.max(1, this.host.clientWidth), height = Math.max(1, this.host.clientHeight);
     this.renderer.setSize(width, height);
     this.camera.aspect = width / height; this.camera.updateProjectionMatrix();
   };
+  private controlsChanged = () => { this.needsRender = true; };
   private contextLost = (event: Event) => { event.preventDefault(); this.props?.onError('三维绘图上下文已丢失，请刷新页面重新载入。'); };
   private pointerDown = (event: PointerEvent) => { this.pointerStart.set(event.clientX, event.clientY); };
   private pointerUp = (event: PointerEvent) => {
@@ -378,7 +447,8 @@ export class LabScene implements ViewportHandle {
     const known = new Set(this.props?.parts.map(part => part.id));
     const displayed = new Set(this.pieces.map(piece => piece.part.id));
     for (const [id, pending] of this.geometryCache) {
-      if (known.has(id) || displayed.has(id)) continue;
+      const partId = id.split('#')[0];
+      if (known.has(partId) || displayed.has(partId)) continue;
       this.geometryCache.delete(id);
       void pending.then(geometry => geometry.dispose()).catch(() => {});
       this.edgeCache.get(id)?.dispose();
@@ -388,7 +458,8 @@ export class LabScene implements ViewportHandle {
   dispose() {
     this.disposed = true; this.revision++;
     this.native.dispose();
-    cancelAnimationFrame(this.frame); this.observer.disconnect(); this.controls.dispose();
+    cancelAnimationFrame(this.frame); this.observer.disconnect();
+    this.controls.removeEventListener('change', this.controlsChanged); this.controls.dispose();
     this.renderer.domElement.removeEventListener('pointerdown', this.pointerDown);
     this.renderer.domElement.removeEventListener('pointerup', this.pointerUp);
     this.renderer.domElement.removeEventListener('webglcontextlost', this.contextLost);

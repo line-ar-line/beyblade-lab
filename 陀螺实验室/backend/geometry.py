@@ -188,20 +188,33 @@ class AssemblyLibrary:
             raise ValueError('材料密度必须在 0.05–25 g/cm³ 之间。')
         components, geoms, support, notes, collision_info, component_info = [], [], [], [], [], []
         overrides=config.get('massOverridesG') or {}
-        for role in ('body', 'ring', 'cap', 'tip', 'lock'):
-            part_id = config.get('selections', {}).get(role)
+        selections = dict(config.get('selections', {}))
+        if selections.get('ring') == 'p2-as3047':
+            selections.update(ring='p2-as3047-grooved', weight='skf-as3047-pair')
+        if selections.get('weight'):
+            ring = self.parts.get(selections.get('ring'), {})
+            if (selections['weight'] != 'skf-as3047-pair' or not ring.get('originalRingId')
+                    or ring['id'] in self.custom):
+                raise ValueError('SKF AS3047 两片钢片只能装在对应的双片槽战斗环内。')
+        for role in ('body', 'ring', 'cap', 'tip', 'lock', 'weight'):
+            part_id = selections.get(role)
             if not part_id:
                 continue
             if part_id not in self.parts:
                 raise ValueError(f'本机后端找不到零件 {part_id}，请附带自定义零件网格。')
             part = self.parts[part_id]
-            transform = config.get('transforms', {}).get(role, part['defaultTransform'])
+            if (role == 'weight') != (part.get('role') == 'weight'):
+                raise ValueError('钢片只能通过配重装配槽安装。')
+            placement_role = 'ring' if role == 'weight' else role
+            transform = config.get('transforms', {}).get(placement_role, part['defaultTransform'])
             r = rotation_xyz(transform['rotation'])
             t = np.asarray(transform['position'], dtype=float)
             if not np.isfinite(r).all() or not np.isfinite(t).all() or np.linalg.norm(t) > 5000:
                 raise ValueError('装配变换无效或超过 5 m。')
             volume=float(part['volumeMm3'])
-            uniform_mass=volume*density*1e-6
+            reference = part.get('nominalMaterials') if part_id not in self.custom else None
+            material_density = part['densityGcm3'] if role == 'weight' else density
+            uniform_mass = reference['massG'] * .001 if reference else volume * material_density * 1.e-6
             measured=overrides.get(part_id)
             mass=uniform_mass
             if measured is not None:
@@ -209,16 +222,22 @@ class AssemblyLibrary:
                 if not np.isfinite(measured) or not .05<=measured<=1000:
                     raise ValueError('单件称重校准必须为 0.05–1000 g。')
                 mass=measured*.001
-                notes.append(f"{part['name']} 采用称重 {measured:g} g；惯量仍按 CAD 均匀质量分布同比缩放，不代表打印填充的精确质量分布。")
-            center = (r @ np.asarray(part['centerOfMass'], dtype=float) + t) * .001
-            tensor = part.get('inertiaTensorMm5')
+                notes.append(f"{part['name']} 采用称重 {measured:g} g；惯量按 CAD 质量分布同比缩放，不代表打印填充的精确质量分布。")
+            source_center = reference['centerOfMassMm'] if reference else part['centerOfMass']
+            center = (r @ np.asarray(source_center, dtype=float) + t) * .001
+            tensor = reference['inertiaGmm2'] if reference else part.get('inertiaTensorMm5')
             if tensor is None:
                 size = np.asarray(part['dimensions'], dtype=float)
                 tensor = np.diag([float(part['volumeMm3']) * (size[(axis + 1) % 3] ** 2 + size[(axis + 2) % 3] ** 2) / 12 for axis in range(3)])
                 notes.append(f"{part['name']} 缺少完整惯量，采用均匀外包盒估算。")
-            inertia = r @ np.asarray(tensor, dtype=float) @ r.T * (mass/volume)*1e-6
+            normalization = reference['massG'] if reference else volume
+            inertia = r @ np.asarray(tensor, dtype=float) @ r.T * (mass / normalization) * 1.e-6
             components.append((mass, center, inertia))
-            component_info.append({'partId':part_id,'role':role,'cadVolumeMm3':volume,'densityGPerCm3':density,'uniformCadMassG':uniform_mass*1000,'massG':mass*1000,'massSource':'measured-override' if measured is not None else 'cad-uniform-density','sourceCenterOfMassMm':part['centerOfMass'],'assemblyCenterOfMass':center.tolist(),'assemblyCentralInertiaTensor':inertia.tolist(),'inertiaAssumption':'CAD central tensor scaled uniformly to the selected mass; printed infill distribution is not measured.'})
+            component_info.append({'partId':part_id,'role':role,'cadVolumeMm3':volume,'densityGPerCm3':uniform_mass * 1.e6 / volume,'uniformCadMassG':uniform_mass*1000,'massG':mass*1000,'massSource':'measured-override' if measured is not None else ('cad-multi-material' if reference else 'cad-uniform-density'),'sourceCenterOfMassMm':source_center,'assemblyCenterOfMass':center.tolist(),'assemblyCentralInertiaTensor':inertia.tolist(),'inertiaAssumption':'CAD central tensor scaled uniformly to the selected mass; printed infill distribution is not measured.'})
+            if role == 'weight':
+                # Both washers are inside the ring's contact envelope. Their
+                # mass and full tensor join the rigid body once, with no extra hull.
+                continue
             vertices, faces = self.mesh(part)
             assembled = (vertices @ r.T + t) * .001
             support.append(assembled)

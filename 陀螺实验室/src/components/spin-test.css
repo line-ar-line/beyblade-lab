@@ -1,0 +1,166 @@
+.workspace.mode-spin { display: block; overflow: auto; background: #0f151d; }
+.spin-page {
+  max-width: 1480px;
+  margin: auto;
+  padding: clamp(18px, 2.2vw, 34px) clamp(18px, 3vw, 48px);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+.spin-heading, .spin-card-title, .spin-notes { display: flex; justify-content: space-between; align-items: center; gap: 14px; }
+.spin-heading { margin-bottom: 22px; flex-wrap: wrap; }
+.spin-heading h1 { font-size: 24px; line-height: 1.3; font-weight: 600; }
+.spin-heading p { font-size: 12px; color: #a1b1c2; margin-top: 7px; }
+.spin-heading p span { display: inline-block; height: 10px; width: 1px; margin: 0 7px; background: #435267; }
+.spin-actions, .spin-actions label, .spin-legend, .spin-transport { display: flex; align-items: center; gap: 9px; }
+.spin-actions { flex-wrap: wrap; }
+.spin-actions button { min-height: 36px; font-size: 12px; }
+.spin-actions label { font-size: 12px; margin-right: 5px; color: #afbecd; }
+.spin-page input[type=number], .spin-page select {
+  border-radius: 6px;
+  background: #0e151e;
+  border: 1px solid #344252;
+  color: #e6edf4;
+  padding: 0 10px;
+  line-height: 1;
+  height: 36px;
+  font: 14px var(--mono);
+}
+.spin-actions input { width: 79px; text-align: center; }
+.spin-actions .spin-reset { color: var(--cyan); background: none; border: none; }
+.spin-columns { display: grid; grid-template-columns: minmax(475px, 1.05fr) minmax(390px, 1fr); gap: 18px; }
+.spin-left { display: flex; flex-direction: column; gap: 16px; }
+.spin-card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; min-width: 0; overflow: hidden; }
+.spin-card-title { padding: 0 21px; height: 60px; }
+.spin-card-title h2 { font-size: 16px; font-weight: 600; }
+.spin-card-title h2 small { color: #8b9aab; margin-left: 5px; font-size: 12px; font-weight: 400; }
+.spin-card-title h2 span { color: var(--faint); margin: 0 4px; }
+.spin-card-title > span { font-size: 12px; color: #a3b5c6; }
+.spin-switch { display: flex; padding: 3px; background: #0d141c; border: 1px solid #27313d; border-radius: 7px; }
+.spin-switch button { border: 0; background: none; color: #93a4b6; padding: 5px 13px; border-radius: 4px; font-size: 12px; }
+.spin-switch button[aria-pressed=true] { color: #f1f5fa; background: #2b3849; }
+.spin-comparison { flex: 1; padding-bottom: 3px; }
+.spin-comparison table { width: calc(100% - 28px); margin: 0 auto; border-collapse: collapse; table-layout: fixed; text-align: center; }
+.spin-comparison th { font-size: 12px; color: #c1cedc; font-weight: 500; }
+.spin-comparison th:first-child { width: 25%; padding-left: 8px; text-align: left; }
+.spin-comparison thead th:last-child { width: 13%; }
+.spin-comparison thead th { padding-block: 10px; border-top: 1px solid var(--line-soft); }
+.spin-comparison thead th:first-child, .spin-comparison thead th:last-child { color: #91a1b4; }
+.spin-comparison th small { display: block; margin-top: 4px; color: #8799ad; font: 10px var(--mono); }
+.spin-comparison tbody th div { display: flex; align-items: center; gap: 8px; }
+.spin-comparison tbody th img { height: 40px; width: 40px; object-fit: contain; }
+.spin-comparison tbody td { padding: 4px; }
+.spin-comparison tbody td button {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  width: 100%; height: clamp(55px, 6.9vh, 72px); gap: 10px;
+  border: 1px solid #263748; border-radius: 7px; background: #1b2632;
+  color: #e3ebf3; font: 500 clamp(16px, 1.5vw, 21px) var(--mono);
+}
+.spin-comparison tbody td button:disabled { opacity: 1; }
+.spin-comparison tbody td button:hover:not(:disabled) { border-color: #7091a9; background: #203141; }
+.spin-comparison tbody td button[aria-pressed=true] { border-color: #e2a25f; color: #ffc480; background: #342b23; }
+.spin-bar { display: block; width: 76%; height: 3px; border-radius: 3px; background: #ffffff12; }
+.spin-bar i { display: block; height: 100%; background: #76baca; border-radius: 3px; }
+.spin-comparison button[aria-pressed=true] i { background: var(--amber); }
+.spin-comparison tfoot td, .spin-comparison td:last-child { font: 14px var(--mono); color: #9fb0c4; }
+.spin-comparison tfoot td { height: 49px; color: #a3d9e3; }
+.spin-comparison tfoot th { color: #94a5ba; }
+.spin-busy { animation: spin-loading 1.4s linear infinite; }
+@keyframes spin-loading { to { transform: rotate(360deg); } }
+.spin-record { padding: 0 21px 18px; }
+.spin-record .spin-card-title { padding: 0; height: 52px; }
+.spin-times { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.spin-times label, .spin-times div { font-size: 11px; color: #9cadbf; }
+.spin-times input { display: block; width: 100%; margin-top: 6px; }
+.spin-times b { display: block; font: 500 20px/36px var(--mono); color: var(--cyan); margin-top: 6px; }
+.spin-times div { padding-left: 8px; border-left: 1px solid var(--line); text-align: center; }
+.spin-record p { margin-top: 14px; font-size: 11px; color: #8fa1b5; line-height: 1.5; }
+.spin-replay { display: flex; flex-direction: column; }
+.spin-replay .spin-card-title { border-bottom: 1px solid var(--line); }
+.spin-model { position: relative; flex: 1; min-height: 320px; isolation: isolate; background: #111e2b; overflow: hidden; }
+.spin-model .lab-viewport { z-index: 0; }
+.spin-model .spin-fit, .spin-readings, .spin-mass, .spin-model .spin-alert { position: absolute; }
+.spin-model .spin-fit { top: 12px; right: 14px; color: #adc1d1; background: #111e2bbb; border-color: #384859; }
+.spin-readings, .spin-mass { pointer-events: none; text-shadow: 0 1px 5px #08121c; }
+.spin-readings { display: grid; gap: 5px; top: 17px; left: 20px; }
+.spin-readings b { font: 500 23px var(--mono); color: #a5e3ef; }
+.spin-readings small, .spin-readings span, .spin-mass { font-size: 11px; color: #acc0d4; }
+.spin-mass { bottom: 14px; left: 20px; }
+.spin-mass span { margin-inline: 4px; }
+.spin-transport { gap: 10px; padding: 11px 18px; border-block: 1px solid var(--line); }
+.spin-transport button { background: #f5b56b; color: #241b12; border: 0; display: grid; place-items: center; width: 31px; height: 31px; border-radius: 50%; }
+.spin-transport input { margin: 0; flex: 1; min-width: 20px; height: 4px; }
+.spin-transport span { color: #b6c5d5; font: 11px var(--mono); min-width: 42px; white-space: nowrap; }
+.spin-transport select { font-size: 12px; height: 28px; padding-inline: 6px; }
+.spin-chart { padding: 18px 20px 24px; }
+.spin-legend { gap: 18px; font-size: 12px; color: #d4e0ee; min-height: 20px; }
+.spin-legend > span::before { content: ''; display: inline-block; height: 2px; width: 13px; margin: 0 6px 4px 0; background: var(--cyan); }
+.spin-legend > span:nth-child(2)::before { background: var(--amber); }
+.spin-legend small { color: #8496ad; }
+.spin-legend button { font-size: 11px; display: flex; align-items: center; gap: 5px; padding: 0; border: none; background: none; color: #efbc86; margin-left: auto; }
+.spin-legend button:hover { color: #ffe3c5; text-decoration: underline; }
+.spin-plot, .spin-no-data { display: flex; gap: 12px; margin-top: 22px; height: clamp(85px, 11vh, 134px); margin-bottom: 15px; }
+.spin-no-data { align-items: center; justify-content: center; font-size: 12px; color: var(--muted); }
+.spin-lines { position: relative; flex: 1; }
+.spin-lines svg { overflow: visible; width: 100%; height: 100%; fill: none; }
+.spin-lines path { vector-effect: non-scaling-stroke; stroke-width: 2px; }
+.spin-lines .spin-guides { stroke: #293646; stroke-width: 1; }
+.spin-speed-line { stroke: var(--cyan); }
+.spin-angle-line { stroke: var(--amber); }
+.spin-lines .spin-cursor { stroke: #c8dce6; stroke-dasharray: 3 3; stroke-width: 1; }
+.spin-ticks, .spin-axis { font: 10px var(--mono); color: #8fa3b8; }
+.spin-ticks span { position: absolute; transform: translateX(-50%); top: calc(100% + 7px); }
+.spin-axis { display: flex; flex-direction: column; text-align: right; justify-content: space-between; margin-block: -6px; }
+.spin-axis:last-child { text-align: left; }
+.spin-notes { flex-wrap: wrap; margin-top: 16px; font-size: 12px; color: #93a5b8; line-height: 1.7; gap: 6px; }
+.spin-notes > span { color: var(--cyan); }
+.spin-notes details { flex-basis: 100%; max-width: 1000px; }
+.spin-notes details p { margin-block: 6px; }
+.spin-notes summary { cursor: pointer; color: #adbed0; width: fit-content; }
+.spin-page .spin-alert { margin-bottom: 12px; color: #ffc196; font-size: 12px; }
+@media (max-height: 835px) and (min-width: 961px) {
+  .spin-page { padding-top: 18px; }
+  .spin-heading { margin-bottom: 16px; }
+  .spin-card-title { height: 50px; }
+  .spin-chart { padding-top: 14px; }
+  .spin-comparison tfoot td { height: 42px; }
+}
+@media (max-width: 1110px) {
+  .spin-page { padding-inline: 18px; }
+  .spin-columns { gap: 13px; }
+  .spin-comparison tbody th img { width: 33px; }
+  .spin-comparison tbody th div { gap: 5px; }
+  .spin-heading p { font-size: 11px; }
+  .spin-actions { gap: 6px; }
+  .spin-actions button { padding-inline: 9px; }
+}
+@media (max-width: 940px) {
+  .spin-page { max-width: 740px; }
+  .spin-columns { grid-template-columns: minmax(0, 1fr); }
+  .spin-left { display: contents; }
+  .spin-record { order: 3; }
+}
+@media (max-width: 540px) {
+  .spin-page { padding: 16px 10px; }
+  .spin-heading { margin: 0 4px 14px; gap: 12px; }
+  .spin-heading h1 { font-size: 21px; }
+  .spin-actions { width: 100%; gap: 7px; }
+  .spin-actions label { flex: 1 1 60%; }
+  .spin-actions button { flex: 1; font-size: 11px; gap: 5px; padding: 7px; white-space: nowrap; }
+  .spin-card-title { height: 50px; padding: 0 12px; }
+  .spin-card-title h2 { font-size: 14px; }
+  .spin-card-title > span { font-size: 11px; }
+  .spin-comparison table { width: calc(100% - 12px); }
+  .spin-comparison thead th:last-child { width: 14%; }
+  .spin-comparison th:first-child { width: 23%; padding-left: 4px; }
+  .spin-comparison th { font-size: 11px; }
+  .spin-comparison tbody th img { display: none; }
+  .spin-comparison tbody td { padding: 2px; }
+  .spin-comparison tbody td button { font-size: 14px; padding: 0; height: 49px; gap: 6px; }
+  .spin-comparison tfoot td, .spin-comparison td:last-child { font-size: 12px; }
+  .spin-comparison tfoot td { height: 40px; }
+  .spin-record, .spin-transport, .spin-chart { padding-inline: 12px; }
+  .spin-times, .spin-transport { gap: 6px; }
+  .spin-legend { gap: 8px; font-size: 11px; }
+  .spin-legend small { display: none; }
+  .spin-notes { font-size: 11px; }
+}

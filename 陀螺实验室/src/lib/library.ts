@@ -1,6 +1,6 @@
 import { Box3, Euler, Matrix3, Matrix4, Vector3 } from 'three';
 import type { AssemblyConfig, Catalog, MeshData, PartDefinition, PhysicalTop, Role, Transform, Vec2, Vec3 } from '../types.ts';
-import { ROLES } from '../types.ts';
+import { AS3047_PAIR, ROLES } from '../types.ts';
 import { importStep, validateFile } from './import-step.ts';
 
 const DEG = Math.PI / 180;
@@ -47,15 +47,60 @@ export function loadMesh(part:PartDefinition):Promise<MeshData>{
   }
   return promise;
 }
-export function createConfig(parts:PartDefinition[],name:string,ringId='p2-baseline'):AssemblyConfig{
-  const selections={} as Record<Role,string>,transforms={} as Record<Role,Transform>,visible={} as Record<Role,boolean>;
-  for(const role of ROLES){
-    const id=role.id==='ring'?ringId:role.id==='lock'?'p5-baseline':role.id==='tip'&&parts.some(p=>p.id==='p4-tip-small-ball')?'p4-tip-small-ball':`p${{body:1,cap:3,tip:4}[role.id as 'body'|'cap'|'tip']}-baseline`;
-    const part=parts.find(p=>p.id===id)||parts.find(p=>p.role===role.id&&!p.historical);
-    selections[role.id]=part?.id||'';transforms[role.id]=structuredClone(part?.defaultTransform||{position:[0,0,0],rotation:[0,0,0]});visible[role.id]=true;
+export function createConfig(parts: PartDefinition[], name: string, ringId = 'p2-baseline'): AssemblyConfig {
+  const selections = {} as Record<Role, string>;
+  const transforms = {} as Record<Role, Transform>;
+  const visible = {} as Record<Role, boolean>;
+  const defaults = {
+    body: 'p1-baseline', cap: 'p3-baseline', lock: 'p5-baseline',
+    tip: parts.some(p => p.id === 'p4-tip-small-ball') ? 'p4-tip-small-ball' : 'p4-baseline',
+    ring: ringId === 'p2-as3047' ? 'p2-as3047-grooved' : ringId,
+    weight: '',
+  };
+  for (const { id } of ROLES) {
+    const part = parts.find(p => p.id === defaults[id]) || parts.find(p => p.role === id && !p.historical);
+    selections[id] = id === 'weight' ? '' : part?.id || '';
+    transforms[id] = structuredClone(part?.defaultTransform || { position: [0,0,0], rotation: [0,0,0] });
+    visible[id] = true;
   }
-  return {name,selections,transforms,visible,density:1.24};
+  transforms.weight = transforms.ring;
+  if (parts.find(p => p.id === selections.ring)?.originalRingId && parts.some(p => p.id === AS3047_PAIR)) {
+    selections.weight = AS3047_PAIR;
+  }
+  return { name, selections, transforms, visible, density: 1.24 };
 }
+
+export function slottedRing(parts: PartDefinition[], ringId: string) {
+  return parts.find(p => p.originalRingId && (p.id === ringId || p.originalRingId === ringId));
+}
+
+export function installPart(config: AssemblyConfig, part: PartDefinition, parts: PartDefinition[], withWeight?: boolean) {
+  const { selections, transforms, visible } = config;
+  if (part.role === 'weight') {
+    const shell = slottedRing(parts, selections.ring);
+    if (!shell || part.id !== AS3047_PAIR) throw new Error('请先选择带 AS3047 双片槽的战斗环。');
+    selections.ring = shell.id;
+    selections.weight = part.id;
+    visible.ring = visible.weight = true;
+    transforms.weight = transforms.ring;
+    return;
+  }
+  if (part.role === 'ring') {
+    const wasSlotted = parts.find(p => p.id === selections.ring)?.originalRingId;
+    const installPair = withWeight ?? (!wasSlotted || Boolean(selections.weight));
+    selections.weight = part.originalRingId && installPair ? AS3047_PAIR : '';
+    visible.weight = true;
+  }
+  selections[part.role] = part.id;
+  transforms[part.role] = structuredClone(part.defaultTransform);
+  transforms.weight = transforms.ring;
+  visible[part.role] = true;
+}
+
+export function cadMassG(part: PartDefinition, printDensity: number) {
+  return part.volumeMm3 * (part.densityGcm3 ?? printDensity) / 1000;
+}
+
 function partMatrix(transform:Transform){return new Matrix4().makeRotationFromEuler(new Euler(...transform.rotation.map(r=>r*DEG) as Vec3,'XYZ')).setPosition(...transform.position);}
 function partBounds(part:PartDefinition):[Vec3,Vec3]{
   // Older locally saved imports predate source bounds; retain their normalized datum.
@@ -67,19 +112,23 @@ export function assemblyMetrics(config:AssemblyConfig,parts:PartDefinition[]){
   const density=Math.max(.05,Math.min(25,Number(config.density)||1.24));
   for(const {id:role} of ROLES){
     const part=lookup.get(config.selections[role]);if(!part)continue;
-    const transform=config.transforms[role]||part.defaultTransform;
+    if (part.role !== role) continue;
+    if (role === 'weight' && (part.id !== AS3047_PAIR || !lookup.get(config.selections.ring)?.originalRingId)) continue;
+    const transform=config.transforms[role === 'weight' ? 'ring' : role]||part.defaultTransform;
     const matrix=partMatrix(transform),center=new Vector3(...part.centerOfMass).applyMatrix4(matrix);
     const measuredMass=config.massOverridesG?.[part.id];
-    const partDensity=typeof measuredMass==='number'&&Number.isFinite(measuredMass)&&measuredMass>=.05&&measuredMass<=1000&&part.volumeMm3>0?measuredMass*1000/part.volumeMm3:density;
-    const mass=part.volumeMm3*partDensity/1e6; // g/cm³ -> kg/mm³
+    const calculatedMassG = cadMassG(part, density);
+    const mass=(typeof measuredMass==='number'&&Number.isFinite(measuredMass)&&measuredMass>=.05&&measuredMass<=1000?measuredMass:calculatedMassG)/1000;
     massG+=mass*1000;
     let izz=part.inertiaZMm5;
-    if(part.inertiaTensorMm5){
+    const tensor = part.inertiaTensorMm5;
+    if(tensor){
       const rot=new Matrix3().setFromMatrix4(matrix).elements;
       const z=[rot[2],rot[5],rot[8]];
-      izz=0;for(let i=0;i<3;i++)for(let j=0;j<3;j++)izz+=z[i]*part.inertiaTensorMm5[i][j]*z[j];
+      izz=0;for(let i=0;i<3;i++)for(let j=0;j<3;j++)izz+=z[i]*tensor[i][j]*z[j];
     }
-    inertia+=(izz*partDensity/1e6+mass*(center.x*center.x+center.y*center.y))*1e-6;
+    const specificIzz = izz / part.volumeMm3;
+    inertia+=mass*(specificIzz+center.x*center.x+center.y*center.y)*1e-6;
     const [lo,hi]=partBounds(part);let boxRadius=0;
     for(const x of [lo[0],hi[0]])for(const y of [lo[1],hi[1]])for(const z of [lo[2],hi[2]]){
       const corner=new Vector3(x,y,z).applyMatrix4(matrix);
@@ -192,7 +241,7 @@ export function meshMassProperties(mesh:MeshData):MeshMassProperties{
   const thin=[size.x,size.y,size.z].some(v=>v<1e-3)?'；零厚方向按0.001 mm估算厚度':'';
   return {volumeMm3:estimate,centerOfMass:reference.toArray() as Vec3,inertiaZMm5:tensor[2][2],inertiaTensorMm5:tensor,estimated:true,closed,note:`${closed?'网格体积或惯量无效':'网格未形成一致闭合边界'}，体积与惯量采用均匀实心外包盒估算${thin}。`};
 }
-export async function importPart(file:File,role:Role,onPhase:(message:string)=>void):Promise<PartDefinition>{
+export async function importPart(file:File,role:Exclude<Role, 'weight'>,onPhase:(message:string)=>void):Promise<PartDefinition>{
   const isStep=/\.(step|stp)$/i.test(file.name);
   if(!isStep&&!/\.stl$/i.test(file.name))throw new Error('请选择 STEP、STP 或 STL 文件。');
   if(file.size===0||file.size>100*1024*1024)throw new Error('请选择 100 MB 以内的非空模型文件。');
@@ -219,7 +268,7 @@ export async function importPart(file:File,role:Role,onPhase:(message:string)=>v
   const properties=meshMassProperties({positions,indices});
   let hull=convexHull(projected);if(hull.length>48)hull=convexHull(hull.filter((_,i)=>i%Math.ceil(hull.length/48)===0));
   const partNumber={body:1,ring:2,cap:3,tip:4,lock:5}[role];
-  const defaults:Record<Role,Transform>={body:{position:[0,0,0],rotation:[0,0,0]},ring:{position:[0,0,11.8],rotation:[0,0,0]},cap:{position:[0,0,23.9],rotation:[180,0,90]},tip:{position:[0,0,-6],rotation:[0,0,0]},lock:{position:[0,0,17.4],rotation:[0,0,0]}};
+  const defaults:Record<Exclude<Role, 'weight'>,Transform>={body:{position:[0,0,0],rotation:[0,0,0]},ring:{position:[0,0,11.8],rotation:[0,0,0]},cap:{position:[0,0,23.9],rotation:[180,0,90]},tip:{position:[0,0,-6],rotation:[0,0,0]},lock:{position:[0,0,17.4],rotation:[0,0,0]}};
   const id=`custom-${crypto.randomUUID()}`;
   const definition:PartDefinition={id,name:file.name.replace(/\.[^.]+$/,''),code:'自定义',role,partNumber,family:properties.estimated?'本地导入 · 物性估算':'本地导入',historical:false,meshUrl:`custom:${id}`,stepUrl:'',dimensions:[size.x,size.y,size.z],bounds:[[-size.x/2,-size.y/2,0],[size.x/2,size.y/2,size.z]],volumeMm3:properties.volumeMm3,inertiaZMm5:properties.inertiaZMm5,inertiaTensorMm5:properties.inertiaTensorMm5,centerOfMass:properties.centerOfMass,geometryEstimated:properties.estimated,geometryNote:properties.note,radiusMm:radius,hull,color:'#b3bac9',defaultTransform:defaults[role],custom:true};
   const mesh={positions,indices};

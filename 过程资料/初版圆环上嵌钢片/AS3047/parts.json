@@ -1,0 +1,65 @@
+{
+  "SKF_AS3047_30x47x1_两片.step": {
+    "id": "skf-as3047-pair"
+  },
+  "P2_初版圆环_AS3047双片槽.step": {
+    "id": "p2-as3047-grooved",
+    "originalId": "p2-baseline",
+    "originalPath": "part2_战斗环/打印适配基准/part2_参数化基准.step"
+  },
+  "A_三翼突击_AS3047双片槽.step": {
+    "id": "ring-a-as3047",
+    "originalId": "ring-a",
+    "originalPath": "part2_战斗环/A-D_基础轮廓/A_三翼突击.step"
+  },
+  "B_四锤破阵_AS3047双片槽.step": {
+    "id": "ring-b-as3047",
+    "originalId": "ring-b",
+    "originalPath": "part2_战斗环/A-D_基础轮廓/B_四锤破阵.step"
+  },
+  "C_六齿旋锋_AS3047双片槽.step": {
+    "id": "ring-c-as3047",
+    "originalId": "ring-c",
+    "originalPath": "part2_战斗环/A-D_基础轮廓/C_六齿旋锋.step"
+  },
+  "D_双翼重击_AS3047双片槽.step": {
+    "id": "ring-d-as3047",
+    "originalId": "ring-d",
+    "originalPath": "part2_战斗环/A-D_基础轮廓/D_双翼重击.step"
+  },
+  "E_龙脊三翼_AS3047双片槽.step": {
+    "id": "ring-e-as3047",
+    "originalId": "ring-e",
+    "originalPath": "part2_战斗环/E-G_立体翼面/E_龙脊三翼.step"
+  },
+  "F_涡轮六翼_AS3047双片槽.step": {
+    "id": "ring-f-as3047",
+    "originalId": "ring-f",
+    "originalPath": "part2_战斗环/E-G_立体翼面/F_涡轮六翼.step"
+  },
+  "G_双层四爪_AS3047双片槽.step": {
+    "id": "ring-g-as3047",
+    "originalId": "ring-g",
+    "originalPath": "part2_战斗环/E-G_立体翼面/G_双层四爪.step"
+  },
+  "H_双螺旋交织环_AS3047双片槽.step": {
+    "id": "ring-h-as3047",
+    "originalId": "ring-h",
+    "originalPath": "part2_战斗环/H-I_整体结构/H_双螺旋交织环.step"
+  },
+  "I_三向折面装甲环_AS3047双片槽.step": {
+    "id": "ring-i-as3047",
+    "originalId": "ring-i",
+    "originalPath": "part2_战斗环/H-I_整体结构/I_三向折面装甲环.step"
+  },
+  "烈风天翼S_V3_最终版_AS3047双片槽.step": {
+    "id": "ring-gale-final-as3047",
+    "originalId": "ring-gale-final",
+    "originalPath": "part2_战斗环/烈风天翼S/烈风天翼S_V3_最终版.step"
+  },
+  "J_三翼抬升环_AS3047双片槽.step": {
+    "id": "ring-j-as3047",
+    "originalId": "ring-j",
+    "originalPath": "part2_战斗环/J_定向抬升/J_三翼抬升环.step"
+  }
+}

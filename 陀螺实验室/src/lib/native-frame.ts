@@ -1,4 +1,5 @@
 import type { BattleBody, BattleSnapshot, Vec3 } from '../types.ts';
+import { readEnergyAuditAvailability } from './energy-audit.ts';
 
 interface NativeBody {
   position: number[]; quaternion: number[]; angularVelocity: number[];
@@ -11,6 +12,7 @@ export interface NativeFrame {
   events?: {time: number; text: string}[];
   stats?: BattleSnapshot['stats'] & { realTimeFactor?: number }; diagnostics?: string[];
   result?: BattleSnapshot['result'];
+  energyAudit?: unknown;
 }
 
 function finiteVector(value: number[], length: number) {
@@ -41,6 +43,7 @@ export function nativeSnapshot(frame: NativeFrame): BattleSnapshot {
   });
   return { time: frame.time, bodies, collisions: frame.collisions || 0, energy: frame.energy,
     events: frame.events || [], stats: frame.stats ? { ...frame.stats, rtf: frame.stats.rtf ?? frame.stats.realTimeFactor } : undefined, diagnostics: frame.diagnostics,
-    result: frame.result ? { ...frame.result, loserIndices: [...frame.result.loserIndices] } : undefined };
+    result: frame.result ? { ...frame.result, loserIndices: [...frame.result.loserIndices] } : undefined,
+    energyAudit: readEnergyAuditAvailability(frame.energyAudit) };
 }
 

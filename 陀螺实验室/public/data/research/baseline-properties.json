@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
   "sourcePath": "陀螺实验室/public/catalog.json",
-  "sourceSha256": "f897991ed98d1350b846a8e44b5f421b890c568578b7c05ab8402593e2d210e2",
-  "sourceModifiedAt": "2026-11-24T15:34:51.099312+00:00",
-  "copiedAt": "2026-11-24T15:36:20.706160+00:00",
+  "sourceSha256": "8c708e220a6b804e93c955deb6cf75acc5b8bed59bf6804b87f42058b554c988",
+  "sourceModifiedAt": "2026-12-12T10:35:58.497496+00:00",
+  "copiedAt": "2026-12-12T10:37:43.043268+00:00",
   "densityGcm3": 1.24,
-  "method": "Current exact STEP adaptive B-rep volume/COM/inertia from catalog; uniform solid PLA at 1.24g/cm3, not measured printed mass.",
+  "method": "STEP CAD integrals. massG and IzzKgM2 use solid PLA at 1.24 g/cm3 for printed parts and steel at 7.85 g/cm3 for both AS3047 washers together. The legacy uniformPLA columns apply to printed parts only.",
   "parts": [
     {
       "id": "p1-baseline",
@@ -19,7 +19,11 @@
       "radiusOfGyrationZMm": 11.699783286810218,
       "IzzKgM2_uniformPLA": 9.276745864818587e-07,
       "nearestPrincipalAxisTiltDegrees": 0.0,
-      "volumeMm3": 5465.354529609345
+      "volumeMm3": 5465.354529609345,
+      "material": "PLA",
+      "densityGcm3": 1.24,
+      "massG": 6.777039616715587,
+      "IzzKgM2": 9.276745864818587e-07
     },
     {
       "id": "p2-baseline",
@@ -33,7 +37,29 @@
       "radiusOfGyrationZMm": 21.29190670979888,
       "IzzKgM2_uniformPLA": 7.087388074907934e-06,
       "nearestPrincipalAxisTiltDegrees": 0.0,
-      "volumeMm3": 12607.687017993921
+      "volumeMm3": 12607.687017993921,
+      "material": "PLA",
+      "densityGcm3": 1.24,
+      "massG": 15.633531902312463,
+      "IzzKgM2": 7.087388074907934e-06
+    },
+    {
+      "id": "p2-as3047-grooved",
+      "name": "初版圆环 · 双片槽",
+      "role": "ring",
+      "massG_uniformPLA": 12.409638527099265,
+      "heightMm": 7.60000000000142,
+      "diameterEnvelopeMm": 55.00000000000001,
+      "comZMm": 3.1251215479358905,
+      "radialCOMOffsetMm": 1.12811787239149e-13,
+      "radiusOfGyrationZMm": 21.536348368856356,
+      "IzzKgM2_uniformPLA": 5.755767819912637e-06,
+      "nearestPrincipalAxisTiltDegrees": 0.0,
+      "volumeMm3": 10007.773005725214,
+      "material": "PLA",
+      "densityGcm3": 1.24,
+      "massG": 12.409638527099265,
+      "IzzKgM2": 5.755767819912637e-06
     },
     {
       "id": "p3-baseline",
@@ -47,7 +73,11 @@
       "radiusOfGyrationZMm": 6.485197556544273,
       "IzzKgM2_uniformPLA": 9.356195431046355e-08,
       "nearestPrincipalAxisTiltDegrees": 8.537736462515939e-07,
-      "volumeMm3": 1794.0361041057413
+      "volumeMm3": 1794.0361041057413,
+      "material": "PLA",
+      "densityGcm3": 1.24,
+      "massG": 2.224604769091119,
+      "IzzKgM2": 9.356195431046355e-08
     },
     {
       "id": "p4-baseline",
@@ -61,7 +91,11 @@
       "radiusOfGyrationZMm": 5.822530555054237,
       "IzzKgM2_uniformPLA": 6.350273859412242e-08,
       "nearestPrincipalAxisTiltDegrees": 0.0,
-      "volumeMm3": 1510.5921281110764
+      "volumeMm3": 1510.5921281110764,
+      "material": "PLA",
+      "densityGcm3": 1.24,
+      "massG": 1.8731342388577348,
+      "IzzKgM2": 6.350273859412242e-08
     },
     {
       "id": "p5-baseline",
@@ -75,7 +109,11 @@
       "radiusOfGyrationZMm": 15.562784117536962,
       "IzzKgM2_uniformPLA": 1.1469727006244294e-06,
       "nearestPrincipalAxisTiltDegrees": 8.537736462515939e-07,
-      "volumeMm3": 3819.062888357254
+      "volumeMm3": 3819.062888357254,
+      "material": "PLA",
+      "densityGcm3": 1.24,
+      "massG": 4.735637981562995,
+      "IzzKgM2": 1.1469727006244294e-06
     },
     {
       "id": "p6-baseline",
@@ -89,7 +127,11 @@
       "radiusOfGyrationZMm": 15.562784109097574,
       "IzzKgM2_uniformPLA": 1.1469727015726656e-06,
       "nearestPrincipalAxisTiltDegrees": 0.0,
-      "volumeMm3": 3819.0628956565906
+      "volumeMm3": 3819.0628956565906,
+      "material": "PLA",
+      "densityGcm3": 1.24,
+      "massG": 4.735637990614172,
+      "IzzKgM2": 1.1469727015726656e-06
     },
     {
       "id": "p1-trilobe",
@@ -103,7 +145,11 @@
       "radiusOfGyrationZMm": 11.752498715672777,
       "IzzKgM2_uniformPLA": 9.810045640096816e-07,
       "nearestPrincipalAxisTiltDegrees": 0.0,
-      "volumeMm3": 5727.8141489747395
+      "volumeMm3": 5727.8141489747395,
+      "material": "PLA",
+      "densityGcm3": 1.24,
+      "massG": 7.1024895447286776,
+      "IzzKgM2": 9.810045640096816e-07
     },
     {
       "id": "p1-hex-shell",
@@ -117,7 +163,11 @@
       "radiusOfGyrationZMm": 12.21358763615738,
       "IzzKgM2_uniformPLA": 1.2272371499444422e-06,
       "nearestPrincipalAxisTiltDegrees": 0.0,
-      "volumeMm3": 6634.6849083796305
+      "volumeMm3": 6634.6849083796305,
+      "material": "PLA",
+      "densityGcm3": 1.24,
+      "massG": 8.227009286390741,
+      "IzzKgM2": 1.2272371499444422e-06
     },
     {
       "id": "p1-spiral-shell",
@@ -131,7 +181,11 @@
       "radiusOfGyrationZMm": 12.283541294505644,
       "IzzKgM2_uniformPLA": 1.2731589780636056e-06,
       "nearestPrincipalAxisTiltDegrees": 8.537736462515939e-07,
-      "volumeMm3": 6804.775025383179
+      "volumeMm3": 6804.775025383179,
+      "material": "PLA",
+      "densityGcm3": 1.24,
+      "massG": 8.437921031475142,
+      "IzzKgM2": 1.2731589780636056e-06
     },
     {
       "id": "p1-smooth-low",
@@ -145,7 +199,11 @@
       "radiusOfGyrationZMm": 11.921321136351342,
       "IzzKgM2_uniformPLA": 1.0926023970196326e-06,
       "nearestPrincipalAxisTiltDegrees": 0.0,
-      "volumeMm3": 6199.999999965567
+      "volumeMm3": 6199.999999965567,
+      "material": "PLA",
+      "densityGcm3": 1.24,
+      "massG": 7.687999999957304,
+      "IzzKgM2": 1.0926023970196326e-06
     },
     {
       "id": "p1-smooth-mid",
@@ -159,7 +217,11 @@
       "radiusOfGyrationZMm": 11.828058431850264,
       "IzzKgM2_uniformPLA": 1.0408780690135172e-06,
       "nearestPrincipalAxisTiltDegrees": 0.0,
-      "volumeMm3": 5999.99999991395
+      "volumeMm3": 5999.99999991395,
+      "material": "PLA",
+      "densityGcm3": 1.24,
+      "massG": 7.439999999893298,
+      "IzzKgM2": 1.0408780690135172e-06
     },
     {
       "id": "p1-smooth-high",
@@ -173,7 +235,11 @@
       "radiusOfGyrationZMm": 11.794096445990412,
       "IzzKgM2_uniformPLA": 1.00041231335917e-06,
       "nearestPrincipalAxisTiltDegrees": 0.0,
-      "volumeMm3": 5800.000000059474
+      "volumeMm3": 5800.000000059474,
+      "material": "PLA",
+      "densityGcm3": 1.24,
+      "massG": 7.192000000073747,
+      "IzzKgM2": 1.00041231335917e-06
     },
     {
       "id": "p1-smooth-triwave",
@@ -187,7 +253,11 @@
       "radiusOfGyrationZMm": 11.810493119332273,
       "IzzKgM2_uniformPLA": 1.0204923623205372e-06,
       "nearestPrincipalAxisTiltDegrees": 0.0,
-      "volumeMm3": 5899.999999929959
+      "volumeMm3": 5899.999999929959,
+      "material": "PLA",
+      "densityGcm3": 1.24,
+      "massG": 7.315999999913148,
+      "IzzKgM2": 1.0204923623205372e-06
     },
     {
       "id": "p4-tip-flat",
@@ -201,7 +271,11 @@
       "radiusOfGyrationZMm": 5.767725433743085,
       "IzzKgM2_uniformPLA": 6.360002885516397e-08,
       "nearestPrincipalAxisTiltDegrees": 1.2074182697257333e-06,
-      "volumeMm3": 1541.79442634655
+      "volumeMm3": 1541.79442634655,
+      "material": "PLA",
+      "densityGcm3": 1.24,
+      "massG": 1.911825088669722,
+      "IzzKgM2": 6.360002885516397e-08
     },
     {
       "id": "p4-tip-small-ball",
@@ -215,7 +289,11 @@
       "radiusOfGyrationZMm": 5.744058307783113,
       "IzzKgM2_uniformPLA": 6.365244138097664e-08,
       "nearestPrincipalAxisTiltDegrees": 8.537736462515939e-07,
-      "volumeMm3": 1555.806927460179
+      "volumeMm3": 1555.806927460179,
+      "material": "PLA",
+      "densityGcm3": 1.24,
+      "massG": 1.929200590050622,
+      "IzzKgM2": 6.365244138097664e-08
     },
     {
       "id": "p4-tip-wide-ball",
@@ -229,7 +307,11 @@
       "radiusOfGyrationZMm": 5.667132891087106,
       "IzzKgM2_uniformPLA": 6.427866145135322e-08,
       "nearestPrincipalAxisTiltDegrees": 0.0,
-      "volumeMm3": 1614.0550603962072
+      "volumeMm3": 1614.0550603962072,
+      "material": "PLA",
+      "densityGcm3": 1.24,
+      "massG": 2.001428274891297,
+      "IzzKgM2": 6.427866145135322e-08
     },
     {
       "id": "ring-a",
@@ -243,7 +325,29 @@
       "radiusOfGyrationZMm": 20.94481202903031,
       "IzzKgM2_uniformPLA": 6.260927835090127e-06,
       "nearestPrincipalAxisTiltDegrees": 0.0,
-      "volumeMm3": 11509.70198138426
+      "volumeMm3": 11509.70198138426,
+      "material": "PLA",
+      "densityGcm3": 1.24,
+      "massG": 14.272030456916482,
+      "IzzKgM2": 6.260927835090127e-06
+    },
+    {
+      "id": "ring-a-as3047",
+      "name": "A · 三翼突击 · 双片槽",
+      "role": "ring",
+      "massG_uniformPLA": 11.048137081702329,
+      "heightMm": 7.600000000006707,
+      "diameterEnvelopeMm": 59.96825510507709,
+      "comZMm": 3.0419538626362472,
+      "radialCOMOffsetMm": 9.91174496030594e-13,
+      "radiusOfGyrationZMm": 21.122651416530793,
+      "IzzKgM2_uniformPLA": 4.929307580094485e-06,
+      "nearestPrincipalAxisTiltDegrees": 0.0,
+      "volumeMm3": 8909.787969114781,
+      "material": "PLA",
+      "densityGcm3": 1.24,
+      "massG": 11.048137081702329,
+      "IzzKgM2": 4.929307580094485e-06
     },
     {
       "id": "ring-b",
@@ -257,7 +361,29 @@
       "radiusOfGyrationZMm": 21.2502400603318,
       "IzzKgM2_uniformPLA": 6.736131305381925e-06,
       "nearestPrincipalAxisTiltDegrees": 8.537736462515939e-07,
-      "volumeMm3": 12029.87674944493
+      "volumeMm3": 12029.87674944493,
+      "material": "PLA",
+      "densityGcm3": 1.24,
+      "massG": 14.917047169311713,
+      "IzzKgM2": 6.736131305381925e-06
+    },
+    {
+      "id": "ring-b-as3047",
+      "name": "B · 四锤破阵 · 双片槽",
+      "role": "ring",
+      "massG_uniformPLA": 11.693153794097345,
+      "heightMm": 7.600000000004109,
+      "diameterEnvelopeMm": 59.80439625735429,
+      "comZMm": 3.083769136426414,
+      "radialCOMOffsetMm": 5.364812536738029e-12,
+      "radiusOfGyrationZMm": 21.498708625324785,
+      "IzzKgM2_uniformPLA": 5.404511050386195e-06,
+      "nearestPrincipalAxisTiltDegrees": 0.0,
+      "volumeMm3": 9429.962737175278,
+      "material": "PLA",
+      "densityGcm3": 1.24,
+      "massG": 11.693153794097345,
+      "IzzKgM2": 5.404511050386195e-06
     },
     {
       "id": "ring-c",
@@ -271,7 +397,29 @@
       "radiusOfGyrationZMm": 20.980501508680955,
       "IzzKgM2_uniformPLA": 6.3375772789160365e-06,
       "nearestPrincipalAxisTiltDegrees": 8.537736462515939e-07,
-      "volumeMm3": 11611.006082388842
+      "volumeMm3": 11611.006082388842,
+      "material": "PLA",
+      "densityGcm3": 1.24,
+      "massG": 14.397647542162163,
+      "IzzKgM2": 6.3375772789160365e-06
+    },
+    {
+      "id": "ring-c-as3047",
+      "name": "C · 六齿旋锋 · 双片槽",
+      "role": "ring",
+      "massG_uniformPLA": 11.173754166945367,
+      "heightMm": 7.600000000007554,
+      "diameterEnvelopeMm": 59.96875425950409,
+      "comZMm": 3.0504759354186333,
+      "radialCOMOffsetMm": 5.066004735305687e-12,
+      "radiusOfGyrationZMm": 21.16625394436526,
+      "IzzKgM2_uniformPLA": 5.005957023919397e-06,
+      "nearestPrincipalAxisTiltDegrees": 8.537736462515939e-07,
+      "volumeMm3": 9011.09207011723,
+      "material": "PLA",
+      "densityGcm3": 1.24,
+      "massG": 11.173754166945367,
+      "IzzKgM2": 5.005957023919397e-06
     },
     {
       "id": "ring-d",
@@ -285,7 +433,29 @@
       "radiusOfGyrationZMm": 20.75511037416452,
       "IzzKgM2_uniformPLA": 5.990212305364755e-06,
       "nearestPrincipalAxisTiltDegrees": 0.0,
-      "volumeMm3": 11214.255206294501
+      "volumeMm3": 11214.255206294501,
+      "material": "PLA",
+      "densityGcm3": 1.24,
+      "massG": 13.905676455805182,
+      "IzzKgM2": 5.990212305364755e-06
+    },
+    {
+      "id": "ring-d-as3047",
+      "name": "D · 双翼重击 · 双片槽",
+      "role": "ring",
+      "massG_uniformPLA": 10.68178308059056,
+      "heightMm": 7.60000000000589,
+      "diameterEnvelopeMm": 59.94517798638771,
+      "comZMm": 3.015955091331459,
+      "radialCOMOffsetMm": 6.625338682445596e-11,
+      "radiusOfGyrationZMm": 20.88360467535465,
+      "IzzKgM2_uniformPLA": 4.658592050368889e-06,
+      "nearestPrincipalAxisTiltDegrees": 0.0,
+      "volumeMm3": 8614.341194024644,
+      "material": "PLA",
+      "densityGcm3": 1.24,
+      "massG": 10.68178308059056,
+      "IzzKgM2": 4.658592050368889e-06
     },
     {
       "id": "ring-e",
@@ -299,7 +469,29 @@
       "radiusOfGyrationZMm": 22.461920828447656,
       "IzzKgM2_uniformPLA": 8.683429003505381e-06,
       "nearestPrincipalAxisTiltDegrees": 0.0,
-      "volumeMm3": 13879.562866595592
+      "volumeMm3": 13879.562866595592,
+      "material": "PLA",
+      "densityGcm3": 1.24,
+      "massG": 17.210657954578537,
+      "IzzKgM2": 8.683429003505381e-06
+    },
+    {
+      "id": "ring-e-as3047",
+      "name": "E · 龙脊三翼 · 双片槽",
+      "role": "ring",
+      "massG_uniformPLA": 13.986764551581127,
+      "heightMm": 11.079265694548287,
+      "diameterEnvelopeMm": 64.50201917718329,
+      "comZMm": 3.8105037192257702,
+      "radialCOMOffsetMm": 4.754399368610346e-09,
+      "radiusOfGyrationZMm": 22.926537392896762,
+      "IzzKgM2_uniformPLA": 7.351808738233621e-06,
+      "nearestPrincipalAxisTiltDegrees": 8.537736462515939e-07,
+      "volumeMm3": 11279.648831920264,
+      "material": "PLA",
+      "densityGcm3": 1.24,
+      "massG": 13.986764551581127,
+      "IzzKgM2": 7.351808738233621e-06
     },
     {
       "id": "ring-f",
@@ -313,7 +505,29 @@
       "radiusOfGyrationZMm": 22.042238649325274,
       "IzzKgM2_uniformPLA": 7.948384335424056e-06,
       "nearestPrincipalAxisTiltDegrees": 0.0,
-      "volumeMm3": 13193.067162468167
+      "volumeMm3": 13193.067162468167,
+      "material": "PLA",
+      "densityGcm3": 1.24,
+      "massG": 16.359403281460526,
+      "IzzKgM2": 7.948384335424056e-06
+    },
+    {
+      "id": "ring-f-as3047",
+      "name": "F · 涡轮六翼 · 双片槽",
+      "role": "ring",
+      "massG_uniformPLA": 13.13550990412358,
+      "heightMm": 10.204750080166415,
+      "diameterEnvelopeMm": 63.14612908686279,
+      "comZMm": 3.6597868116290764,
+      "radialCOMOffsetMm": 1.011714279358771e-09,
+      "radiusOfGyrationZMm": 22.443953330871963,
+      "IzzKgM2_uniformPLA": 6.616764079624683e-06,
+      "nearestPrincipalAxisTiltDegrees": 0.0,
+      "volumeMm3": 10593.15314848676,
+      "material": "PLA",
+      "densityGcm3": 1.24,
+      "massG": 13.13550990412358,
+      "IzzKgM2": 6.616764079624683e-06
     },
     {
       "id": "ring-g",
@@ -327,7 +541,29 @@
       "radiusOfGyrationZMm": 22.535863521024428,
       "IzzKgM2_uniformPLA": 9.018454723787056e-06,
       "nearestPrincipalAxisTiltDegrees": 0.0,
-      "volumeMm3": 14320.627108744435
+      "volumeMm3": 14320.627108744435,
+      "material": "PLA",
+      "densityGcm3": 1.24,
+      "massG": 17.7575776148431,
+      "IzzKgM2": 9.018454723787056e-06
+    },
+    {
+      "id": "ring-g-as3047",
+      "name": "G · 双层四爪 · 双片槽",
+      "role": "ring",
+      "massG_uniformPLA": 14.533684222971711,
+      "heightMm": 10.729504005900242,
+      "diameterEnvelopeMm": 63.59587159914737,
+      "comZMm": 3.7033596084288685,
+      "radialCOMOffsetMm": 4.7152269750877146e-09,
+      "radiusOfGyrationZMm": 22.9977794243932,
+      "IzzKgM2_uniformPLA": 7.686834460962522e-06,
+      "nearestPrincipalAxisTiltDegrees": 0.0,
+      "volumeMm3": 11720.713083041703,
+      "material": "PLA",
+      "densityGcm3": 1.24,
+      "massG": 14.533684222971711,
+      "IzzKgM2": 7.686834460962522e-06
     },
     {
       "id": "ring-h",
@@ -341,7 +577,29 @@
       "radiusOfGyrationZMm": 22.10312324242947,
       "IzzKgM2_uniformPLA": 7.658022828233089e-06,
       "nearestPrincipalAxisTiltDegrees": 0.0,
-      "volumeMm3": 12641.181910571162
+      "volumeMm3": 12641.181910571162,
+      "material": "PLA",
+      "densityGcm3": 1.24,
+      "massG": 15.675065569108241,
+      "IzzKgM2": 7.658022828233089e-06
+    },
+    {
+      "id": "ring-h-as3047",
+      "name": "H · 双螺旋交织环 · 双片槽",
+      "role": "ring",
+      "massG_uniformPLA": 12.45117219389489,
+      "heightMm": 11.20000010000142,
+      "diameterEnvelopeMm": 65.19926905773208,
+      "comZMm": 4.124583041122539,
+      "radialCOMOffsetMm": 5.704174147226923e-11,
+      "radiusOfGyrationZMm": 22.541005891359312,
+      "IzzKgM2_uniformPLA": 6.326402573237783e-06,
+      "nearestPrincipalAxisTiltDegrees": 0.0,
+      "volumeMm3": 10041.267898302329,
+      "material": "PLA",
+      "densityGcm3": 1.24,
+      "massG": 12.45117219389489,
+      "IzzKgM2": 6.326402573237783e-06
     },
     {
       "id": "ring-i",
@@ -355,7 +613,65 @@
       "radiusOfGyrationZMm": 21.84449224852257,
       "IzzKgM2_uniformPLA": 7.387760951251557e-06,
       "nearestPrincipalAxisTiltDegrees": 0.0,
-      "volumeMm3": 12485.537410552617
+      "volumeMm3": 12485.537410552617,
+      "material": "PLA",
+      "densityGcm3": 1.24,
+      "massG": 15.482066389085245,
+      "IzzKgM2": 7.387760951251557e-06
+    },
+    {
+      "id": "ring-i-as3047",
+      "name": "I · 三向折面装甲环 · 双片槽",
+      "role": "ring",
+      "massG_uniformPLA": 12.258173013868477,
+      "heightMm": 11.000000000004109,
+      "diameterEnvelopeMm": 65.44982811283771,
+      "comZMm": 3.339159114315676,
+      "radialCOMOffsetMm": 3.685162402037204e-10,
+      "radiusOfGyrationZMm": 22.227217779584574,
+      "IzzKgM2_uniformPLA": 6.0561406962550846e-06,
+      "nearestPrincipalAxisTiltDegrees": 0.0,
+      "volumeMm3": 9885.62339828103,
+      "material": "PLA",
+      "densityGcm3": 1.24,
+      "massG": 12.258173013868477,
+      "IzzKgM2": 6.0561406962550846e-06
+    },
+    {
+      "id": "ring-j",
+      "name": "J · 三翼抬升环（俯视顺时针）",
+      "role": "ring",
+      "massG_uniformPLA": 18.19194467721992,
+      "heightMm": 10.651650725410002,
+      "diameterEnvelopeMm": 65.00110456685731,
+      "comZMm": 3.091717229765403,
+      "radialCOMOffsetMm": 3.886413855364905e-12,
+      "radiusOfGyrationZMm": 22.52452946109315,
+      "IzzKgM2_uniformPLA": 9.229763675797525e-06,
+      "nearestPrincipalAxisTiltDegrees": 0.0,
+      "volumeMm3": 14670.923126790256,
+      "material": "PLA",
+      "densityGcm3": 1.24,
+      "massG": 18.19194467721992,
+      "IzzKgM2": 9.229763675797525e-06
+    },
+    {
+      "id": "ring-j-as3047",
+      "name": "J · 三翼抬升环（俯视顺时针） · 双片槽",
+      "role": "ring",
+      "massG_uniformPLA": 14.968051302006423,
+      "heightMm": 10.651650725410002,
+      "diameterEnvelopeMm": 65.00110456685731,
+      "comZMm": 2.696423535641202,
+      "radialCOMOffsetMm": 4.719124895349185e-12,
+      "radiusOfGyrationZMm": 22.970998653912456,
+      "IzzKgM2_uniformPLA": 7.898143420802154e-06,
+      "nearestPrincipalAxisTiltDegrees": 0.0,
+      "volumeMm3": 12071.009114521308,
+      "material": "PLA",
+      "densityGcm3": 1.24,
+      "massG": 14.968051302006423,
+      "IzzKgM2": 7.898143420802154e-06
     },
     {
       "id": "ring-gale-final",
@@ -369,7 +685,47 @@
       "radiusOfGyrationZMm": 23.889053307914313,
       "IzzKgM2_uniformPLA": 1.166875579531533e-05,
       "nearestPrincipalAxisTiltDegrees": 0.0,
-      "volumeMm3": 16489.405066452717
+      "volumeMm3": 16489.405066452717,
+      "material": "PLA",
+      "densityGcm3": 1.24,
+      "massG": 20.44686228240137,
+      "IzzKgM2": 1.166875579531533e-05
+    },
+    {
+      "id": "ring-gale-final-as3047",
+      "name": "烈风天翼 S · 双片槽",
+      "role": "ring",
+      "massG_uniformPLA": 17.22296886038525,
+      "heightMm": 12.01847246099257,
+      "diameterEnvelopeMm": 67.99999999999942,
+      "comZMm": 3.920854008233458,
+      "radialCOMOffsetMm": 5.050388799580368e-09,
+      "radiusOfGyrationZMm": 24.49887246351552,
+      "IzzKgM2_uniformPLA": 1.0337135523580176e-05,
+      "nearestPrincipalAxisTiltDegrees": 0.0,
+      "volumeMm3": 13889.49101643972,
+      "material": "PLA",
+      "densityGcm3": 1.24,
+      "massG": 17.22296886038525,
+      "IzzKgM2": 1.0337135523580176e-05
+    },
+    {
+      "id": "skf-as3047-pair",
+      "name": "SKF AS3047 钢片 × 2",
+      "role": "weight",
+      "massG_uniformPLA": null,
+      "heightMm": 1.9999999999999996,
+      "diameterEnvelopeMm": 47.00000122703156,
+      "comZMm": 4.6000000000000005,
+      "radialCOMOffsetMm": 9.588482906949869e-13,
+      "radiusOfGyrationZMm": 19.713574003716307,
+      "IzzKgM2_uniformPLA": null,
+      "nearestPrincipalAxisTiltDegrees": 0.0,
+      "volumeMm3": 2056.1723917744275,
+      "material": "steel",
+      "densityGcm3": 7.85,
+      "massG": 16.140953275429254,
+      "IzzKgM2": 6.272777966663685e-06
     },
     {
       "id": "p1-cadquery",
@@ -383,21 +739,11 @@
       "radiusOfGyrationZMm": 11.699783286891444,
       "IzzKgM2_uniformPLA": 9.276745864770941e-07,
       "nearestPrincipalAxisTiltDegrees": 0.0,
-      "volumeMm3": 5465.354529505389
-    },
-    {
-      "id": "p2-cadquery",
-      "name": "part2 · 初版圆形战斗环 · CadQuery独立重建",
-      "role": "ring",
-      "massG_uniformPLA": 15.633661033599527,
-      "heightMm": 7.60000000000142,
-      "diameterEnvelopeMm": 55.00000000000001,
-      "comZMm": 3.496679963067697,
-      "radialCOMOffsetMm": 0.0001167151968424873,
-      "radiusOfGyrationZMm": 21.291857511374317,
-      "IzzKgM2_uniformPLA": 7.08741386260306e-06,
-      "nearestPrincipalAxisTiltDegrees": 7.29064706966039e-05,
-      "volumeMm3": 12607.791156128651
+      "volumeMm3": 5465.354529505389,
+      "material": "PLA",
+      "densityGcm3": 1.24,
+      "massG": 6.777039616586682,
+      "IzzKgM2": 9.276745864770941e-07
     },
     {
       "id": "p3-cadquery",
@@ -411,7 +757,11 @@
       "radiusOfGyrationZMm": 6.485197556544049,
       "IzzKgM2_uniformPLA": 9.356195431046551e-08,
       "nearestPrincipalAxisTiltDegrees": 8.537736462515939e-07,
-      "volumeMm3": 1794.0361041059025
+      "volumeMm3": 1794.0361041059025,
+      "material": "PLA",
+      "densityGcm3": 1.24,
+      "massG": 2.2246047690913193,
+      "IzzKgM2": 9.356195431046551e-08
     },
     {
       "id": "p4-cadquery",
@@ -425,7 +775,11 @@
       "radiusOfGyrationZMm": 5.82252874784197,
       "IzzKgM2_uniformPLA": 6.35026778508416e-08,
       "nearestPrincipalAxisTiltDegrees": 0.0,
-      "volumeMm3": 1510.5916208830645
+      "volumeMm3": 1510.5916208830645,
+      "material": "PLA",
+      "densityGcm3": 1.24,
+      "massG": 1.8731336098949998,
+      "IzzKgM2": 6.35026778508416e-08
     },
     {
       "id": "p5-cadquery",
@@ -439,7 +793,11 @@
       "radiusOfGyrationZMm": 15.562784102448557,
       "IzzKgM2_uniformPLA": 1.146972702127739e-06,
       "nearestPrincipalAxisTiltDegrees": 0.0,
-      "volumeMm3": 3819.0629007681123
+      "volumeMm3": 3819.0629007681123,
+      "material": "PLA",
+      "densityGcm3": 1.24,
+      "massG": 4.73563799695246,
+      "IzzKgM2": 1.146972702127739e-06
     },
     {
       "id": "p6-cadquery",
@@ -453,49 +811,11 @@
       "radiusOfGyrationZMm": 15.562784107950952,
       "IzzKgM2_uniformPLA": 1.1469727017241382e-06,
       "nearestPrincipalAxisTiltDegrees": 0.0,
-      "volumeMm3": 3819.0628967237017
-    },
-    {
-      "id": "ring-gale-round1",
-      "name": "烈风天翼 S · V3第一轮",
-      "role": "ring",
-      "massG_uniformPLA": 21.980436854413572,
-      "heightMm": 12.000000100001422,
-      "diameterEnvelopeMm": 67.99999999999942,
-      "comZMm": 4.218060756854313,
-      "radialCOMOffsetMm": 1.0354042330046697e-08,
-      "radiusOfGyrationZMm": 24.453127474088326,
-      "IzzKgM2_uniformPLA": 1.3143321862417521e-05,
-      "nearestPrincipalAxisTiltDegrees": 8.537736462515939e-07,
-      "volumeMm3": 17726.15875355933
-    },
-    {
-      "id": "ring-gale-v1",
-      "name": "烈风天翼 S · V1",
-      "role": "ring",
-      "massG_uniformPLA": 24.677583623768577,
-      "heightMm": 11.200000100001711,
-      "diameterEnvelopeMm": 68.04357179581974,
-      "comZMm": 4.098338712588503,
-      "radialCOMOffsetMm": 1.0112223866305849e-07,
-      "radiusOfGyrationZMm": 24.828008130402935,
-      "IzzKgM2_uniformPLA": 1.5212002570241714e-05,
-      "nearestPrincipalAxisTiltDegrees": 0.0,
-      "volumeMm3": 19901.2771159424
-    },
-    {
-      "id": "ring-gale-v2",
-      "name": "烈风天翼 S · V2翘翼修订",
-      "role": "ring",
-      "massG_uniformPLA": 22.598177505224218,
-      "heightMm": 14.400000100001469,
-      "diameterEnvelopeMm": 67.98359467616926,
-      "comZMm": 4.80328211996007,
-      "radialCOMOffsetMm": 2.0164776154843546e-08,
-      "radiusOfGyrationZMm": 24.599532008859978,
-      "IzzKgM2_uniformPLA": 1.3674992777265673e-05,
-      "nearestPrincipalAxisTiltDegrees": 8.537736462515939e-07,
-      "volumeMm3": 18224.336697761468
+      "volumeMm3": 3819.0628967237017,
+      "material": "PLA",
+      "densityGcm3": 1.24,
+      "massG": 4.7356379919373905,
+      "IzzKgM2": 1.1469727017241382e-06
     }
   ]
 }

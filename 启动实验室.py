@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Standalone SPIN LAB launcher. Python 3.12+, standard library only.
+"""Standalone SPIN LAB launcher. Python 3.9+ preview, 3.12+ physics.
 
 Examples:
   python3 启动实验室.py --preview-only
@@ -135,7 +135,15 @@ class StaticHandler(SimpleHTTPRequestHandler):
 
 class StaticServer(ThreadingHTTPServer):
     daemon_threads = True
-    allow_reuse_address = True
+    # Windows SO_REUSEADDR permits a second process to bind an occupied port.
+    # Keep ordinary quick restarts on POSIX, and require exclusive ownership on
+    # Windows so the browser can never be served by two competing laboratories.
+    allow_reuse_address = os.name != "nt"
+
+    def server_bind(self):
+        if os.name == "nt":
+            self.socket.setsockopt(socket.SOL_SOCKET, socket.SO_EXCLUSIVEADDRUSE, 1)
+        super().server_bind()
 
 
 def static_server(directory: Path, port: int):
@@ -194,7 +202,7 @@ def ensure_files():
         preview_command = command_text(sys.executable, ROOT / "启动实验室.py", "--preview-only")
         raise LauncherError(
             "检测到源码目录，尚未构建网页：陀螺实验室/dist/index.html。\n"
-            "请先安装 Node.js 22 或以上与 pnpm，再在终端执行：\n"
+            "请先安装 Node.js 22.13 或以上与 pnpm，再在终端执行：\n"
             f"  {change_directory}\n"
             "  pnpm install --frozen-lockfile\n"
             "  pnpm build\n"
@@ -204,7 +212,7 @@ def ensure_files():
             "也可从 GitHub Releases 下载已构建的独立 ZIP，预览无需 Node.js。"
         )
     required = [DIST / name for name in (
-        "index.html", "catalog.json", "step-worker.js",
+        "index.html", "catalog.json", "step-worker.js", "data/spin-4800.json",
         "vendor/occt-import-js.js", "vendor/occt-import-js.wasm",
     )]
     missing = [str(path.relative_to(ROOT)) for path in required if not path.is_file()]
@@ -213,8 +221,8 @@ def ensure_files():
     try:
         catalog = json.loads((DIST / "catalog.json").read_text(encoding="utf-8"))
         parts = catalog["parts"]
-        if not {"body", "ring", "cap", "tip", "lock"}.issubset({p["role"] for p in parts}):
-            raise ValueError("零件目录缺少五槽装配所需类型")
+        if not {"body", "ring", "cap", "tip", "lock", "weight"}.issubset({p["role"] for p in parts}):
+            raise ValueError("零件目录缺少装配所需的配件类型")
         for part in parts:
             for key in ("meshUrl", "stepUrl", "previewUrl"):
                 if not part.get(key):
@@ -321,7 +329,7 @@ def launch(args, owned: OwnedProcesses):
             wait_backend(backend)
         url = f"http://127.0.0.1:{args.port}/"
         print(f"\n陀螺实验室：{url}")
-        print("运行模式：预览、装配与战斗模拟" if backend else "运行模式：零件预览与组合装配（本次未启动物理后端）")
+        print("完整模式已启动，支持预览、装配、自转测试和战斗模拟。" if backend else "预览模式已启动，支持零件预览、组合装配和自转测试预计算回放。")
         print("按 Ctrl-C 退出；只会停止本启动器创建的服务。", flush=True)
         if not args.no_browser:
             try:
@@ -400,8 +408,13 @@ def main():
     parser.add_argument("--no-browser", action="store_true", help="不自动打开浏览器")
     parser.add_argument("--port", type=int, default=5186, help="网页端口，默认5186；物理后端固定5187")
     args = parser.parse_args()
-    if sys.version_info < (3, 12):
-        parser.exit(1, "需要 Python 3.12 或以上。请安装 Python 3.12 后重新启动。\n")
+    if sys.version_info < (3, 9):
+        parser.exit(1, "预览需要 Python 3.9 或以上。\n")
+    if sys.version_info < (3, 12) and args.setup:
+        parser.exit(1, "安装物理后端需要 Python 3.12 或以上。\n")
+    if sys.version_info < (3, 12) and not args.self_test and not args.preview_only and not environment_python().is_file():
+        print("当前使用预览模式。实时模拟请用 Python 3.12 或以上运行 启动实验室.py --setup。")
+        args.preview_only = True
     if not 1 <= args.port <= 65535 or args.port == BACKEND_PORT:
         parser.error("网页端口必须在1–65535之间，且不能使用物理服务保留的5187。")
     owned = OwnedProcesses()

@@ -27,6 +27,8 @@ __pycache__/
 /陀螺实验室/experiments/cache/
 /陀螺实验室/experiments/libraries/
 /陀螺实验室/experiments/runs/
+/陀螺实验室/experiments/energy-audit/
+/陀螺实验室/experiments/performance/
 
 # Local project history; publish installable bundles through Releases
 /打包归档/

@@ -31,6 +31,30 @@ def annulus(n=32):
 
 
 class CollisionAndMassTests(unittest.TestCase):
+    def test_as3047_pair_follows_the_ring_and_adds_only_rigid_mass_properties(self):
+        library = AssemblyLibrary(Path(__file__).resolve().parents[1] / 'public')
+        ring_pose = {'position': [2., 3., 11.8], 'rotation': [7., -8., 15.]}
+        config = {'density': 1.05, 'selections': {'ring': 'p2-as3047-grooved'},
+                  'transforms': {'ring': ring_pose, 'weight': {'position': [99, 0, 0], 'rotation': [0, 0, 0]}}}
+        empty = library.assemble(config)
+        config['selections']['weight'] = 'skf-as3047-pair'
+        loaded = library.assemble(config)
+        pair = loaded.component_info[-1]
+        expected_kg = 2 * math.pi * (23.5**2 - 15**2) * 7.85e-6
+        self.assertAlmostEqual(loaded.mass - empty.mass, expected_kg, places=11)
+        self.assertEqual(len(loaded.geoms), len(empty.geoms))
+        np.testing.assert_array_equal(loaded.support_vertices, empty.support_vertices)
+        rotation = rotation_xyz(ring_pose['rotation'])
+        expected_center = (rotation @ [0, 0, 4.6] + ring_pose['position']) * .001
+        np.testing.assert_allclose(pair['assemblyCenterOfMass'], expected_center, atol=1e-12)
+        local = rotation.T @ pair['assemblyCentralInertiaTensor'] @ rotation
+        self.assertAlmostEqual(local[2, 2], expected_kg * (23.5**2 + 15**2) * .5e-6, places=14)
+        config['massOverridesG'] = {'skf-as3047-pair': 15.9}
+        self.assertAlmostEqual(library.assemble(config).mass - empty.mass, .0159)
+        config['selections']['ring'] = 'p2-baseline'
+        with self.assertRaisesRegex(ValueError, '双片槽'):
+            library.assemble(config)
+
     def test_coacd_retains_annulus_hole_and_uses_content_addressed_cache(self):
         vertices,faces=annulus()
         options=CollisionOptions.parse({'method':'coacd','maxPieces':16,'resolution':1000,'iterations':30})

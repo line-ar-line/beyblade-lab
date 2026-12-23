@@ -5,6 +5,7 @@ import vm from 'node:vm';
 import ts from 'typescript';
 import { nativeSnapshot } from '../src/lib/native-frame.ts';
 import { contactFidelityUnavailableReason, physicsContactSettings, verifyNativeContactSettings } from '../src/lib/contact-fidelity.ts';
+import { readEnergyAuditProgress, readEnergyAuditReport, validateEnergyAuditQuery } from '../src/lib/energy-audit.ts';
 
 const descriptor = { profilePath: '/profile.json', sha256: 'a'.repeat(64), units: 'mm', sourceStepSha256: 'b'.repeat(64),
   validationPath: '/validation.json', validationSha256: 'c'.repeat(64), centerMesh: { meshPath: '/center.json', sha256: 'd'.repeat(64), closed: true } };
@@ -27,7 +28,7 @@ function harness(health = { capabilities: { collisionMethods: ['convex', 'cad-lo
     close() { this.readyState = 3; this.onclose?.(); }
   }
   const context = { Error, WebSocket: Socket, fetch: async () => ({ ok: true, json: async () => health }), AbortSignal,
-    window: { setTimeout }, clearTimeout, performance, nativeSnapshot,
+    window: { setTimeout }, clearTimeout, performance, nativeSnapshot, readEnergyAuditProgress, readEnergyAuditReport, validateEnergyAuditQuery,
     loadMesh: async () => { throw new Error('No custom mesh expected'); }, contactFidelityUnavailableReason, physicsContactSettings, verifyNativeContactSettings };
   vm.createContext(context); vm.runInContext(executable, context);
   const client = new context.NativePhysicsClient((frame, running) => frames.push({ frame, running }), status => statuses.push(status), message => errors.push(message));
